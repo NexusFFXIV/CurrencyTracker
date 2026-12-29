@@ -8,5 +8,5 @@ files:
     translation: /CurrencyTrackerReborn.Plugin/Manager/Langs/%language%.resx
     languages_mapping:
       language:
-        Chinese Simplified: ChineseSimplified
-        Chinese Traditional: ChineseTraditional
+        zh-CN: ChineseSimplified
+        zh-TW: ChineseTraditional
