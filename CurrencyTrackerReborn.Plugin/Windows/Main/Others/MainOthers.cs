@@ -130,7 +130,7 @@ public partial class Main
             ImGui.Separator();
 
             if (ImGuiOm.ButtonIconSelectable("HelpTranslate", FontAwesomeIcon.Language, Service.Lang.GetText("HelpTranslate"), true))
-                Util.OpenLink("https://crowdin.com/project/dalamud-currencytracker");
+                Util.OpenLink("https://crowdin.com/project/currencytrackerreborn");
 
             ImGui.EndPopup();
         }

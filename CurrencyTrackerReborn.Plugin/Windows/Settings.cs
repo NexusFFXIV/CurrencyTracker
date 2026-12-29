@@ -389,7 +389,7 @@ public class Settings : Window, IDisposable
                         FontAwesomeIcon.Language,
                         Service.Lang.GetText("HelpTranslate")
                     ))
-                    Util.OpenLink("https://crowdin.com/project/dalamud-currencytracker");
+                    Util.OpenLink("https://crowdin.com/project/currencytrackerreborn");
                 ImGui.EndTabItem();
             }
 
