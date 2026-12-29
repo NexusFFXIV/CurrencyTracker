@@ -25,7 +25,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <None Include="..\Assets\icon.png" CopyToOutputDirectory="Always" Link="images\icon.png" />
+        <Content Include="images\icon.png">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
         <None Include="Manager\Langs\*.resx" CopyToOutputDirectory="Always"/>
     </ItemGroup>
 

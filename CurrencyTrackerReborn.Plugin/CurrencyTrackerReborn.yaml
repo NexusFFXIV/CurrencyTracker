@@ -2,7 +2,7 @@ name: CurrencyTrackerReborn
 author: nxships
 punchline: Track all your currencies!
 repo_url: https://github.com/NexusFFXIV/CurrencyTracker
-icon_url: https://raw.githubusercontent.com/NexusFFXIV/CurrencyTracker/master/Assets/icon.png
+icon_url: https://raw.githubusercontent.com/NexusFFXIV/CurrencyTracker/master/CurrencyTrackerReborn.Plugin/images/icon.png
 category_tags:
   - Utility
 description: |-
