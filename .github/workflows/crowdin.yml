@@ -1,0 +1,44 @@
+name: Crowdin translations
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "CurrencyTrackerReborn.Plugin/Manager/Langs/*.resx"
+      - "crowdin.yml"
+      - ".github/workflows/crowdin.yml"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: crowdin-translations
+  cancel-in-progress: false
+
+jobs:
+  synchronize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Synchronize translations with Crowdin
+        uses: crowdin/github-action@v3.3.0
+        with:
+          upload_sources: true
+          upload_translations: true
+          download_translations: true
+          export_only_approved: true
+          skip_untranslated_strings: true
+          localization_branch_name: l10n_crowdin_translations
+          create_pull_request: true
+          pull_request_title: "Update Crowdin translations"
+          pull_request_body: "Automated translation update from Crowdin."
+          pull_request_base_branch_name: main
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
