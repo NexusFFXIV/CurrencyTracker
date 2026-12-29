@@ -780,4 +780,25 @@
   <data name="SortOldestFirst" xml:space="preserve">
     <value>最早记录优先显示</value>
   </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>打开 GitHub 上的 CurrencyTrackerReborn 仓库</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>打开 GitHub 问题</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>打开 Discord 支持帖</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>打开 QQ 频道</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>打开本地语言文件夹</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>加载选定的语言文件</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>语言</value>
+  </data>
 </root>

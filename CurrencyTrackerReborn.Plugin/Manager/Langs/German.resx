@@ -702,4 +702,25 @@
   <data name="SortOldestFirst" xml:space="preserve">
     <value>Älteste Einträge zuerst anzeigen</value>
   </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>CurrencyTrackerReborn-Repository auf GitHub öffnen</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>GitHub-Issue öffnen</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>Discord-Supportthread öffnen</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>QQ-Kanal öffnen</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>Lokalen Sprachdateiordner öffnen</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>Ausgewählte Sprachdatei laden</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Sprachen</value>
+  </data>
 </root>

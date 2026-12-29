@@ -62,22 +62,22 @@ public partial class Main
         if (ImGui.BeginPopup("NeedHelp"))
         {
             ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.TankBlue);
-            if (ImGui.Button("GitHub Issue"))
+            if (ImGui.Button(Service.Lang.GetText("OpenGitHubIssue")))
                 Util.OpenLink("https://github.com/NexusFFXIV/CurrencyTrackerReborn/issues");
-            ImGuiOm.TooltipHover("Open a GitHub issue");
+            ImGuiOm.TooltipHover(Service.Lang.GetText("OpenGitHubIssue"));
             ImGui.PopStyleColor();
 
             ImGui.SameLine();
             ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.ParsedPurple);
-            if (ImGui.Button("Discord Thread"))
+            if (ImGui.Button(Service.Lang.GetText("OpenDiscordThread")))
                 Util.OpenLink("https://discord.com/channels/581875019861328007/1019646133305344090/threads/1163039624957010021");
-            ImGuiOm.TooltipHover("Open the Discord support thread");
+            ImGuiOm.TooltipHover(Service.Lang.GetText("OpenDiscordThread"));
             ImGui.PopStyleColor();
 
             ImGui.SameLine();
-            if (ImGui.Button("QQ 频道"))
+            if (ImGui.Button(Service.Lang.GetText("OpenQQChannel")))
                 Util.OpenLink("https://pd.qq.com/s/fttirpnql");
-            ImGuiOm.TooltipHover("Open the QQ channel");
+            ImGuiOm.TooltipHover(Service.Lang.GetText("OpenQQChannel"));
             ImGui.EndPopup();
         }
     }
@@ -85,9 +85,9 @@ public partial class Main
     // 界面语言切换功能 Language Switch
     private void LanguageSwitchUI()
     {
-        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Globe, "Languages"))
+        if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Globe, Service.Lang.GetText("Languages")))
             ImGui.OpenPopup("LanguagesList");
-        ImGuiOm.TooltipHover("Languages");
+        ImGuiOm.TooltipHover(Service.Lang.GetText("Languages"));
 
         if (ImGui.BeginPopup("LanguagesList"))
         {

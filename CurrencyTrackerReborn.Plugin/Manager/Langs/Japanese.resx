@@ -781,4 +781,25 @@
   <data name="SortOldestFirst" xml:space="preserve">
     <value>古い取引を先に表示</value>
   </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>GitHub の CurrencyTrackerReborn リポジトリを開く</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>GitHub の Issue を開く</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>Discord のサポートスレッドを開く</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>QQ チャンネルを開く</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>ローカルの言語ファイルフォルダーを開く</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>選択した言語ファイルを読み込む</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>言語</value>
+  </data>
 </root>

@@ -781,4 +781,25 @@ Two-Way Merge: Calculate positive and negative Changes together when merging.</v
   <data name="SortOldestFirst" xml:space="preserve">
     <value>Show oldest transactions first</value>
   </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>Open the CurrencyTrackerReborn GitHub repository</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>Open a GitHub issue</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>Open the Discord support thread</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>Open the QQ channel</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>Open the local language files folder</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>Load the selected language file</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
 </root>

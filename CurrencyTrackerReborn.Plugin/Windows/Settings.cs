@@ -341,7 +341,7 @@ public class Settings : Window, IDisposable
 
                 ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.TankBlue);
                 if (ImGui.Button("GitHub")) Util.OpenLink("https://github.com/NexusFFXIV/CurrencyTrackerReborn/");
-                ImGuiOm.TooltipHover("Open the CurrencyTrackerReborn repository on GitHub.");
+                ImGuiOm.TooltipHover(Service.Lang.GetText("OpenRepository"));
                 ImGui.PopStyleColor();
 
                 ImGui.Separator();
@@ -399,7 +399,7 @@ public class Settings : Window, IDisposable
             {
                 if (ImGui.Button("Open Local Language Files Directory"))
                     FileHelper.OpenDirectory(LanguageManager.LangsDirectory);
-                ImGuiOm.TooltipHover("Open the folder containing local language files.");
+                ImGuiOm.TooltipHover(Service.Lang.GetText("OpenLanguageFilesFolder"));
 
                 ImGui.InputTextWithHint("##LoadDevLangFile", "Dev Lang File Path (.resx)", ref devLangFilePath, 1000);
 
@@ -410,7 +410,7 @@ public class Settings : Window, IDisposable
                     if (string.IsNullOrEmpty(devLangFilePath) || !File.Exists(devLangFilePath)) return;
                     Service.Lang = new LanguageManager("Dev", true, devLangFilePath);
                 }
-                ImGuiOm.TooltipHover("Load the selected local language file.");
+                ImGuiOm.TooltipHover(Service.Lang.GetText("LoadLanguageFile"));
 
                 ImGui.EndTabItem();
             }

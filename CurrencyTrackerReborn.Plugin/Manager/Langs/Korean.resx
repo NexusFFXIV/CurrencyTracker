@@ -674,4 +674,25 @@
   <data name="SortOldestFirst" xml:space="preserve">
     <value>오래된 거래 먼저 표시</value>
   </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>GitHub CurrencyTrackerReborn 저장소 열기</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>GitHub 이슈 열기</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>Discord 지원 스레드 열기</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>QQ 채널 열기</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>로컬 언어 파일 폴더 열기</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>선택한 언어 파일 불러오기</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>언어</value>
+  </data>
 </root>

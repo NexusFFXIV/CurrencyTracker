@@ -781,4 +781,25 @@
   <data name="SortOldestFirst" xml:space="preserve">
     <value>最早記錄優先顯示</value>
   </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>開啟 GitHub 上的 CurrencyTrackerReborn 儲存庫</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>開啟 GitHub 問題</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>開啟 Discord 支援討論串</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>開啟 QQ 頻道</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>開啟本機語言檔案資料夾</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>載入選取的語言檔案</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>語言</value>
+  </data>
 </root>
