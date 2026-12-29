@@ -179,6 +179,15 @@ public class PluginConfig : IPluginConfiguration
         InstanceInternal                  =   DalamudServices.Instance().PI.GetPluginConfig() as PluginConfig ?? new();
         InstanceInternal.PresetCurrencies ??= [];
         InstanceInternal.CustomCurrencies ??= [];
+
+        // Version 1 introduces the usable sort toggle. Set the initial direction
+        // once so the newest transaction is at the top; later user choices persist.
+        if (InstanceInternal.Version < 1)
+        {
+            InstanceInternal.ReverseSort = true;
+            InstanceInternal.Version = 1;
+        }
+
         InstanceInternal.Save();
     }
 

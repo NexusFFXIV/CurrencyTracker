@@ -766,4 +766,40 @@ Fusión bidireccional: Calcula los cambios positivos y negativos de manera conju
     <data name="Past30Days" xml:space="preserve">
     <value>Últimos 30 días</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>Herramientas de tabla</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>Vista de transacciones</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>Mostrar primero las más recientes</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>Mostrar primero las más antiguas</value>
+  </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>Abrir el repositorio de CurrencyTrackerReborn en GitHub</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>Abrir una incidencia de GitHub</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>Abrir el hilo de soporte de Discord</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>Abrir el canal de QQ</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>Abrir la carpeta local de archivos de idioma</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>Cargar el archivo de idioma seleccionado</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Idiomas</value>
+  </data>
 </root>

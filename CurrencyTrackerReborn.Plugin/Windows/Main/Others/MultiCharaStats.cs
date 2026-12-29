@@ -30,6 +30,7 @@ public partial class Main
 
             ImGui.OpenPopup("Multi-Chara Stats##CurrencyTracker");
         }
+        ImGuiOm.TooltipHover(Service.Lang.GetText("MultiCharaStats"));
 
         using var popup = ImRaii.Popup
         (
@@ -96,7 +97,7 @@ public partial class Main
         ImGui.PopID();
 
         ImGui.SameLine();
-        if (ImGuiOm.ButtonIcon("MCSRefresh", FontAwesomeIcon.Sync, "", true)) LoadDataMCS();
+        if (ImGuiOm.ButtonIcon("MCSRefresh", FontAwesomeIcon.Sync, Service.Lang.GetText("Refresh"), true)) LoadDataMCS();
         ImGui.EndGroup();
 
         var itemWidth = (int)ImGui.GetItemRectSize().X;

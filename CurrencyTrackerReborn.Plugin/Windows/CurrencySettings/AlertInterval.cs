@@ -85,7 +85,7 @@ public partial class CurrencySettings
 
         ImGui.SameLine();
 
-        if (ImGuiOm.ButtonIcon("DeleteInterval", FontAwesomeIcon.TrashAlt, "", true))
+        if (ImGuiOm.ButtonIcon("DeleteInterval", FontAwesomeIcon.TrashAlt, Service.Lang.GetText("Delete"), true))
         {
             if (selectedInterval != null)
             {

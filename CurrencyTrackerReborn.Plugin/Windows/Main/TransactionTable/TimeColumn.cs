@@ -118,6 +118,7 @@ public class TimeColumn : TableColumn
                 bool1 = !bool1;
                 bool2 = false;
             }
+            ImGuiOm.TooltipHover(Service.Lang.GetText(label));
 
             ImGui.SameLine();
             ImGui.Text(Service.Lang.GetText(label));

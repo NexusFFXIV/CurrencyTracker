@@ -13,88 +13,94 @@ namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
+    private const float CurrencyListDefaultWidth = 240f;
     private static int _dragDropIndex = -1;
 
     private static void CurrencyListboxUI()
     {
         var childScale = new Vector2
         (
-            180 * ImGuiHelpers.GlobalScale + PluginConfig.Instance().ChildWidthOffset,
+            CurrencyListDefaultWidth * ImGuiHelpers.GlobalScale + PluginConfig.Instance().ChildWidthOffset,
             ImGui.GetContentRegionAvail().Y
         );
         ImGui.PushStyleColor(ImGuiCol.ChildBg, ImGui.GetStyle().Colors[(int)ImGuiCol.FrameBg]);
 
-        if (ImGui.BeginChild("CurrencyList", childScale, false, ImGuiWindowFlags.NoScrollbar))
+        if (ImGui.BeginChild("CurrencyList", childScale, false, ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse))
         {
             CurrencyListboxToolUI();
 
             ImGui.Separator();
 
-            for (var i = 0; i < PluginConfig.Instance().OrderedOptions.Count; i++)
+            if (ImGui.BeginChild("CurrencyListItems", new Vector2(0, 0), false))
             {
-                var id           = PluginConfig.Instance().OrderedOptions[i];
-                var currencyName = PluginConfig.Instance().AllCurrencies[id];
-                var currencyIcon = CurrencyInfo.GetIcon(id).Handle;
-
-                ImGui.PushID(id.ToString());
-                ImGui.Indent(3f);
-                if (ImGuiOm.SelectableImageWithText(currencyIcon, ImGuiHelpers.ScaledVector2(20f), currencyName, id == SelectedCurrencyID))
-                    LoadCurrencyTransactions(id);
-
-                ImGui.Unindent(3f);
-
-                if (ImGui.BeginDragDropSource())
+                for (var i = 0; i < PluginConfig.Instance().OrderedOptions.Count; i++)
                 {
-                    if (ImGui.SetDragDropPayload("CurrencyListReorder", [])) _dragDropIndex = i;
+                    var id           = PluginConfig.Instance().OrderedOptions[i];
+                    var currencyName = PluginConfig.Instance().AllCurrencies[id];
+                    var currencyIcon = CurrencyInfo.GetIcon(id).Handle;
 
-                    ImGui.TextColored(ImGuiColors.DalamudYellow, currencyName);
+                    ImGui.PushID(id.ToString());
+                    ImGui.Indent(3f);
+                    if (ImGuiOm.SelectableImageWithText(currencyIcon, ImGuiHelpers.ScaledVector2(20f), currencyName, id == SelectedCurrencyID))
+                        LoadCurrencyTransactions(id);
+                    ImGuiOm.TooltipHover(currencyName);
 
-                    ImGui.EndDragDropSource();
-                }
+                    ImGui.Unindent(3f);
 
-                if (ImGui.BeginDragDropTarget())
-                {
-                    unsafe
+                    if (ImGui.BeginDragDropSource())
                     {
-                        if (_dragDropIndex >= 0 || ImGui.AcceptDragDropPayload("CurrencyListReorder").Handle != null)
-                        {
-                            SwapOptions(_dragDropIndex, i);
-                            _dragDropIndex = -1;
-                        }
+                        if (ImGui.SetDragDropPayload("CurrencyListReorder", [])) _dragDropIndex = i;
+
+                        ImGui.TextColored(ImGuiColors.DalamudYellow, currencyName);
+
+                        ImGui.EndDragDropSource();
                     }
 
-                    ImGui.EndDragDropTarget();
+                    if (ImGui.BeginDragDropTarget())
+                    {
+                        unsafe
+                        {
+                            if (_dragDropIndex >= 0 || ImGui.AcceptDragDropPayload("CurrencyListReorder").Handle != null)
+                            {
+                                SwapOptions(_dragDropIndex, i);
+                                _dragDropIndex = -1;
+                            }
+                        }
+
+                        ImGui.EndDragDropTarget();
+                    }
+
+                    if (ImGui.BeginPopupContextItem("CurrencyListContextMenu"))
+                    {
+                        ImGui.SetCursorPosY(5f);
+                        ImGui.Image(currencyIcon, ImGuiHelpers.ScaledVector2(24f));
+
+                        var inputBoxLength = ImGui.CalcTextSize(currencyName).X + ImGui.GetStyle().FramePadding.X * 4;
+                        var textInput      = currencyName;
+
+                        ImGui.SameLine();
+                        ImGui.SetNextItemWidth(inputBoxLength);
+                        if (ImGui.InputText("", ref textInput, 100, ImGuiInputTextFlags.EnterReturnsTrue))
+                            CurrencyInfo.RenameCurrency(id, textInput);
+
+                        ImGui.SameLine();
+                        if (ImGuiOm.ButtonIcon("", FontAwesomeIcon.Sync, Service.Lang.GetText("Reset"), true))
+                            CurrencyInfo.RenameCurrency(id, CurrencyInfo.GetLocalName(id));
+
+                        ImGui.Separator();
+                        ImGui.Text
+                        (
+                            $"{Service.Lang.GetText("Total")}: {CurrencyInfo.GetCharacterCurrencyAmount(id, P.CurrentCharacter):N0}"
+                        );
+
+                        ImGui.EndPopup();
+                    }
+
+                    ImGui.PopID();
                 }
-
-                if (ImGui.BeginPopupContextItem("CurrencyListContextMenu"))
-                {
-                    ImGui.SetCursorPosY(5f);
-                    ImGui.Image(currencyIcon, ImGuiHelpers.ScaledVector2(24f));
-
-                    var inputBoxLength = ImGui.CalcTextSize(currencyName).X + ImGui.GetStyle().FramePadding.X * 4;
-                    var textInput      = currencyName;
-
-                    ImGui.SameLine();
-                    ImGui.SetNextItemWidth(inputBoxLength);
-                    if (ImGui.InputText("", ref textInput, 100, ImGuiInputTextFlags.EnterReturnsTrue))
-                        CurrencyInfo.RenameCurrency(id, textInput);
-
-                    ImGui.SameLine();
-                    if (ImGuiOm.ButtonIcon("", FontAwesomeIcon.Sync, Service.Lang.GetText("Reset"), true))
-                        CurrencyInfo.RenameCurrency(id, CurrencyInfo.GetLocalName(id));
-
-                    ImGui.Separator();
-                    ImGui.Text
-                    (
-                        $"{Service.Lang.GetText("Total")}: {CurrencyInfo.GetCharacterCurrencyAmount(id, P.CurrentCharacter):N0}"
-                    );
-
-                    ImGui.EndPopup();
-                }
-
-                ImGui.PopID();
             }
 
+            ImGui.EndChild();
             ImGui.EndChild();
         }
 
@@ -176,7 +182,7 @@ public partial class Main
     private static void CurrencySettingsUI(float buttonWidth)
     {
         ImGui.BeginDisabled(SelectedCurrencyID == 0);
-        if (ButtonIconSelectable("CurrencySettings", buttonWidth, FontAwesomeIcon.Cog))
+        if (ButtonIconSelectable("CurrencySettings", buttonWidth, FontAwesomeIcon.Cog, Service.Lang.GetText("Settings")))
             PluginWindowManager.Instance().Get<CurrencySettings>().IsOpen ^= true;
         ImGui.EndDisabled();
     }

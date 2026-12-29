@@ -18,13 +18,14 @@ public class OrderColumn : TableColumn
 
         var icon = PluginConfig.Instance().ReverseSort ? FontAwesomeIcon.AngleUp : FontAwesomeIcon.AngleDown;
 
-        if (ImGuiOm.SelectableIconCentered("ReverseSort", icon, false, ImGuiSelectableFlags.None, true))
+        if (ImGuiOm.SelectableIconCentered("ReverseSort", icon, false))
         {
             PluginConfig.Instance().ReverseSort = !PluginConfig.Instance().ReverseSort;
             PluginConfig.Instance().Save();
 
             RefreshTable();
         }
+        ImGuiOm.TooltipHover(Service.Lang.GetText(PluginConfig.Instance().ReverseSort ? "SortOldestFirst" : "SortNewestFirst"));
 
         ImGui.EndDisabled();
     }

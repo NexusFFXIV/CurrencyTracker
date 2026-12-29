@@ -23,7 +23,7 @@ public partial class Main : Window, IDisposable
 
     private static TaskHelper? TaskHelper;
 
-    public Main() : base("Currency Tracker")
+    public Main() : base("CurrencyTracker Reborn")
     {
         Flags |= ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse;
 

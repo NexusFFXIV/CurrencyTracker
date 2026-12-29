@@ -22,7 +22,7 @@ public partial class Main
 
     private static void AddCustomCurrencyUI(float buttonWidth)
     {
-        if (ButtonIconSelectable("AddCurrency", buttonWidth, FontAwesomeIcon.Plus))
+        if (ButtonIconSelectable("AddCurrency", buttonWidth, FontAwesomeIcon.Plus, Service.Lang.GetText("Add")))
         {
             ImGui.OpenPopup("AddCustomCurrency");
             _currencyDicACC ??= ItemHandler.ItemNames;
@@ -49,15 +49,15 @@ public partial class Main
                     ImGuiComboFlags.HeightLarge
                 ))
             {
-                var itemCount = _currencyDicACC.Count;
+                ImGui.SetNextItemWidth(150f * ImGuiHelpers.GlobalScale);
+                if (ImGui.InputTextWithHint("##SearchFilterACC", Service.Lang.GetText("PleaseSearch"), ref _searchFilterACC, 100))
+                    LoadSearchResultForACC();
 
+                var itemCount = _currencyDicACC.Count;
+                var pageCount = Math.Max(1, (itemCount + 9) / 10);
+                _currentPageACC = Math.Clamp(_currentPageACC, 0, pageCount - 1);
                 var startIndex = _currentPageACC * 10;
                 var endIndex   = Math.Min(startIndex + 10, itemCount);
-
-                ImGui.SetNextItemWidth(150f * ImGuiHelpers.GlobalScale);
-                ImGui.InputTextWithHint("##SearchFilterACC", Service.Lang.GetText("PleaseSearch"), ref _searchFilterACC, 100);
-                if (ImGui.IsItemDeactivatedAfterEdit())
-                    LoadSearchResultForACC();
 
                 ImGui.SameLine();
                 ImGui.PushID("AddCustomCurrencyPagingComponent");
@@ -70,9 +70,9 @@ public partial class Main
                     },
                     () =>
                     {
-                        if (_currentPageACC < itemCount / 10 - 1) _currentPageACC++;
+                        if (_currentPageACC < pageCount - 1) _currentPageACC++;
                     },
-                    () => { _currentPageACC = itemCount / 10 - 1; }
+                    () => { _currentPageACC = pageCount - 1; }
                 );
                 ImGui.PopID();
 
@@ -97,7 +97,7 @@ public partial class Main
 
             ImGui.SameLine();
 
-            if (ImGuiOm.ButtonIcon("AddCustomCurrency", FontAwesomeIcon.Plus, "", true))
+            if (ImGuiOm.ButtonIcon("AddCustomCurrency", FontAwesomeIcon.Plus, Service.Lang.GetText("Add"), true))
             {
                 if (_currencyIDACC == 0)
                 {
@@ -136,7 +136,7 @@ public partial class Main
         _currencyDicACC = string.IsNullOrWhiteSpace(_searchFilterACC)
                               ? ItemHandler.ItemNames
                               : ItemHandler.ItemNames
-                                           .Where(x => x.Key.Contains(_searchFilterACC))
+                                           .Where(x => x.Key.Contains(_searchFilterACC, StringComparison.OrdinalIgnoreCase))
                                            .ToDictionary(x => x.Key, x => x.Value);
     }
 }

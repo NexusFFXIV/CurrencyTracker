@@ -766,4 +766,40 @@ Seuil</value>
     <data name="Past30Days" xml:space="preserve">
     <value>30 derniers jours</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>Outils du tableau</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>Vue des transactions</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>Afficher les plus récentes en premier</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>Afficher les plus anciennes en premier</value>
+  </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>Ouvrir le dépôt CurrencyTrackerReborn sur GitHub</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>Ouvrir une issue GitHub</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>Ouvrir le fil de support Discord</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>Ouvrir le canal QQ</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>Ouvrir le dossier local des fichiers de langue</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>Charger le fichier de langue sélectionné</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Langues</value>
+  </data>
 </root>

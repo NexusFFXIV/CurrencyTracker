@@ -95,7 +95,7 @@ public class GraphWindow : Window, IDisposable
         ImGui.SameLine();
         ImGui.SetCursorPosY(currentCursorPos.Y + 2f);
 
-        if (ImGui.Button(FontAwesomeIcon.SyncAlt.ToIconString()))
+        if (ImGuiOm.ButtonIcon("RefreshGraph", FontAwesomeIcon.SyncAlt, Service.Lang.GetText("Refresh"), true))
         {
             AmountGraphPlot.Instance.ClearCachedData();
             ChangeGraphPlot.Instance.ClearCachedData();
@@ -145,15 +145,17 @@ public class GraphWindow : Window, IDisposable
         protected override void DrawPlot(DisplayTransactionGroup[] data)
         {
             var (dividedFactor, dividedName) = CalculateDividedFactor((int)Math.Abs(CurrentTransactions.Average(t => t.Transaction.Amount)));
+            var amountValues = data.Select(x => (float)Math.Round(x.YAxis / dividedFactor, 6)).ToArray();
+
+            DrawAxisDescription(Service.Lang.GetText("Amount"), $"{CurrencyInfo.GetLocalName(SelectedCurrencyID)} {dividedName}");
 
             using var plot = ImRaii.Plot(GraphTitle, ImGui.GetContentRegionAvail(), ImPlotFlags.None);
             if (!plot) return;
 
-            ImPlot.SetupAxesLimits(-2, data.Length + 2, -2, data.Max(x => x.YAxis) + 5);
+            SetupPlotLimits(amountValues);
             ImPlot.SetupAxis(ImAxis.X1, Service.Lang.GetText("Time"));
-            ImPlot.SetupAxis(ImAxis.Y1, $"{Service.Lang.GetText("Amount")} {dividedName}", ImPlotAxisFlags.AutoFit);
+            ImPlot.SetupAxis(ImAxis.Y1, string.Empty, ImPlotAxisFlags.AutoFit);
 
-            var amountValues   = data.Select(x => (float)Math.Round(x.YAxis / dividedFactor, 6)).ToArray();
             var dateTimeValues = data.Select(x => x.XAxis).ToArray();
 
             ImPlot.SetupAxisTicks(ImAxis.X1, 0, dateTimeValues.Length - 1, dateTimeValues.Length, dateTimeValues);
@@ -182,15 +184,17 @@ public class GraphWindow : Window, IDisposable
         protected override void DrawPlot(DisplayTransactionGroup[] data)
         {
             var (dividedFactor, dividedName) = CalculateDividedFactor((int)CurrentTransactions.Average(x => Math.Abs(x.Transaction.Change)));
+            var changeValues = data.Select(x => (float)Math.Round(x.YAxis / dividedFactor, 6)).ToArray();
+
+            DrawAxisDescription(Service.Lang.GetText("Change"), $"{CurrencyInfo.GetLocalName(SelectedCurrencyID)} {dividedName}");
 
             using var plot = ImRaii.Plot(GraphTitle, ImGui.GetContentRegionAvail(), ImPlotFlags.None);
             if (!plot) return;
 
+            SetupPlotLimits(changeValues);
             ImPlot.SetupAxis(ImAxis.X1, Service.Lang.GetText("Time"));
-            ImPlot.SetupAxis(ImAxis.Y1, $"{Service.Lang.GetText("Change")} {dividedName}", ImPlotAxisFlags.AutoFit);
-            ImPlot.SetupAxesLimits(0, data.Length, data.Min(x => x.YAxis), data.Max(x => x.YAxis));
+            ImPlot.SetupAxis(ImAxis.Y1, string.Empty, ImPlotAxisFlags.AutoFit);
 
-            var changeValues   = data.Select(x => (float)Math.Round(x.YAxis / dividedFactor, 6)).ToArray();
             var dateTimeValues = data.Select(x => x.XAxis).ToArray();
 
             ImPlot.SetupAxisTicks(ImAxis.X1, 0, dateTimeValues.Length - 1, dateTimeValues.Length, dateTimeValues);
@@ -223,14 +227,16 @@ public class GraphWindow : Window, IDisposable
 
         protected override void DrawPlot(DisplayTransactionGroup[] data)
         {
+            DrawAxisDescription(Service.Lang.GetText("Transactions"), string.Empty);
+
             using var plot = ImRaii.Plot(GraphTitle, ImGui.GetContentRegionAvail(), ImPlotFlags.None);
             if (!plot) return;
 
-            ImPlot.SetupAxis(ImAxis.X1, Service.Lang.GetText("Location"));
-            ImPlot.SetupAxis(ImAxis.Y1, $"###{Service.Lang.GetText("Change")}", ImPlotAxisFlags.AutoFit);
-            ImPlot.SetupAxesLimits(0, data.Length, -2, data.Max(x => x.YAxis));
-
             var locationValues = data.Select(x => x.YAxis).ToArray();
+            ImPlot.SetupAxis(ImAxis.X1, Service.Lang.GetText("Location"));
+            ImPlot.SetupAxis(ImAxis.Y1, string.Empty, ImPlotAxisFlags.AutoFit);
+            SetupPlotLimits(locationValues);
+
             var countValues    = data.Select(x => x.XAxis).ToArray();
 
             ImPlot.SetupAxisTicks(ImAxis.X1, 0, countValues.Length - 1, countValues.Length, countValues);
@@ -275,15 +281,16 @@ public class GraphWindow : Window, IDisposable
         protected override void DrawPlot(DisplayTransactionGroup[] data)
         {
             var (_, dividedName) = CalculateDividedFactor((int)CurrentTransactions.Average(x => Math.Abs(x.Transaction.Change)));
+            DrawAxisDescription(Service.Lang.GetText("Change"), $"{CurrencyInfo.GetLocalName(SelectedCurrencyID)} {dividedName}");
 
             using var plot = ImRaii.Plot(GraphTitle, ImGui.GetContentRegionAvail(), ImPlotFlags.None);
             if (!plot) return;
 
-            ImPlot.SetupAxis(ImAxis.X1, Service.Lang.GetText("Location"));
-            ImPlot.SetupAxis(ImAxis.Y1, $"{Service.Lang.GetText("Amount")} ({dividedName})", ImPlotAxisFlags.AutoFit);
-            ImPlot.SetupAxesLimits(0, data.Length, data.Min(x => x.YAxis), data.Max(x => x.YAxis));
-
             var locationValues = data.Select(x => x.YAxis).ToArray();
+            ImPlot.SetupAxis(ImAxis.X1, Service.Lang.GetText("Location"));
+            ImPlot.SetupAxis(ImAxis.Y1, string.Empty, ImPlotAxisFlags.AutoFit);
+            SetupPlotLimits(locationValues);
+
             var amountValues   = data.Select(x => x.XAxis).ToArray();
 
             ImPlot.SetupAxisTicks(ImAxis.X1, 0, amountValues.Length - 1, amountValues.Length, amountValues);
@@ -436,6 +443,21 @@ public class GraphWindow : Window, IDisposable
     {
         public string XAxis { get; init; } = string.Empty;
         public float  YAxis { get; init; }
+    }
+
+    private static void DrawAxisDescription(string metric, string unit)
+    {
+        ImGui.TextDisabled(string.IsNullOrWhiteSpace(unit) ? metric : $"{metric}: {unit}");
+    }
+
+    private static void SetupPlotLimits(float[] values)
+    {
+        var minimum = values.Min();
+        var maximum = values.Max();
+        var padding = Math.Max((maximum - minimum) * 0.05, Math.Max(Math.Abs(minimum), Math.Abs(maximum)) * 0.05);
+        if (padding == 0) padding = 1;
+
+        ImPlot.SetupAxesLimits(-0.5, values.Length - 0.5, Math.Min(0, minimum - padding), Math.Max(0, maximum + padding));
     }
 
     private enum GroupInterval

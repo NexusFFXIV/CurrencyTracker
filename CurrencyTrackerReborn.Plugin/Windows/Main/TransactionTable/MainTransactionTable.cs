@@ -39,7 +39,7 @@ public partial class Main
 
         var windowWidth = ImGui.GetContentRegionAvail().X -
                           PluginConfig.Instance().ChildWidthOffset -
-                          185 * ImGuiHelpers.GlobalScale;
+                          (CurrencyListDefaultWidth + 5f) * ImGuiHelpers.GlobalScale;
 
         ImGui.SameLine();
         ImGui.PushStyleColor(ImGuiCol.ChildBg, ImGui.GetStyle().Colors[(int)ImGuiCol.FrameBg]);
@@ -100,7 +100,9 @@ public partial class Main
 
     private static void DrawTableHeaders()
     {
-        ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
+        // This is a visual header row only. The table is not sortable, and the
+        // special header-row behavior makes controls in it harder to target.
+        ImGui.TableNextRow();
 
         foreach (var column in TableColumns.Values)
         {
@@ -142,7 +144,7 @@ public partial class Main
 
         ImGui.SameLine();
         ImGui.BeginDisabled(pageCount <= 0);
-        if (ImGuiOm.ButtonIcon("FirstPageTransactionTable", FontAwesomeIcon.Backward, "", true)) currentPage = 0;
+        if (ImGuiOm.ButtonIcon("FirstPageTransactionTable", FontAwesomeIcon.FastBackward, Service.Lang.GetText("FirstPage"), true)) currentPage = 0;
         ImGui.EndDisabled();
 
         ImGui.SameLine();
@@ -160,7 +162,7 @@ public partial class Main
 
         ImGui.SameLine();
         ImGui.BeginDisabled(pageCount <= 0);
-        if (ImGuiOm.ButtonIcon("LastPageTransactionPage", FontAwesomeIcon.Forward, "", true)) currentPage = pageCount;
+        if (ImGuiOm.ButtonIcon("LastPageTransactionPage", FontAwesomeIcon.FastForward, Service.Lang.GetText("LastPage"), true)) currentPage = pageCount - 1;
         ImGui.EndDisabled();
 
         ImGui.SameLine();
@@ -189,7 +191,7 @@ public partial class Main
 
     private static void TableViewSwitchUI()
     {
-        if (ImGuiOm.ButtonIcon("TableViewSwitch", FontAwesomeIcon.Bars, "", true)) ImGui.OpenPopup("TableViewSwitch");
+        if (ImGuiOm.ButtonIcon("TableViewSwitch", FontAwesomeIcon.Bars, Service.Lang.GetText("TransactionView"), true)) ImGui.OpenPopup("TableViewSwitch");
 
         using var popup = ImRaii.Popup("TableViewSwitch");
         if (!popup.Success) return;

@@ -117,30 +117,47 @@ internal static class ImGuiOm
 {
     public static bool ButtonIcon(string id, FontAwesomeIcon icon, string tooltip = "", bool small = false)
     {
+        ImGui.PushFont(UiBuilder.IconFont);
         var clicked = ImGui.Button($"{icon.ToIconString()}##{id}");
+        ImGui.PopFont();
         if (!string.IsNullOrEmpty(tooltip) && ImGui.IsItemHovered()) ImGui.SetTooltip(tooltip);
         return clicked;
     }
     public static bool ButtonIconSelectable(string id, FontAwesomeIcon icon, string tooltip = "", bool small = false)
     {
+        ImGui.PushFont(UiBuilder.IconFont);
         var clicked = ImGui.Button($"{icon.ToIconString()}##{id}");
+        ImGui.PopFont();
         if (!string.IsNullOrEmpty(tooltip) && ImGui.IsItemHovered()) ImGui.SetTooltip(tooltip);
         return clicked;
     }
-    public static bool ButtonIconWithTextVertical(FontAwesomeIcon icon, string text, bool small = false) => ImGui.Button($"{icon.ToIconString()}\n{text}");
+    public static bool ButtonIconWithTextVertical(FontAwesomeIcon icon, string text, bool small = false)
+    {
+        ImGui.PushFont(UiBuilder.IconFont);
+        var clicked = ImGui.Button($"{icon.ToIconString()}\n{text}");
+        ImGui.PopFont();
+        if (ImGui.IsItemHovered()) ImGui.SetTooltip(text);
+        return clicked;
+    }
     public static void HelpMarker(string text, float size = 20f, FontAwesomeIcon icon = FontAwesomeIcon.QuestionCircle, bool sameLine = true)
     {
         if (sameLine) ImGui.SameLine();
+        ImGui.PushFont(UiBuilder.IconFont);
         ImGui.TextDisabled(icon.ToIconString());
+        ImGui.PopFont();
         if (ImGui.IsItemHovered()) ImGui.SetTooltip(text);
     }
     public static void TooltipHover(string text) { if (ImGui.IsItemHovered()) ImGui.SetTooltip(text); }
     public static bool Selectable(string text, bool selected = false, ImGuiSelectableFlags flags = ImGuiSelectableFlags.None) => ImGui.Selectable(text, selected, flags);
-    public static bool SelectableFillCell(string text) => ImGui.Selectable(text, false, ImGuiSelectableFlags.SpanAllColumns);
+    // Keep this selectable inside its current table column. Spanning all columns
+    // lets the first header labels take hover/clicks away from controls in later columns.
+    public static bool SelectableFillCell(string text) => ImGui.Selectable(text, false);
     public static bool SelectableIconCentered(string id, FontAwesomeIcon icon, bool selected = false, ImGuiSelectableFlags flags = ImGuiSelectableFlags.None, bool disabled = false)
     {
         ImGui.BeginDisabled(disabled);
+        ImGui.PushFont(UiBuilder.IconFont);
         var result = ImGui.Selectable($"{icon.ToIconString()}##{id}", selected, flags);
+        ImGui.PopFont();
         ImGui.EndDisabled();
         return result;
     }

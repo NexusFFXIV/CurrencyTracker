@@ -766,4 +766,40 @@
     <data name="Past30Days" xml:space="preserve">
     <value>過去30日間</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>テーブルツール</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>取引表示</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>新しい取引を先に表示</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>古い取引を先に表示</value>
+  </data>
+  <data name="OpenRepository" xml:space="preserve">
+    <value>GitHub の CurrencyTrackerReborn リポジトリを開く</value>
+  </data>
+  <data name="OpenGitHubIssue" xml:space="preserve">
+    <value>GitHub の Issue を開く</value>
+  </data>
+  <data name="OpenDiscordThread" xml:space="preserve">
+    <value>Discord のサポートスレッドを開く</value>
+  </data>
+  <data name="OpenQQChannel" xml:space="preserve">
+    <value>QQ チャンネルを開く</value>
+  </data>
+  <data name="OpenLanguageFilesFolder" xml:space="preserve">
+    <value>ローカルの言語ファイルフォルダーを開く</value>
+  </data>
+  <data name="LoadLanguageFile" xml:space="preserve">
+    <value>選択した言語ファイルを読み込む</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>言語</value>
+  </data>
 </root>
