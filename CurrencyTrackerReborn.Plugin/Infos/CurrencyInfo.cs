@@ -22,7 +22,8 @@ public static class CurrencyInfo
 
     public static readonly uint[] PresetCurrencies =
     [
-        1,
+        1,                          // Gil
+        GetSpecialTomestoneID(1),   // Allagan Tomestone of Poetics (legacy)
         GetSpecialTomestoneID(2), // Active uncapped tomestone
         GetSpecialTomestoneID(3)  // Active capped tomestone
     ];
