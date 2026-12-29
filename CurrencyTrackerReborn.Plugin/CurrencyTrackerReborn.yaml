@@ -1,0 +1,23 @@
+name: CurrencyTrackerReborn
+author: nxships
+punchline: Track all your currencies!
+repo_url: https://github.com/NexusFFXIV/CurrencyTrackerReborn
+icon_url: https://raw.githubusercontent.com/NexusFFXIV/CurrencyTrackerReborn/main/CurrencyTrackerReborn.Plugin/images/icon.png
+category_tags:
+  - Utility
+description: |-
+  Track changes of currencies with Time, Location and Note(Source)!
+
+  Also provide something like queries, exporting, adding custom currencies tracker and viewing visualized data.
+
+  Originally created by AtmoOmen; maintained as CurrencyTrackerReborn by nxships.
+tags:
+  - Money
+  - Currency
+  - Tracker
+  - Transaction
+  - Tomestone
+accepts_feedback: true
+feedback_message: |-
+  Please report bugs and request features at:
+  https://github.com/NexusFFXIV/CurrencyTrackerReborn/issues

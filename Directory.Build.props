@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <Authors>nxships</Authors>
+    <Copyright>Copyright (c) nxships. Original work by AtmoOmen.</Copyright>
+    <RepositoryUrl>https://github.com/NexusFFXIV/CurrencyTrackerReborn</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>
