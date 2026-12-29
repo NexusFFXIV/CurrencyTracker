@@ -133,9 +133,32 @@ internal static class ImGuiOm
     }
     public static bool ButtonIconWithTextVertical(FontAwesomeIcon icon, string text, bool small = false)
     {
-        ImGui.PushFont(UiBuilder.IconFont);
-        var clicked = ImGui.Button($"{icon.ToIconString()}\n{text}");
+        var iconFont = UiBuilder.IconFont;
+        var iconText = icon.ToIconString();
+        var fontSize = ImGui.GetFontSize();
+
+        ImGui.PushFont(iconFont);
+        var iconSize = ImGui.CalcTextSize(iconText);
         ImGui.PopFont();
+
+        var textSize = ImGui.CalcTextSize(text);
+        var style = ImGui.GetStyle();
+        var buttonSize = new Vector2(
+            Math.Max(iconSize.X, textSize.X) + style.FramePadding.X * 2,
+            iconSize.Y + textSize.Y + style.ItemInnerSpacing.Y + style.FramePadding.Y * 2);
+
+        var clicked = ImGui.Button("##ButtonIconWithTextVertical", buttonSize);
+        var buttonMin = ImGui.GetItemRectMin();
+        var drawList = ImGui.GetWindowDrawList();
+        var textColor = ImGui.GetColorU32(ImGuiCol.Text);
+        drawList.AddText(iconFont, fontSize,
+            buttonMin + new Vector2((buttonSize.X - iconSize.X) * 0.5f, style.FramePadding.Y),
+            textColor, iconText);
+        drawList.AddText(ImGui.GetFont(), fontSize,
+            buttonMin + new Vector2((buttonSize.X - textSize.X) * 0.5f,
+                style.FramePadding.Y + iconSize.Y + style.ItemInnerSpacing.Y),
+            textColor, text);
+
         if (ImGui.IsItemHovered()) ImGui.SetTooltip(text);
         return clicked;
     }
