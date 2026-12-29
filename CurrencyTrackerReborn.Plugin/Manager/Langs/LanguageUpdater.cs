@@ -7,10 +7,10 @@ namespace CurrencyTrackerReborn.Manager.Langs;
 
 public class LanguageUpdater
 {
-    private const string baseUrl = "https://raw.githubusercontent.com/NexusFFXIV/CurrencyTracker/main/CurrencyTrackerReborn.Plugin/Manager/Langs/";
+    private const string baseUrl = "https://raw.githubusercontent.com/NexusFFXIV/CurrencyTrackerReborn/main/CurrencyTrackerReborn.Plugin/Manager/Langs/";
 
     private const string
-        fallbackBaseUrl = "https://raw.githubusercontents.com/NexusFFXIV/CurrencyTracker/main/CurrencyTrackerReborn.Plugin/Manager/Langs/"; // Mainly for CN players
+        fallbackBaseUrl = "https://raw.githubusercontents.com/NexusFFXIV/CurrencyTrackerReborn/main/CurrencyTrackerReborn.Plugin/Manager/Langs/"; // Mainly for CN players
 
     public static async Task DownloadLanguageFilesAsync()
     {

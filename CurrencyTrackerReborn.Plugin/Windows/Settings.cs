@@ -340,7 +340,7 @@ public class Settings : Window, IDisposable
                 ImGui.TextColored(ImGuiColors.DalamudYellow, "Contact:");
 
                 ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.TankBlue);
-                if (ImGui.Button("GitHub")) Util.OpenLink("https://github.com/NexusFFXIV/CurrencyTracker/");
+                if (ImGui.Button("GitHub")) Util.OpenLink("https://github.com/NexusFFXIV/CurrencyTrackerReborn/");
                 ImGui.PopStyleColor();
 
                 ImGui.Separator();
