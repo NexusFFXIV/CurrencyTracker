@@ -33,7 +33,7 @@ public sealed class Plugin : IDalamudPlugin
     {
         P  = this;
 
-        var migrationError = MigrateLegacyData(pluginInterface);
+        var migrationError = LegacyMigration.Migrate(pluginInterface);
         Service.Init(pluginInterface);
         if (migrationError != null)
             DalamudServices.Instance().Log.Error($"Failed to migrate CurrencyTracker data: {migrationError}");
@@ -42,42 +42,6 @@ public sealed class Plugin : IDalamudPlugin
         DalamudServices.Instance().ClientState.Logout += HandleLogout;
     }
 
-
-    private static string? MigrateLegacyData(IDalamudPluginInterface pluginInterface)
-    {
-        var newDirectory = pluginInterface.ConfigDirectory;
-        var parentDirectory = newDirectory.Parent;
-        if (parentDirectory == null) return null;
-
-        var legacyDirectory = new DirectoryInfo(Path.Combine(parentDirectory.FullName, "CurrencyTracker"));
-        if (!legacyDirectory.Exists ||
-            string.Equals(legacyDirectory.FullName, newDirectory.FullName, StringComparison.OrdinalIgnoreCase))
-            return null;
-
-        const string migrationMarker = ".currencytracker-migration-v1";
-        var markerPath = Path.Combine(newDirectory.FullName, migrationMarker);
-        if (File.Exists(markerPath)) return null;
-
-        try
-        {
-            newDirectory.Create();
-            foreach (var sourceFile in legacyDirectory.EnumerateFiles("*", SearchOption.AllDirectories))
-            {
-                var relativePath = Path.GetRelativePath(legacyDirectory.FullName, sourceFile.FullName);
-                var destinationPath = Path.Combine(newDirectory.FullName, relativePath);
-                var destinationDirectory = Path.GetDirectoryName(destinationPath);
-                if (destinationDirectory != null) Directory.CreateDirectory(destinationDirectory);
-                if (!File.Exists(destinationPath)) File.Copy(sourceFile.FullName, destinationPath);
-            }
-
-            File.WriteAllText(markerPath, "CurrencyTracker data migration completed.");
-            return null;
-        }
-        catch (Exception exception)
-        {
-            return exception.Message;
-        }
-    }
 
     private void HandleLogout(int type, int code)
     {
