@@ -13,13 +13,14 @@ namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
+    private const float CurrencyListDefaultWidth = 240f;
     private static int _dragDropIndex = -1;
 
     private static void CurrencyListboxUI()
     {
         var childScale = new Vector2
         (
-            180 * ImGuiHelpers.GlobalScale + PluginConfig.Instance().ChildWidthOffset,
+            CurrencyListDefaultWidth * ImGuiHelpers.GlobalScale + PluginConfig.Instance().ChildWidthOffset,
             ImGui.GetContentRegionAvail().Y
         );
         ImGui.PushStyleColor(ImGuiCol.ChildBg, ImGui.GetStyle().Colors[(int)ImGuiCol.FrameBg]);

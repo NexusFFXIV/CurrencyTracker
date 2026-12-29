@@ -39,7 +39,7 @@ public partial class Main
 
         var windowWidth = ImGui.GetContentRegionAvail().X -
                           PluginConfig.Instance().ChildWidthOffset -
-                          185 * ImGuiHelpers.GlobalScale;
+                          (CurrencyListDefaultWidth + 5f) * ImGuiHelpers.GlobalScale;
 
         ImGui.SameLine();
         ImGui.PushStyleColor(ImGuiCol.ChildBg, ImGui.GetStyle().Colors[(int)ImGuiCol.FrameBg]);
