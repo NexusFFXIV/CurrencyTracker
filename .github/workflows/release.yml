@@ -2,9 +2,10 @@ name: CI and Release
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [main]
+    tags: ['v*.*.*']
   pull_request:
-    branches: [ main, master ]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,6 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
@@ -35,37 +38,47 @@ jobs:
       - name: Restore
         run: dotnet restore CurrencyTrackerReborn.slnx
 
-      - name: Resolve build version
+      - name: Resolve version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
         id: version
-        shell: bash
-        run: |
-          if [[ "${GITHUB_EVENT_NAME}" == "push" && ("${GITHUB_REF}" == "refs/heads/main" || "${GITHUB_REF}" == "refs/heads/master") ]]; then
-            version="1.7.${GITHUB_RUN_NUMBER}"
-            echo "release=true" >> "$GITHUB_OUTPUT"
-          else
-            version="0.0.0.0"
-            echo "release=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "value=$version" >> "$GITHUB_OUTPUT"
-          echo "Building CurrencyTrackerReborn $version"
-
-      - name: Build
-        run: dotnet build CurrencyTrackerReborn.slnx -c Release -p:Platform=x64 --no-restore -p:Version=${{ steps.version.outputs.value }}
-
-      - name: Package plugin and manifest
-        if: steps.version.outputs.release == 'true'
         shell: pwsh
         run: |
+          $tag = "${{ github.ref_name }}"
+          $full = $tag.Substring(1)
+          $numeric = ($full -split '-')[0]
+          if ($numeric -notmatch '^\d+\.\d+\.\d+$') {
+            Write-Host "::error::Tag '$tag' must use vMAJOR.MINOR.PATCH with an optional pre-release suffix."
+            exit 1
+          }
+          $assemblyVersion = [version]("$numeric.0")
+          $firstReleaseVersion = [version]'1.7.0.0'
+          if ($assemblyVersion -lt $firstReleaseVersion) {
+            Write-Host "::error::The first CurrencyTrackerReborn release must be v1.7.0 or higher; the old CurrencyTracker version was 1.6.8.0."
+            exit 1
+          }
+          "full=$full" >> $env:GITHUB_OUTPUT
+          "assembly=$assemblyVersion" >> $env:GITHUB_OUTPUT
+          Write-Host "Version=$full  AssemblyVersion=$assemblyVersion"
+
+      - name: Build
+        run: >
+          dotnet build CurrencyTrackerReborn.slnx -c Release -p:Platform=x64 --no-restore
+          ${{ startsWith(github.ref, 'refs/tags/v') && format('-p:Version={0}', steps.version.outputs.full) || '' }}
+
+      - name: Package plugin and manifest
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.full }}"
           $artifactDir = "./artifacts"
           New-Item -ItemType Directory -Path $artifactDir -Force | Out-Null
-          $binDir = "./bin"
-          $zip = Get-ChildItem -Recurse -Path $binDir -Filter "latest.zip" | Select-Object -First 1
+          $zip = Get-ChildItem -Recurse -Path ./bin -Filter "latest.zip" | Select-Object -First 1
           if (-not $zip) {
             Write-Host "::error::DalamudPackager output latest.zip was not found."
             exit 1
           }
-          Copy-Item $zip.FullName "$artifactDir/CurrencyTrackerReborn-${{ steps.version.outputs.value }}.zip"
-          $json = Get-ChildItem -Recurse -Path $binDir -Filter "CurrencyTrackerReborn.json" | Select-Object -First 1
+          Copy-Item $zip.FullName "$artifactDir/CurrencyTrackerReborn-$version.zip"
+          $json = Get-ChildItem -Recurse -Path ./bin -Filter "CurrencyTrackerReborn.json" | Select-Object -First 1
           if (-not $json) {
             Write-Host "::error::CurrencyTrackerReborn.json manifest was not found."
             exit 1
@@ -73,12 +86,13 @@ jobs:
           Copy-Item $json.FullName "$artifactDir/CurrencyTrackerReborn.json"
           Get-ChildItem $artifactDir
 
-      - name: Verify manifest version and API
-        if: steps.version.outputs.release == 'true'
+      - name: Verify release package
+        if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
-          $manifest = Get-Content "./artifacts/CurrencyTrackerReborn.json" -Raw | ConvertFrom-Json
-          $expected = "${{ steps.version.outputs.value }}.0"
+          $expected = "${{ steps.version.outputs.assembly }}"
+          $manifestPath = "./artifacts/CurrencyTrackerReborn.json"
+          $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
           if ($manifest.InternalName -ne "CurrencyTrackerReborn") {
             Write-Host "::error::Manifest InternalName is '$($manifest.InternalName)' instead of CurrencyTrackerReborn."
             exit 1
@@ -88,23 +102,66 @@ jobs:
             exit 1
           }
           if ($manifest.DalamudApiLevel -lt 15) {
-            Write-Host "::error::Manifest DalamudApiLevel '$($manifest.DalamudApiLevel)' is below the repo's supported API level 15."
+            Write-Host "::error::Manifest DalamudApiLevel '$($manifest.DalamudApiLevel)' is below API level 15."
             exit 1
           }
-          Write-Host "Manifest identity, version and API level verified."
+
+          $zip = Get-ChildItem ./artifacts -Filter "CurrencyTrackerReborn-*.zip" | Select-Object -First 1
+          Add-Type -AssemblyName System.IO.Compression.ZipFile
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zip.FullName)
+          try {
+            $backslashEntries = @($archive.Entries | Where-Object { $_.FullName -match '\\' })
+            if ($backslashEntries.Count -gt 0) {
+              Write-Host "::error::ZIP entries contain non-portable backslashes."
+              $backslashEntries | ForEach-Object { Write-Host "  $($_.FullName)" }
+              exit 1
+            }
+          } finally {
+            $archive.Dispose()
+          }
+
+          Expand-Archive $zip.FullName -DestinationPath ./verify -Force
+          $dll = Get-ChildItem ./verify -Recurse -Filter "CurrencyTrackerReborn.dll" | Select-Object -First 1
+          if (-not $dll) {
+            Write-Host "::error::CurrencyTrackerReborn.dll was not found in the release ZIP."
+            exit 1
+          }
+          $dllVersion = [System.Reflection.AssemblyName]::GetAssemblyName($dll.FullName).Version.ToString()
+          if ($dllVersion -ne $expected) {
+            Write-Host "::error::Assembly version '$dllVersion' in ZIP does not match '$expected'."
+            exit 1
+          }
+          Write-Host "Manifest and packaged assembly both report $expected."
 
       - name: Upload build artifact
-        if: steps.version.outputs.release == 'true'
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v7
         with:
-          name: CurrencyTrackerReborn-${{ steps.version.outputs.value }}
+          name: CurrencyTrackerReborn-${{ steps.version.outputs.full }}
           path: ./artifacts/*
 
       - name: Create GitHub Release
-        if: steps.version.outputs.release == 'true'
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v${{ steps.version.outputs.value }}
-          name: CurrencyTrackerReborn v${{ steps.version.outputs.value }}
+          name: CurrencyTrackerReborn ${{ github.ref_name }}
           files: ./artifacts/*
           generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+
+      - name: Notify DalamudRepo
+        if: startsWith(github.ref, 'refs/tags/v')
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.DALAMUD_REPO_DISPATCH_TOKEN }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:GH_TOKEN)) {
+            Write-Host "DALAMUD_REPO_DISPATCH_TOKEN is not configured; DalamudRepo will pick up the release on its scheduled rebuild."
+            exit 0
+          }
+          gh api repos/NexusFFXIV/DalamudRepo/dispatches `
+            -F event_type=plugin-release `
+            -F client_payload[plugin]=CurrencyTrackerReborn `
+            -F client_payload[tag]=${{ github.ref_name }} `
+            -F client_payload[prerelease]=${{ contains(github.ref_name, '-') }}
