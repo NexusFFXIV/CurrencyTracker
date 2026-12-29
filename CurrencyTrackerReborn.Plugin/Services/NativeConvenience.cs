@@ -117,7 +117,9 @@ internal static class ImGuiOm
 {
     public static bool ButtonIcon(string id, FontAwesomeIcon icon, string tooltip = "", bool small = false)
     {
+        ImGui.PushFont(UiBuilder.IconFont);
         var clicked = ImGui.Button($"{icon.ToIconString()}##{id}");
+        ImGui.PopFont();
         if (!string.IsNullOrEmpty(tooltip) && ImGui.IsItemHovered()) ImGui.SetTooltip(tooltip);
         return clicked;
     }

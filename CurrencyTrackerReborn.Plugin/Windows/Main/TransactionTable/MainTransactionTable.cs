@@ -142,7 +142,7 @@ public partial class Main
 
         ImGui.SameLine();
         ImGui.BeginDisabled(pageCount <= 0);
-        if (ImGuiOm.ButtonIcon("FirstPageTransactionTable", FontAwesomeIcon.Backward, "", true)) currentPage = 0;
+        if (ImGuiOm.ButtonIcon("FirstPageTransactionTable", FontAwesomeIcon.FastBackward, "", true)) currentPage = 0;
         ImGui.EndDisabled();
 
         ImGui.SameLine();
@@ -160,7 +160,7 @@ public partial class Main
 
         ImGui.SameLine();
         ImGui.BeginDisabled(pageCount <= 0);
-        if (ImGuiOm.ButtonIcon("LastPageTransactionPage", FontAwesomeIcon.Forward, "", true)) currentPage = pageCount;
+        if (ImGuiOm.ButtonIcon("LastPageTransactionPage", FontAwesomeIcon.FastForward, "", true)) currentPage = pageCount - 1;
         ImGui.EndDisabled();
 
         ImGui.SameLine();
