@@ -26,9 +26,8 @@ internal sealed class DalamudServices
     [PluginService] public IGameInteropProvider Hook { get; private set; } = null!;
     [PluginService] public IPluginLog Log { get; private set; } = null!;
     [PluginService] public ITextureProvider Texture { get; private set; } = null!;
-    [PluginService] public IUiBuilder UIBuilder { get; private set; } = null!;
-
     public IDalamudPluginInterface PI { get; private set; } = null!;
+    public IUiBuilder UIBuilder => PI.UiBuilder;
     public DirectoryInfo ConfigDirectory => new(PI.GetPluginConfigDirectory());
     public FileInfo AssemblyLocation => new(typeof(Plugin).Assembly.Location);
     public bool IsDev => System.Diagnostics.Debugger.IsAttached;
