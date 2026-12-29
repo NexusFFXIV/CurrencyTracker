@@ -23,15 +23,9 @@ public static class CurrencyInfo
     public static readonly uint[] PresetCurrencies =
     [
         1,
-        GetSpecialTomestoneID(2),
-        GetSpecialTomestoneID(3),
-        50888, // Ranperre Coin (Patch 7.5)
-        51187, // Treno Rain (Patch 7.5)
-        51188, // Everkeep Certificate of Grade 3 Import (Patch 7.5)
-        51734, // Faded Remnant of Resilience (Patch 7.56)
-        51735, // Bright Remnant of Resilience (Patch 7.56)
-        51975, // Enlightenment Silver Obol (Patch 7.55)
-        51976  // Enlightenment Gold Obol (Patch 7.55)
+        GetSpecialTomestoneID(1), // Allagan Tomestone of Poetics (legacy)
+        GetSpecialTomestoneID(2), // Active uncapped tomestone
+        GetSpecialTomestoneID(3)  // Active capped tomestone
     ];
 
     public static readonly Dictionary<ulong, Dictionary<uint, long>> CurrencyAmountCache = [];
