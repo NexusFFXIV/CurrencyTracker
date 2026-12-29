@@ -40,6 +40,7 @@ public partial class Main
                 ImGui.Indent(3f);
                 if (ImGuiOm.SelectableImageWithText(currencyIcon, ImGuiHelpers.ScaledVector2(20f), currencyName, id == SelectedCurrencyID))
                     LoadCurrencyTransactions(id);
+                ImGuiOm.TooltipHover(currencyName);
 
                 ImGui.Unindent(3f);
 
