@@ -149,7 +149,9 @@ internal static class ImGuiOm
     }
     public static void TooltipHover(string text) { if (ImGui.IsItemHovered()) ImGui.SetTooltip(text); }
     public static bool Selectable(string text, bool selected = false, ImGuiSelectableFlags flags = ImGuiSelectableFlags.None) => ImGui.Selectable(text, selected, flags);
-    public static bool SelectableFillCell(string text) => ImGui.Selectable(text, false, ImGuiSelectableFlags.SpanAllColumns);
+    // Keep this selectable inside its current table column. Spanning all columns
+    // lets the first header labels take hover/clicks away from controls in later columns.
+    public static bool SelectableFillCell(string text) => ImGui.Selectable(text, false);
     public static bool SelectableIconCentered(string id, FontAwesomeIcon icon, bool selected = false, ImGuiSelectableFlags flags = ImGuiSelectableFlags.None, bool disabled = false)
     {
         ImGui.BeginDisabled(disabled);
