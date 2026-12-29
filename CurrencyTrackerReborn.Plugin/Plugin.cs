@@ -18,7 +18,7 @@ namespace CurrencyTracker;
 
 public sealed class Plugin : IDalamudPlugin
 {
-    public static string Name => "Currency Tracker";
+    public static string Name => "CurrencyTrackerReborn";
     
     public const  string COMMAND_NAME = "/ct";
 
@@ -26,17 +26,57 @@ public sealed class Plugin : IDalamudPlugin
     public string         PlayerDataFolder => GetCurrentCharacterDataFolder();
 
 
-    public          WindowSystem WindowSystem = new("CurrencyTracker");
+    public          WindowSystem WindowSystem = new("CurrencyTrackerReborn");
     internal static Plugin       P            = null!;
 
     public Plugin(IDalamudPluginInterface pluginInterface)
     {
         P  = this;
 
+        var migrationError = MigrateLegacyData(pluginInterface);
         Service.Init(pluginInterface);
+        if (migrationError != null)
+            DService.Instance().Log.Error($"Failed to migrate CurrencyTracker data: {migrationError}");
 
         DService.Instance().ClientState.Login  += HandleLogin;
         DService.Instance().ClientState.Logout += HandleLogout;
+    }
+
+
+    private static string? MigrateLegacyData(IDalamudPluginInterface pluginInterface)
+    {
+        var newDirectory = pluginInterface.ConfigDirectory;
+        var parentDirectory = newDirectory.Parent;
+        if (parentDirectory == null) return null;
+
+        var legacyDirectory = new DirectoryInfo(Path.Combine(parentDirectory.FullName, "CurrencyTracker"));
+        if (!legacyDirectory.Exists ||
+            string.Equals(legacyDirectory.FullName, newDirectory.FullName, StringComparison.OrdinalIgnoreCase))
+            return null;
+
+        const string migrationMarker = ".currencytracker-migration-v1";
+        var markerPath = Path.Combine(newDirectory.FullName, migrationMarker);
+        if (File.Exists(markerPath)) return null;
+
+        try
+        {
+            newDirectory.Create();
+            foreach (var sourceFile in legacyDirectory.EnumerateFiles("*", SearchOption.AllDirectories))
+            {
+                var relativePath = Path.GetRelativePath(legacyDirectory.FullName, sourceFile.FullName);
+                var destinationPath = Path.Combine(newDirectory.FullName, relativePath);
+                var destinationDirectory = Path.GetDirectoryName(destinationPath);
+                if (destinationDirectory != null) Directory.CreateDirectory(destinationDirectory);
+                if (!File.Exists(destinationPath)) File.Copy(sourceFile.FullName, destinationPath);
+            }
+
+            File.WriteAllText(markerPath, "CurrencyTracker data migration completed.");
+            return null;
+        }
+        catch (Exception exception)
+        {
+            return exception.Message;
+        }
     }
 
     private void HandleLogout(int type, int code)

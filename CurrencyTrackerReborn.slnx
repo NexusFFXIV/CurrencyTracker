@@ -2,7 +2,7 @@
   <Configurations>
     <Platform Name="x64" />
   </Configurations>
-  <Project Path="CurrencyTracker/CurrencyTracker.csproj">
+  <Project Path="CurrencyTrackerReborn.Plugin/CurrencyTrackerReborn.Plugin.csproj">
     <Platform Project="x64" />
   </Project>
   <Project Path="OmenTools/OmenTools.csproj">

@@ -1,0 +1,112 @@
+name: CI and Release
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout (including OmenTools submodule)
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install current Dalamud API
+        shell: pwsh
+        run: |
+          $hookDir = Join-Path $HOME ".xlcore/dalamud/Hooks/dev"
+          New-Item -ItemType Directory -Path $hookDir -Force | Out-Null
+          Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile latest.zip
+          Expand-Archive -Path latest.zip -DestinationPath $hookDir -Force
+
+      - name: Restore
+        run: dotnet restore CurrencyTrackerReborn.slnx
+
+      - name: Resolve build version
+        id: version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "push" && ("${GITHUB_REF}" == "refs/heads/main" || "${GITHUB_REF}" == "refs/heads/master") ]]; then
+            version="1.7.${GITHUB_RUN_NUMBER}"
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            version="0.0.0.0"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+          echo "Building CurrencyTrackerReborn $version"
+
+      - name: Build
+        run: dotnet build CurrencyTrackerReborn.slnx -c Release -p:Platform=x64 --no-restore -p:Version=${{ steps.version.outputs.value }}
+
+      - name: Package plugin and manifest
+        if: steps.version.outputs.release == 'true'
+        shell: pwsh
+        run: |
+          $artifactDir = "./artifacts"
+          New-Item -ItemType Directory -Path $artifactDir -Force | Out-Null
+          $binDir = "./bin"
+          $zip = Get-ChildItem -Recurse -Path $binDir -Filter "latest.zip" | Select-Object -First 1
+          if (-not $zip) {
+            Write-Host "::error::DalamudPackager output latest.zip was not found."
+            exit 1
+          }
+          Copy-Item $zip.FullName "$artifactDir/CurrencyTrackerReborn-${{ steps.version.outputs.value }}.zip"
+          $json = Get-ChildItem -Recurse -Path $binDir -Filter "CurrencyTrackerReborn.json" | Select-Object -First 1
+          if (-not $json) {
+            Write-Host "::error::CurrencyTrackerReborn.json manifest was not found."
+            exit 1
+          }
+          Copy-Item $json.FullName "$artifactDir/CurrencyTrackerReborn.json"
+          Get-ChildItem $artifactDir
+
+      - name: Verify manifest version and API
+        if: steps.version.outputs.release == 'true'
+        shell: pwsh
+        run: |
+          $manifest = Get-Content "./artifacts/CurrencyTrackerReborn.json" -Raw | ConvertFrom-Json
+          $expected = "${{ steps.version.outputs.value }}.0"
+          if ($manifest.InternalName -ne "CurrencyTrackerReborn") {
+            Write-Host "::error::Manifest InternalName is '$($manifest.InternalName)' instead of CurrencyTrackerReborn."
+            exit 1
+          }
+          if ($manifest.AssemblyVersion -ne $expected) {
+            Write-Host "::error::Manifest AssemblyVersion '$($manifest.AssemblyVersion)' does not match '$expected'."
+            exit 1
+          }
+          if ($manifest.DalamudApiLevel -lt 15) {
+            Write-Host "::error::Manifest DalamudApiLevel '$($manifest.DalamudApiLevel)' is below the repo's supported API level 15."
+            exit 1
+          }
+          Write-Host "Manifest identity, version and API level verified."
+
+      - name: Upload build artifact
+        if: steps.version.outputs.release == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: CurrencyTrackerReborn-${{ steps.version.outputs.value }}
+          path: ./artifacts/*
+
+      - name: Create GitHub Release
+        if: steps.version.outputs.release == 'true'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ steps.version.outputs.value }}
+          name: CurrencyTrackerReborn v${{ steps.version.outputs.value }}
+          files: ./artifacts/*
+          generate_release_notes: true
