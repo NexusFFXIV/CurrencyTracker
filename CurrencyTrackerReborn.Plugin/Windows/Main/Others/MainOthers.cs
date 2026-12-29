@@ -60,7 +60,7 @@ public partial class Main
         {
             ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.TankBlue);
             if (ImGui.Button("GitHub Issue"))
-                Util.OpenLink("https://github.com/AtmoOmen/CurrencyTracker/issues");
+                Util.OpenLink("https://github.com/NexusFFXIV/CurrencyTracker/issues");
             ImGui.PopStyleColor();
 
             ImGui.SameLine();
