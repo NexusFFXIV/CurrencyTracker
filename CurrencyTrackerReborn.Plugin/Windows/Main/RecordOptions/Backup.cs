@@ -17,6 +17,7 @@ public partial class Main
     {
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Save, Service.Lang.GetText("Backup")))
             ImGui.OpenPopup("BackupUI");
+        ImGuiOm.TooltipHover(Service.Lang.GetText("Backup"));
 
         if (ImGui.BeginPopup("BackupUI"))
         {
@@ -39,6 +40,7 @@ public partial class Main
                 TransactionsHandler.BackupTransactions(P.PlayerDataFolder, PluginConfig.Instance().MaxBackupFilesCount);
             DalamudServices.Instance().Chat.Print(Service.Lang.GetText("BackupHelp4", filePath));
         }
+        ImGuiOm.TooltipHover(Service.Lang.GetText("BackupCurrentCharacter"));
 
         ImGui.SameLine();
 
@@ -74,6 +76,7 @@ public partial class Main
                 foreach (var chara in failCharacters) DalamudServices.Instance().Chat.PrintError(chara);
             }
         }
+        ImGuiOm.TooltipHover(Service.Lang.GetText("BackupAllCharacter"));
     }
 
     private static void AutoBackupUI()

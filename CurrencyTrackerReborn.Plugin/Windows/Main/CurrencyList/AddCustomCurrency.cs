@@ -22,7 +22,7 @@ public partial class Main
 
     private static void AddCustomCurrencyUI(float buttonWidth)
     {
-        if (ButtonIconSelectable("AddCurrency", buttonWidth, FontAwesomeIcon.Plus))
+        if (ButtonIconSelectable("AddCurrency", buttonWidth, FontAwesomeIcon.Plus, Service.Lang.GetText("Add")))
         {
             ImGui.OpenPopup("AddCustomCurrency");
             _currencyDicACC ??= ItemHandler.ItemNames;
@@ -97,7 +97,7 @@ public partial class Main
 
             ImGui.SameLine();
 
-            if (ImGuiOm.ButtonIcon("AddCustomCurrency", FontAwesomeIcon.Plus, "", true))
+            if (ImGuiOm.ButtonIcon("AddCustomCurrency", FontAwesomeIcon.Plus, Service.Lang.GetText("Add"), true))
             {
                 if (_currencyIDACC == 0)
                 {

@@ -39,6 +39,7 @@ public partial class Main
     {
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Folder, Service.Lang.GetText("OpenDataFolder")))
             FileHelper.OpenDirectory(P.PlayerDataFolder);
+        ImGuiOm.TooltipHover(Service.Lang.GetText("OpenDataFolder"));
     }
 
     // 图表窗口 Graphs Window
@@ -47,6 +48,7 @@ public partial class Main
         ImGui.BeginDisabled(SelectedCurrencyID == 0 || currentTransactions.Count <= 1);
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.ChartBar, Service.Lang.GetText("Graphs")))
             PluginWindowManager.Instance().Get<GraphWindow>().IsOpen ^= true;
+        ImGuiOm.TooltipHover(Service.Lang.GetText("Graphs"));
         ImGui.EndDisabled();
     }
 
@@ -55,23 +57,27 @@ public partial class Main
     {
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.QuestionCircle, $"{Service.Lang.GetText("NeedHelp")}"))
             ImGui.OpenPopup("NeedHelp");
+        ImGuiOm.TooltipHover(Service.Lang.GetText("NeedHelp"));
 
         if (ImGui.BeginPopup("NeedHelp"))
         {
             ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.TankBlue);
             if (ImGui.Button("GitHub Issue"))
                 Util.OpenLink("https://github.com/NexusFFXIV/CurrencyTrackerReborn/issues");
+            ImGuiOm.TooltipHover("Open a GitHub issue");
             ImGui.PopStyleColor();
 
             ImGui.SameLine();
             ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.ParsedPurple);
             if (ImGui.Button("Discord Thread"))
                 Util.OpenLink("https://discord.com/channels/581875019861328007/1019646133305344090/threads/1163039624957010021");
+            ImGuiOm.TooltipHover("Open the Discord support thread");
             ImGui.PopStyleColor();
 
             ImGui.SameLine();
             if (ImGui.Button("QQ 频道"))
                 Util.OpenLink("https://pd.qq.com/s/fttirpnql");
+            ImGuiOm.TooltipHover("Open the QQ channel");
             ImGui.EndPopup();
         }
     }
@@ -81,6 +87,7 @@ public partial class Main
     {
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Globe, "Languages"))
             ImGui.OpenPopup("LanguagesList");
+        ImGuiOm.TooltipHover("Languages");
 
         if (ImGui.BeginPopup("LanguagesList"))
         {

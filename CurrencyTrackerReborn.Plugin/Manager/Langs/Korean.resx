@@ -659,4 +659,19 @@
     <data name="DisplayCurrencyOverviewInGilHUD" xml:space="preserve">
     <value>길 HUD에서 화폐 개요 보이기</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>새로 고침</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>표 도구</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>거래 보기</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>최신 거래 먼저 표시</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>오래된 거래 먼저 표시</value>
+  </data>
 </root>

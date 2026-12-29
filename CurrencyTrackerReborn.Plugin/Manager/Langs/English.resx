@@ -766,4 +766,19 @@ Two-Way Merge: Calculate positive and negative Changes together when merging.</v
     <data name="Past30Days" xml:space="preserve">
     <value>Past 30 Days</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>Table tools</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>Transaction view</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>Show newest transactions first</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>Show oldest transactions first</value>
+  </data>
 </root>

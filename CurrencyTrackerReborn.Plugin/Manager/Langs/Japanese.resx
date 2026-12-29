@@ -766,4 +766,19 @@
     <data name="Past30Days" xml:space="preserve">
     <value>過去30日間</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>テーブルツール</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>取引表示</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>新しい取引を先に表示</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>古い取引を先に表示</value>
+  </data>
 </root>

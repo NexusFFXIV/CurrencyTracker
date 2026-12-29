@@ -687,4 +687,19 @@
     <data name="DisplayCurrencyOverviewInGilHUD" xml:space="preserve">
     <value>Währungsübersicht innerhalb des Gil HUDs anzeigen</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>Tabellenwerkzeuge</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>Transaktionsansicht</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>Neueste Einträge zuerst anzeigen</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>Älteste Einträge zuerst anzeigen</value>
+  </data>
 </root>

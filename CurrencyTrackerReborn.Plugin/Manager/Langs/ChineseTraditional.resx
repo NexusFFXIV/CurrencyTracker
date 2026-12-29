@@ -766,4 +766,19 @@
     <data name="Past30Days" xml:space="preserve">
     <value>過去 30 天</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>表格工具</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>交易紀錄檢視</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>最新記錄優先顯示</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>最早記錄優先顯示</value>
+  </data>
 </root>

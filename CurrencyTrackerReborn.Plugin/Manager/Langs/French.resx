@@ -766,4 +766,19 @@ Seuil</value>
     <data name="Past30Days" xml:space="preserve">
     <value>30 derniers jours</value>
   </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="TableTools" xml:space="preserve">
+    <value>Outils du tableau</value>
+  </data>
+  <data name="TransactionView" xml:space="preserve">
+    <value>Vue des transactions</value>
+  </data>
+  <data name="SortNewestFirst" xml:space="preserve">
+    <value>Afficher les plus récentes en premier</value>
+  </data>
+  <data name="SortOldestFirst" xml:space="preserve">
+    <value>Afficher les plus anciennes en premier</value>
+  </data>
 </root>

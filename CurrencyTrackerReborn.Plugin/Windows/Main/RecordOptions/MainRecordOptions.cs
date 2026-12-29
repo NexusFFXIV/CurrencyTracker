@@ -29,12 +29,14 @@ public partial class Main
     {
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Cog, Service.Lang.GetText("Settings")))
             PluginWindowManager.Instance().Get<Settings>().IsOpen ^= true;
+        ImGuiOm.TooltipHover(Service.Lang.GetText("Settings"));
     }
 
     private void MergeTransactionUI()
     {
         ImGui.BeginDisabled(SelectedCurrencyID == 0 || currentTransactions.Count <= 1);
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.ObjectGroup, Service.Lang.GetText("Merge"))) ImGui.OpenPopup("MergeTransactions");
+        ImGuiOm.TooltipHover(Service.Lang.GetText("Merge"));
         ImGui.EndDisabled();
 
         using (var popup = ImRaii.Popup("MergeTransactions"))
@@ -54,9 +56,11 @@ public partial class Main
                 ImGuiOm.HelpMarker($"{Service.Lang.GetText("MergeTransactionsHelp3")}");
 
                 if (ImGui.Button(Service.Lang.GetText("TwoWayMerge"))) MergeTransactionHandler(false);
+                ImGuiOm.TooltipHover(Service.Lang.GetText("TwoWayMerge"));
 
                 ImGui.SameLine();
                 if (ImGui.Button(Service.Lang.GetText("OneWayMerge"))) MergeTransactionHandler(true);
+                ImGuiOm.TooltipHover(Service.Lang.GetText("OneWayMerge"));
             }
         }
     }
@@ -78,6 +82,7 @@ public partial class Main
     {
         ImGui.BeginDisabled(SelectedCurrencyID == 0 || currentTransactions.Count <= 0);
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.FileExport, Service.Lang.GetText("Export"))) ImGui.OpenPopup("ExportFileRename");
+        ImGuiOm.TooltipHover(Service.Lang.GetText("Export"));
         ImGui.EndDisabled();
 
         using var popup = ImRaii.Popup("ExportFileRename");
@@ -114,7 +119,10 @@ public partial class Main
             {
                 if (currentTransactions.Count == 0) return;
 
-                var selectedTransactions = currentTransactions.Select(x => x.Transaction).ToList();
+                var selectedTransactions = currentTransactions
+                    .Select(x => x.Transaction)
+                    .OrderBy(x => x.TimeStamp)
+                    .ToList();
                 DalamudServices.Instance().Chat.Print
                 (
                     $"{Service.Lang.GetText("ExportFileMessage")} {TransactionsHandler.ExportData(selectedTransactions, exportFileName, SelectedCurrencyID, exportDataFileType)}"

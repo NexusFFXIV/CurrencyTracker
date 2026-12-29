@@ -95,7 +95,7 @@ public class GraphWindow : Window, IDisposable
         ImGui.SameLine();
         ImGui.SetCursorPosY(currentCursorPos.Y + 2f);
 
-        if (ImGui.Button(FontAwesomeIcon.SyncAlt.ToIconString()))
+        if (ImGuiOm.ButtonIcon("RefreshGraph", FontAwesomeIcon.SyncAlt, Service.Lang.GetText("Refresh"), true))
         {
             AmountGraphPlot.Instance.ClearCachedData();
             ChangeGraphPlot.Instance.ClearCachedData();
