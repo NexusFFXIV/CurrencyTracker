@@ -6,5 +6,6 @@
     <RepositoryType>git</RepositoryType>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 </Project>
