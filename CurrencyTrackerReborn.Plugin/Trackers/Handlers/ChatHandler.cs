@@ -1,12 +1,11 @@
 using System.Collections.Generic;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Game.Chat;
 using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling;
-using OmenTools.Threading.TaskHelper;
 
-namespace CurrencyTracker.Trackers.Handlers;
+namespace CurrencyTrackerReborn.Trackers.Handlers;
 
 public class ChatHandler : TrackerHandlerBase
 {
@@ -18,7 +17,7 @@ public class ChatHandler : TrackerHandlerBase
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = 5000 };
 
-        DService.Instance().Chat.ChatMessage += OnChatMessage;
+        DalamudServices.Instance().Chat.ChatMessage += OnChatMessage;
     }
 
     private void OnChatMessage(IHandleableChatMessage message)
@@ -35,7 +34,7 @@ public class ChatHandler : TrackerHandlerBase
 
     protected override void OnUninit()
     {
-        DService.Instance().Chat.ChatMessage -= OnChatMessage;
+        DalamudServices.Instance().Chat.ChatMessage -= OnChatMessage;
         TaskHelper?.Abort();
         TaskHelper = null;
     }

@@ -1,17 +1,16 @@
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Plugin.Services;
-using OmenTools.OmenService;
-using OmenTools.Threading.TaskHelper;
+using CurrencyTrackerReborn.Services;
 using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public unsafe class MobDrops : TrackerComponentBase
 {
@@ -26,13 +25,13 @@ public unsafe class MobDrops : TrackerComponentBase
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = 10_000 };
 
-        DService.Instance().Condition.ConditionChange += OnConditionChange;
-        DService.Instance().Framework.Update          += OnUpdate;
+        DalamudServices.Instance().Condition.ConditionChange += OnConditionChange;
+        DalamudServices.Instance().Framework.Update          += OnUpdate;
     }
 
     private void OnConditionChange(ConditionFlag flag, bool value)
     {
-        if (flag != ConditionFlag.InCombat || DService.Instance().Condition.IsBoundByDuty) return;
+        if (flag != ConditionFlag.InCombat || DalamudServices.Instance().Condition[ConditionFlag.BoundByDuty]) return;
 
         if (value)
         {
@@ -57,22 +56,22 @@ public unsafe class MobDrops : TrackerComponentBase
         var currentTarget = TargetManager.Target;
         if (currentTarget == null) return;
         var targetName = currentTarget.Name.ToString();
-        if (EnemiesList.ContainsKey(currentTarget.GameObjectID) || EnemiesList.ContainsValue(targetName)) return;
+        if (EnemiesList.ContainsKey(currentTarget.GameObjectId) || EnemiesList.ContainsValue(targetName)) return;
         if (currentTarget.ObjectKind != ObjectKind.BattleNpc) return;
 
         var gameObj = (GameObject*)currentTarget.Address;
         if (gameObj         == null) return;
         if (gameObj->FateId != 0) return;
 
-        EnemiesList[currentTarget.GameObjectID] = targetName;
-        DService.Instance().Log.Debug($"Added {targetName} to the mob list");
+        EnemiesList[currentTarget.GameObjectId] = targetName;
+        DalamudServices.Instance().Log.Debug($"Added {targetName} to the mob list");
     }
 
     private bool? EndMobDropsHandler()
     {
-        if (DService.Instance().Condition[ConditionFlag.InCombat] || EnemiesList.Count <= 0) return true;
+        if (DalamudServices.Instance().Condition[ConditionFlag.InCombat] || EnemiesList.Count <= 0) return true;
 
-        DService.Instance().Log.Debug("Combat Ends, Currency Change Check Starts.");
+        DalamudServices.Instance().Log.Debug("Combat Ends, Currency Change Check Starts.");
         var items = inventoryHandler?.Items ?? [];
         TrackerManager.CheckCurrencies
         (
@@ -87,15 +86,15 @@ public unsafe class MobDrops : TrackerComponentBase
         HandlerManager.ChatHandler.IsBlocked = false;
         HandlerManager.Nullify(ref inventoryHandler);
         IsOnCombat = false;
-        DService.Instance().Log.Debug("Currency Change Check Completes.");
+        DalamudServices.Instance().Log.Debug("Currency Change Check Completes.");
 
         return true;
     }
 
     protected override void OnUninit()
     {
-        DService.Instance().Condition.ConditionChange -= OnConditionChange;
-        DService.Instance().Framework.Update          -= OnUpdate;
+        DalamudServices.Instance().Condition.ConditionChange -= OnConditionChange;
+        DalamudServices.Instance().Framework.Update          -= OnUpdate;
         IsOnCombat                                    =  false;
 
         HandlerManager.Nullify(ref inventoryHandler);

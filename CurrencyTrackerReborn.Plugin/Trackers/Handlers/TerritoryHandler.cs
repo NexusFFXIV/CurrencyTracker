@@ -1,10 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Manager;
+using CurrencyTrackerReborn.Manager;
 using Lumina.Excel.Sheets;
-using OmenTools.Interop.Game.Lumina;
 
-namespace CurrencyTracker.Trackers.Handlers;
+namespace CurrencyTrackerReborn.Trackers.Handlers;
 
 public class TerritoryHandler : TrackerHandlerBase
 {
@@ -19,7 +18,7 @@ public class TerritoryHandler : TrackerHandlerBase
     {
         LoadTerritoryNames();
         InitLocation();
-        DService.Instance().ClientState.TerritoryChanged += OnZoneChange;
+        DalamudServices.Instance().ClientState.TerritoryChanged += OnZoneChange;
     }
 
     private static void LoadTerritoryNames()
@@ -38,7 +37,7 @@ public class TerritoryHandler : TrackerHandlerBase
 
     private static void InitLocation()
     {
-        CurrentLocationID   = PreviousLocationID   = DService.Instance().ClientState.TerritoryType;
+        CurrentLocationID   = PreviousLocationID   = DalamudServices.Instance().ClientState.TerritoryType;
         CurrentLocationName = PreviousLocationName = GetLocationName(CurrentLocationID);
     }
 
@@ -63,7 +62,7 @@ public class TerritoryHandler : TrackerHandlerBase
 
     protected override void OnUninit()
     {
-        DService.Instance().ClientState.TerritoryChanged -= OnZoneChange;
+        DalamudServices.Instance().ClientState.TerritoryChanged -= OnZoneChange;
         TerritoryNames?.Clear();
         TerritoryNames = null;
         ResetLocations();

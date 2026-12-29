@@ -1,20 +1,20 @@
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Utility;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 // 过时，需要重写 Outdated, Need Rewrite
 public class FateRewards : TrackerComponentBase
 {
     protected override void OnInit()
     {
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreSetup,    "FateReward", FateHandler);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "FateReward", FateHandler);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "FateReward", FateHandler);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreSetup,    "FateReward", FateHandler);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "FateReward", FateHandler);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "FateReward", FateHandler);
     }
 
     private static unsafe void FateHandler(AddonEvent type, AddonArgs args)
@@ -26,7 +26,7 @@ public class FateRewards : TrackerComponentBase
                 break;
             case AddonEvent.PostSetup:
                 var addon = args.Addon.ToStruct();
-                if (!addon->IsAddonAndNodesReady()) return;
+                if (!AtkAddonExtensions.IsAddonAndNodesReady(addon)) return;
 
                 var textNode = addon->GetTextNodeById(6);
                 if (textNode == null) return;
@@ -41,12 +41,12 @@ public class FateRewards : TrackerComponentBase
                 );
                 break;
             case AddonEvent.PreFinalize:
-                if (!DService.Instance().Condition.IsOccupiedInEvent)
+                if (!DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent])
                     HandlerManager.ChatHandler.IsBlocked = false;
                 break;
         }
     }
 
     protected override void OnUninit() =>
-        DService.Instance().AddonLifecycle.UnregisterListener(FateHandler);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(FateHandler);
 }

@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using Lumina.Excel.Sheets;
-using OmenTools.Interop.Game.Lumina;
 
-namespace CurrencyTracker.Trackers.Handlers;
+namespace CurrencyTrackerReborn.Trackers.Handlers;
 
 public class ItemHandler : TrackerHandlerBase
 {

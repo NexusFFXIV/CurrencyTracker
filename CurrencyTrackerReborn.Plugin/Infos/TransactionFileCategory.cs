@@ -1,4 +1,4 @@
-namespace CurrencyTracker.Infos;
+namespace CurrencyTrackerReborn.Infos;
 
 public enum TransactionFileCategory
 {

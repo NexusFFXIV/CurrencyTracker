@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <Authors>nxships</Authors>
+    <Copyright>Copyright (c) nxships. Original work by AtmoOmen.</Copyright>
+    <RepositoryUrl>https://github.com/NexusFFXIV/CurrencyTracker</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

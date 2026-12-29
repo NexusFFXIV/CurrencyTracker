@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
 using FFXIVClientStructs.FFXIV.Client.Game;
 
-namespace CurrencyTracker.Utilities;
+namespace CurrencyTrackerReborn.Utilities;
 
 public static class Helpers
 {

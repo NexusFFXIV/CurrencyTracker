@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
 using IntervalUtility;
 
-namespace CurrencyTracker.Infos;
+namespace CurrencyTrackerReborn.Infos;
 
 public static class CurrencyInterval
 {

@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Trackers.Components;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Trackers.Components;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
@@ -37,7 +37,7 @@ public partial class Main
         {
             var filePath =
                 TransactionsHandler.BackupTransactions(P.PlayerDataFolder, PluginConfig.Instance().MaxBackupFilesCount);
-            DService.Instance().Chat.Print(Service.Lang.GetText("BackupHelp4", filePath));
+            DalamudServices.Instance().Chat.Print(Service.Lang.GetText("BackupHelp4", filePath));
         }
 
         ImGui.SameLine();
@@ -51,7 +51,7 @@ public partial class Main
             {
                 var backupPath = Path.Join
                 (
-                    DService.Instance().PI.ConfigDirectory.FullName,
+                    DalamudServices.Instance().PI.ConfigDirectory.FullName,
                     $"{character.Name}_{character.Server}"
                 );
                 if (string.IsNullOrEmpty
@@ -62,7 +62,7 @@ public partial class Main
                 else successCount++;
             }
 
-            DService.Instance().Chat.Print
+            DalamudServices.Instance().Chat.Print
             (
                 Service.Lang.GetText("BackupHelp1", successCount) +
                 (failCharacters.Count != 0 ? Service.Lang.GetText("BackupHelp2", failCharacters.Count) : "")
@@ -70,8 +70,8 @@ public partial class Main
 
             if (failCharacters.Count != 0)
             {
-                DService.Instance().Chat.PrintError(Service.Lang.GetText("BackupHelp3"));
-                foreach (var chara in failCharacters) DService.Instance().Chat.PrintError(chara);
+                DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("BackupHelp3"));
+                foreach (var chara in failCharacters) DalamudServices.Instance().Chat.PrintError(chara);
             }
         }
     }

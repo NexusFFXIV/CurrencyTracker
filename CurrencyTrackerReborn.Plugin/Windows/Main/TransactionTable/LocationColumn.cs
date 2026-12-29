@@ -1,8 +1,8 @@
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
 using Dalamud.Interface.Utility;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public class LocationColumn : TableColumn
 {
@@ -68,7 +68,7 @@ public class LocationColumn : TableColumn
                 );
 
                 if (failCount == 0) RefreshTable();
-                else DService.Instance().Chat.PrintError($"{Service.Lang.GetText("EditFailed")}");
+                else DalamudServices.Instance().Chat.PrintError($"{Service.Lang.GetText("EditFailed")}");
             }
 
             ImGui.EndPopup();

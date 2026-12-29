@@ -5,7 +5,4 @@
   <Project Path="CurrencyTrackerReborn.Plugin/CurrencyTrackerReborn.Plugin.csproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="OmenTools/OmenTools.csproj">
-    <Platform Project="x64" />
-  </Project>
 </Solution>

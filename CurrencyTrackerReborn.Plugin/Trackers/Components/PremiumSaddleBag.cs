@@ -1,12 +1,11 @@
 using System.Collections.Generic;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using FFXIVClientStructs.FFXIV.Client.Game;
-using OmenTools.Threading.TaskHelper;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class PremiumSaddleBag : TrackerComponentBase
 {
@@ -24,8 +23,8 @@ public class PremiumSaddleBag : TrackerComponentBase
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = int.MaxValue };
 
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "InventoryBuddy", OnPremiumSaddleBag);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "InventoryBuddy", OnPremiumSaddleBag);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "InventoryBuddy", OnPremiumSaddleBag);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "InventoryBuddy", OnPremiumSaddleBag);
     }
 
     private unsafe void OnPremiumSaddleBag(AddonEvent type, AddonArgs args)
@@ -33,7 +32,7 @@ public class PremiumSaddleBag : TrackerComponentBase
         switch (type)
         {
             case AddonEvent.PostSetup:
-                windowTitle = args.Addon.ToStruct()->GetWindowTitle();
+                windowTitle = AtkAddonExtensions.GetWindowTitle(args.Addon.ToStruct());
                 TaskHelper.Enqueue(PSaddleBagScanner);
 
                 break;
@@ -58,7 +57,7 @@ public class PremiumSaddleBag : TrackerComponentBase
 
     protected override void OnUninit()
     {
-        DService.Instance().AddonLifecycle.UnregisterListener(OnPremiumSaddleBag);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(OnPremiumSaddleBag);
 
         windowTitle = string.Empty;
         InventoryItemCount.Clear();

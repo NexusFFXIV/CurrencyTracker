@@ -1,10 +1,10 @@
 using System.Numerics;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Trackers.Components;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Trackers.Components;
 using Dalamud.Configuration;
 using Newtonsoft.Json;
 
-namespace CurrencyTracker.Internal;
+namespace CurrencyTrackerReborn.Internal;
 
 [Serializable]
 public class PluginConfig : IPluginConfiguration
@@ -100,7 +100,7 @@ public class PluginConfig : IPluginConfiguration
 
     private Dictionary<uint, string> GetAllCurrencies()
     {
-        DService.Instance().Log.Debug("Successfully reacquire all currencies");
+        DalamudServices.Instance().Log.Debug("Successfully reacquire all currencies");
 
         var hasDuplicateCurrency = false;
         foreach (var currencyId in PresetCurrencies.Keys)
@@ -176,12 +176,12 @@ public class PluginConfig : IPluginConfiguration
 
     internal static void Reload()
     {
-        InstanceInternal                  =   DService.Instance().PI.GetPluginConfig() as PluginConfig ?? new();
+        InstanceInternal                  =   DalamudServices.Instance().PI.GetPluginConfig() as PluginConfig ?? new();
         InstanceInternal.PresetCurrencies ??= [];
         InstanceInternal.CustomCurrencies ??= [];
         InstanceInternal.Save();
     }
 
     internal void Save() =>
-        DService.Instance().PI.SavePluginConfig(this);
+        DalamudServices.Instance().PI.SavePluginConfig(this);
 }

@@ -1,12 +1,11 @@
 using System;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Manager.Transactions;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Manager.Transactions;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Windowing;
-using OmenTools.Threading.TaskHelper;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public class DisplayTransaction
 {
@@ -46,7 +45,7 @@ public partial class Main : Window, IDisposable
 
     public override void Draw()
     {
-        if (!DService.Instance().ClientState.IsLoggedIn) return;
+        if (!DalamudServices.Instance().ClientState.IsLoggedIn) return;
 
         DrawCategory(ref ShowRecordOptions, Service.Lang.GetText("Category-RecordOptions"), RecordOptionsUI);
         if (!ShowRecordOptions && !ShowOthers) ImGui.SameLine();

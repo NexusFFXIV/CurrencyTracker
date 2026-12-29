@@ -1,20 +1,18 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Windows;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Windows;
 using Dalamud.Game.Addon.Events;
 using Dalamud.Game.Addon.Events.EventDataTypes;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
-using OmenTools.Interop.Game.Helpers;
-using OmenTools.Threading;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public unsafe class MoneyAddonExpand : TrackerComponentBase
 {
@@ -27,8 +25,8 @@ public unsafe class MoneyAddonExpand : TrackerComponentBase
     {
         overlay ??= new();
 
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreDraw,     "_Money", OnMoneyUI);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "_Money", OnMoneyUI);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreDraw,     "_Money", OnMoneyUI);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "_Money", OnMoneyUI);
     }
 
     private static void OnMoneyUI(AddonEvent type, AddonArgs args)
@@ -41,8 +39,8 @@ public unsafe class MoneyAddonExpand : TrackerComponentBase
         var counterNode = addon->GetNodeById(3);
         if (counterNode == null) return;
 
-        mouseoverHandle ??= DService.Instance().AddonEvent.AddEvent((nint)addon, (nint)counterNode, AddonEventType.MouseOver, OverlayHandler);
-        mouseoutHandle  ??= DService.Instance().AddonEvent.AddEvent((nint)addon, (nint)counterNode, AddonEventType.MouseOut,  OverlayHandler);
+        mouseoverHandle ??= DalamudServices.Instance().AddonEvent.AddEvent((nint)addon, (nint)counterNode, AddonEventType.MouseOver, OverlayHandler);
+        mouseoutHandle  ??= DalamudServices.Instance().AddonEvent.AddEvent((nint)addon, (nint)counterNode, AddonEventType.MouseOut,  OverlayHandler);
     }
 
     private static void OverlayHandler(AddonEventType type, AddonEventData data)
@@ -58,17 +56,17 @@ public unsafe class MoneyAddonExpand : TrackerComponentBase
 
     protected override void OnUninit()
     {
-        DService.Instance().AddonLifecycle.UnregisterListener(OnMoneyUI);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(OnMoneyUI);
 
         if (mouseoutHandle != null)
         {
-            DService.Instance().AddonEvent.RemoveEvent(mouseoverHandle);
+            DalamudServices.Instance().AddonEvent.RemoveEvent(mouseoverHandle);
             mouseoutHandle = null;
         }
 
         if (mouseoverHandle != null)
         {
-            DService.Instance().AddonEvent.RemoveEvent(mouseoutHandle);
+            DalamudServices.Instance().AddonEvent.RemoveEvent(mouseoutHandle);
             mouseoverHandle = null;
         }
 

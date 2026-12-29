@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Utilities;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Utilities;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Services;
 using Task = System.Threading.Tasks.Task;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {

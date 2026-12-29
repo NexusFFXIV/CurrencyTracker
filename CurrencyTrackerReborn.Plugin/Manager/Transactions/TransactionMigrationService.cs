@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
 using Microsoft.Data.Sqlite;
 
-namespace CurrencyTracker.Manager.Transactions;
+namespace CurrencyTrackerReborn.Manager.Transactions;
 
 internal static class TransactionMigrationService
 {
@@ -36,13 +36,13 @@ internal static class TransactionMigrationService
         long? existingTicks = scalar is long value ? value : null;
         if (existingTicks == lastWriteUtcTicks)
         {
-            DService.Instance().Log.Debug($"跳过已迁移的数据文件：{Path.GetFileName(file.FilePath)}");
+            DalamudServices.Instance().Log.Debug($"跳过已迁移的数据文件：{Path.GetFileName(file.FilePath)}");
             return;
         }
 
         if (existingTicks.HasValue)
         {
-            DService.Instance().Log.Warning($"检测到已迁移的旧文本文件发生变化，已跳过重复迁移：{Path.GetFileName(file.FilePath)}");
+            DalamudServices.Instance().Log.Warning($"检测到已迁移的旧文本文件发生变化，已跳过重复迁移：{Path.GetFileName(file.FilePath)}");
 
             using var updateCommand = connection.CreateCommand();
             updateCommand.CommandText =
@@ -57,7 +57,7 @@ internal static class TransactionMigrationService
             return;
         }
 
-        DService.Instance().Log.Information($"开始迁移旧数据文件：{Path.GetFileName(file.FilePath)}");
+        DalamudServices.Instance().Log.Information($"开始迁移旧数据文件：{Path.GetFileName(file.FilePath)}");
 
         var importedTransactions = new List<Transaction>();
         var failedCount          = 0;
@@ -78,7 +78,7 @@ internal static class TransactionMigrationService
                 catch (Exception ex)
                 {
                     failedCount++;
-                    DService.Instance().Log.Warning($"迁移旧数据文件时跳过无效记录：{Path.GetFileName(file.FilePath)} 第 {lineNumber} 行，{ex.Message}");
+                    DalamudServices.Instance().Log.Warning($"迁移旧数据文件时跳过无效记录：{Path.GetFileName(file.FilePath)} 第 {lineNumber} 行，{ex.Message}");
                 }
             }
         }
@@ -129,9 +129,9 @@ internal static class TransactionMigrationService
         sqliteTransaction.Commit();
 
         if (failedCount > 0)
-            DService.Instance().Log.Warning($"旧数据文件迁移完成，共导入 {importedTransactions.Count} 条，跳过 {failedCount} 条：{Path.GetFileName(file.FilePath)}");
+            DalamudServices.Instance().Log.Warning($"旧数据文件迁移完成，共导入 {importedTransactions.Count} 条，跳过 {failedCount} 条：{Path.GetFileName(file.FilePath)}");
         else
-            DService.Instance().Log.Information($"旧数据文件迁移完成，共导入 {importedTransactions.Count} 条：{Path.GetFileName(file.FilePath)}");
+            DalamudServices.Instance().Log.Information($"旧数据文件迁移完成，共导入 {importedTransactions.Count} 条：{Path.GetFileName(file.FilePath)}");
     }
 
     private static IEnumerable<LegacyTransactionFile> EnumerateLegacyFiles(string dataFolder, ulong characterContentId)

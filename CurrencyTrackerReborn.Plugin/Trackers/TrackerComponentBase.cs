@@ -1,6 +1,6 @@
 using System;
 
-namespace CurrencyTracker.Trackers;
+namespace CurrencyTrackerReborn.Trackers;
 
 public abstract class TrackerComponentBase
 {
@@ -15,7 +15,7 @@ public abstract class TrackerComponentBase
             OnInit();
             Initialized = true;
 
-            DService.Instance().Log.Debug($"Loaded component {GetType().Name}");
+            DalamudServices.Instance().Log.Debug($"Loaded component {GetType().Name}");
         }
         catch (Exception ex)
         {
@@ -30,7 +30,7 @@ public abstract class TrackerComponentBase
             OnUninit();
             Initialized = false;
 
-            DService.Instance().Log.Debug($"Unloaded component {GetType().Name}");
+            DalamudServices.Instance().Log.Debug($"Unloaded component {GetType().Name}");
         }
         catch (Exception ex)
         {
@@ -55,6 +55,6 @@ public abstract class TrackerComponentBase
 
         Initialized = false;
 
-        DService.Instance().Log.Error(ex, $"Failed to load component {GetType().Name}: {ex.Message}");
+        DalamudServices.Instance().Log.Error(ex, $"Failed to load component {GetType().Name}: {ex.Message}");
     }
 }

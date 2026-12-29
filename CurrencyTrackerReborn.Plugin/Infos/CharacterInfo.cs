@@ -1,6 +1,6 @@
 using System;
 
-namespace CurrencyTracker.Infos;
+namespace CurrencyTrackerReborn.Infos;
 
 public class CharacterInfo : IEquatable<CharacterInfo>
 {

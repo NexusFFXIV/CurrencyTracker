@@ -1,14 +1,13 @@
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using OmenTools.Threading.TaskHelper;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class QuestRewards : TrackerComponentBase
 {
@@ -19,8 +18,8 @@ public class QuestRewards : TrackerComponentBase
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = int.MaxValue };
 
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "JournalResult", OnQuestRewards);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "JournalResult", OnQuestRewards);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "JournalResult", OnQuestRewards);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "JournalResult", OnQuestRewards);
     }
 
     private unsafe void OnQuestRewards(AddonEvent type, AddonArgs? args)
@@ -37,7 +36,7 @@ public class QuestRewards : TrackerComponentBase
             case AddonEvent.PreFinalize:
                 var atkValue  = addon->AtkValues[1];
                 var questName = atkValue.Type == 0 ? string.Empty : atkValue.String.ExtractText();
-                DService.Instance().Log.Debug($"Quest {questName} Ready to Finish!");
+                DalamudServices.Instance().Log.Debug($"Quest {questName} Ready to Finish!");
 
                 TaskHelper.Enqueue(() => CheckQuestRewards(questName));
                 break;
@@ -46,9 +45,9 @@ public class QuestRewards : TrackerComponentBase
 
     private bool? CheckQuestRewards(string questName)
     {
-        if (DService.Instance().Condition.IsOccupiedInEvent || DService.Instance().Condition.IsBetweenAreas) return false;
+        if (DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent] || DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas]) return false;
 
-        DService.Instance().Log.Debug($"Quest {questName} Finished, Currency Change Check Starts.");
+        DalamudServices.Instance().Log.Debug($"Quest {questName} Finished, Currency Change Check Starts.");
         var items = inventoryHandler?.Items ?? [];
         TrackerManager.CheckCurrencies
         (
@@ -58,7 +57,7 @@ public class QuestRewards : TrackerComponentBase
             RecordChangeType.All,
             9
         );
-        DService.Instance().Log.Debug("Currency Change Check Completes.");
+        DalamudServices.Instance().Log.Debug("Currency Change Check Completes.");
 
         HandlerManager.ChatHandler.IsBlocked = false;
         HandlerManager.Nullify(ref inventoryHandler);
@@ -67,7 +66,7 @@ public class QuestRewards : TrackerComponentBase
 
     protected override void OnUninit()
     {
-        DService.Instance().AddonLifecycle.UnregisterListener(OnQuestRewards);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(OnQuestRewards);
         HandlerManager.Nullify(ref inventoryHandler);
 
         TaskHelper?.Abort();

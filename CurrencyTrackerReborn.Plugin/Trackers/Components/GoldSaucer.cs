@@ -1,19 +1,19 @@
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Utility;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 // 过时，需要重写 Outdated, Need Rewrite
 public class GoldSaucer : TrackerComponentBase
 {
     protected override void OnInit()
     {
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreSetup,    "GoldSaucerReward", GoldSaucerHandler);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "GoldSaucerReward", GoldSaucerHandler);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "GoldSaucerReward", GoldSaucerHandler);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreSetup,    "GoldSaucerReward", GoldSaucerHandler);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "GoldSaucerReward", GoldSaucerHandler);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "GoldSaucerReward", GoldSaucerHandler);
     }
 
     private static unsafe void GoldSaucerHandler(AddonEvent type, AddonArgs args)
@@ -25,7 +25,7 @@ public class GoldSaucer : TrackerComponentBase
                 break;
             case AddonEvent.PostSetup:
                 var addon = args.Addon.ToStruct();
-                if (!addon->IsAddonAndNodesReady()) return;
+                if (!AtkAddonExtensions.IsAddonAndNodesReady(addon)) return;
 
                 var textNode = addon->GetTextNodeById(5);
                 if (textNode == null) return;
@@ -34,11 +34,11 @@ public class GoldSaucer : TrackerComponentBase
                 TrackerManager.CheckCurrency(29, string.Empty, $"({gameName})", RecordChangeType.All, 23);
                 break;
             case AddonEvent.PreFinalize:
-                if (!DService.Instance().Condition.IsOccupiedInEvent) HandlerManager.ChatHandler.IsBlocked = false;
+                if (!DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent]) HandlerManager.ChatHandler.IsBlocked = false;
                 break;
         }
     }
 
     protected override void OnUninit() =>
-        DService.Instance().AddonLifecycle.UnregisterListener(GoldSaucerHandler);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(GoldSaucerHandler);
 }

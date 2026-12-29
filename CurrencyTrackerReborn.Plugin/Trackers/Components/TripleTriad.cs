@@ -1,13 +1,12 @@
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Utility;
-using OmenTools.Info.Game.Data;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class TripleTriad : TrackerComponentBase
 {
@@ -18,8 +17,8 @@ public class TripleTriad : TrackerComponentBase
 
     protected override void OnInit()
     {
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup, "TripleTriad",       StartTripleTriad);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup, "TripleTriadResult", EndTripleTriad);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup, "TripleTriad",       StartTripleTriad);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup, "TripleTriadResult", EndTripleTriad);
     }
 
     private unsafe void StartTripleTriad(AddonEvent type, AddonArgs args)
@@ -33,7 +32,7 @@ public class TripleTriad : TrackerComponentBase
 
         inventoryHandler ??= new InventoryHandler();
 
-        DService.Instance().Log.Debug("Triple Triad Starts");
+        DalamudServices.Instance().Log.Debug("Triple Triad Starts");
     }
 
     private unsafe void EndTripleTriad(AddonEvent type, AddonArgs args)
@@ -55,7 +54,7 @@ public class TripleTriad : TrackerComponentBase
                            win  ? Service.Lang.GetText("TripleTriad-Win") : string.Empty;
         }
 
-        DService.Instance().Log.Debug("Triple Triad Match Ends, Currency Change Check Starts.");
+        DalamudServices.Instance().Log.Debug("Triple Triad Match Ends, Currency Change Check Starts.");
 
         var items = inventoryHandler?.Items ?? [];
         TrackerManager.CheckCurrencies
@@ -70,13 +69,13 @@ public class TripleTriad : TrackerComponentBase
         ttRivalName = ttResultText = string.Empty;
         HandlerManager.Nullify(ref inventoryHandler);
 
-        DService.Instance().Log.Debug("Currency Change Check Completes.");
+        DalamudServices.Instance().Log.Debug("Currency Change Check Completes.");
     }
 
     protected override void OnUninit()
     {
-        DService.Instance().AddonLifecycle.UnregisterListener(StartTripleTriad);
-        DService.Instance().AddonLifecycle.UnregisterListener(EndTripleTriad);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(StartTripleTriad);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(EndTripleTriad);
         HandlerManager.Nullify(ref inventoryHandler);
 
         isTTOn      = false;

@@ -1,12 +1,12 @@
 using System.Collections.Generic;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class SaddleBag : TrackerComponentBase
 {
@@ -20,8 +20,8 @@ public class SaddleBag : TrackerComponentBase
 
     protected override void OnInit()
     {
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "InventoryBuddy", OnSaddleBag);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "InventoryBuddy", OnSaddleBag);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "InventoryBuddy", OnSaddleBag);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "InventoryBuddy", OnSaddleBag);
     }
 
     private static unsafe void OnSaddleBag(AddonEvent type, AddonArgs args)
@@ -30,15 +30,15 @@ public class SaddleBag : TrackerComponentBase
         {
             case AddonEvent.PostSetup:
             {
-                windowTitle                          =  args.Addon.ToStruct()->GetWindowTitle();
-                DService.Instance().Framework.Update += SaddleBagScanner;
+                windowTitle                          =  AtkAddonExtensions.GetWindowTitle(args.Addon.ToStruct());
+                DalamudServices.Instance().Framework.Update += SaddleBagScanner;
 
                 break;
             }
             case AddonEvent.PreFinalize:
             {
-                DService.Instance().Framework.Update -= SaddleBagScanner;
-                DService.Instance().Framework.Update -= SaddleBagScanner;
+                DalamudServices.Instance().Framework.Update -= SaddleBagScanner;
+                DalamudServices.Instance().Framework.Update -= SaddleBagScanner;
 
                 TrackerManager.CheckCurrencies
                 (
@@ -63,8 +63,8 @@ public class SaddleBag : TrackerComponentBase
 
     protected override void OnUninit()
     {
-        DService.Instance().Framework.Update -= SaddleBagScanner;
-        DService.Instance().AddonLifecycle.UnregisterListener(OnSaddleBag);
+        DalamudServices.Instance().Framework.Update -= SaddleBagScanner;
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(OnSaddleBag);
 
         windowTitle = string.Empty;
         InventoryItemCount.Clear();

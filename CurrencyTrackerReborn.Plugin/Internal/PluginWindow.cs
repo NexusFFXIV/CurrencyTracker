@@ -1,46 +1,40 @@
-using CurrencyTracker.Windows;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Windows;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Internal;
+namespace CurrencyTrackerReborn.Internal;
 
 internal static class PluginWindow
 {
-    private static DrawScopesHandle WindowStylesHandle;
 
     public static void Init()
     {
-        var manager = WindowManager.Instance();
+        var manager = PluginWindowManager.Instance();
 
         manager.AddWindow<Main>();
         manager.AddWindow<GraphWindow>();
         manager.AddWindow<Settings>();
         manager.AddWindow<CurrencySettings>();
 
-        WindowStylesHandle = manager.RegDrawScopes(() => FontManager.Instance().UIFont.Push());
-        
-        DService.Instance().UIBuilder.OpenMainUi   += ToggleMainWindow;
-        DService.Instance().UIBuilder.OpenConfigUi += ToggleSettingsWindow;
+        DalamudServices.Instance().UIBuilder.OpenMainUi   += ToggleMainWindow;
+        DalamudServices.Instance().UIBuilder.OpenConfigUi += ToggleSettingsWindow;
     }
     
     public static void Uninit()
     {
-        var manager = WindowManager.Instance();
+        var manager = PluginWindowManager.Instance();
         
         manager.RemoveWindow<Main>();
         manager.RemoveWindow<GraphWindow>();
         manager.RemoveWindow<Settings>();
         manager.RemoveWindow<CurrencySettings>();
         
-        manager.UnregDrawScopes(WindowStylesHandle);
-        WindowStylesHandle = default;
-        
-        DService.Instance().UIBuilder.OpenMainUi   -= ToggleMainWindow;
-        DService.Instance().UIBuilder.OpenConfigUi -= ToggleSettingsWindow;
+        DalamudServices.Instance().UIBuilder.OpenMainUi   -= ToggleMainWindow;
+        DalamudServices.Instance().UIBuilder.OpenConfigUi -= ToggleSettingsWindow;
     }
 
     private static void ToggleMainWindow()
     {
-        if (WindowManager.Instance().Get<Main>() is not { } main)
+        if (PluginWindowManager.Instance().Get<Main>() is not { } main)
             return;
         
         if (!GameState.IsLoggedIn)
@@ -51,7 +45,7 @@ internal static class PluginWindow
     
     private static void ToggleSettingsWindow()
     {
-        if (WindowManager.Instance().Get<Settings>() is not { } settings)
+        if (PluginWindowManager.Instance().Get<Settings>() is not { } settings)
             return;
         
         if (!GameState.IsLoggedIn)

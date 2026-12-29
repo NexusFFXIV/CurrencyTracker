@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Utilities;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Utilities;
+using CurrencyTrackerReborn.Services;
 using TinyPinyin;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
@@ -150,7 +150,7 @@ public partial class Main
     {
         if (SelectedCurrencyID == 0 || currencyID != SelectedCurrencyID || currentView != category || currentView == category && currentViewID != ID) return;
 
-        if (!WindowManager.Instance().Get<Main>().IsOpen)
+        if (!PluginWindowManager.Instance().Get<Main>().IsOpen)
         {
             ShouldRefreshTransactions = true;
             return;

@@ -1,12 +1,11 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using OmenTools.OmenService;
-using OmenTools.Threading;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class CurrencySettings
 {

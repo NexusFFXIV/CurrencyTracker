@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public class GraphWindow : Window, IDisposable
 {
@@ -38,7 +38,7 @@ public class GraphWindow : Window, IDisposable
     {
         if (SelectedCurrencyID == 0)
         {
-            WindowManager.Instance().Get<GraphWindow>().IsOpen = false;
+            PluginWindowManager.Instance().Get<GraphWindow>().IsOpen = false;
             return;
         }
 

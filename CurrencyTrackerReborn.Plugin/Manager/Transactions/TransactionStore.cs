@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using CurrencyTracker.Infos;
+using CurrencyTrackerReborn.Infos;
 using Microsoft.Data.Sqlite;
 
-namespace CurrencyTracker.Manager.Transactions;
+namespace CurrencyTrackerReborn.Manager.Transactions;
 
 internal static class TransactionStore
 {

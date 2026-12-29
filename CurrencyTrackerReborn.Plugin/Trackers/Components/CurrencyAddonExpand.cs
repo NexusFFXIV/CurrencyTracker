@@ -1,17 +1,15 @@
 using System.Linq;
 using System.Text;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Windows;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Windows;
 using Dalamud.Game.Addon.Events;
 using Dalamud.Game.Addon.Events.EventDataTypes;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using OmenTools.Interop.Game.Helpers;
-using OmenTools.OmenService;
-using OmenTools.Threading;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public unsafe class CurrencyAddonExpand : TrackerComponentBase
 {
@@ -26,9 +24,9 @@ public unsafe class CurrencyAddonExpand : TrackerComponentBase
 
     protected override void OnInit()
     {
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   ADDON_NAME, OnCurrencyUI);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreDraw,     ADDON_NAME, OnCurrencyUI);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, ADDON_NAME, OnCurrencyUI);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   ADDON_NAME, OnCurrencyUI);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreDraw,     ADDON_NAME, OnCurrencyUI);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, ADDON_NAME, OnCurrencyUI);
     }
 
     private static void OnCurrencyUI(AddonEvent type, AddonArgs args)
@@ -51,9 +49,9 @@ public unsafe class CurrencyAddonExpand : TrackerComponentBase
     {
         if (!isAdd && MouseoverHandle != null && MouseoutHandle != null)
         {
-            DService.Instance().AddonEvent.RemoveEvent(MouseoverHandle);
+            DalamudServices.Instance().AddonEvent.RemoveEvent(MouseoverHandle);
             MouseoverHandle = null;
-            DService.Instance().AddonEvent.RemoveEvent(MouseoutHandle);
+            DalamudServices.Instance().AddonEvent.RemoveEvent(MouseoutHandle);
             MouseoutHandle = null;
         }
 
@@ -72,8 +70,8 @@ public unsafe class CurrencyAddonExpand : TrackerComponentBase
         {
             gilNode->AtkResNode.NodeFlags |= NODE_FLAGS_MASK;
 
-            MouseoverHandle ??= DService.Instance().AddonEvent.AddEvent((nint)addon, (nint)gilNode, AddonEventType.MouseOver, DisplayAndHideTooltip);
-            MouseoutHandle  ??= DService.Instance().AddonEvent.AddEvent((nint)addon, (nint)gilNode, AddonEventType.MouseOut,  DisplayAndHideTooltip);
+            MouseoverHandle ??= DalamudServices.Instance().AddonEvent.AddEvent((nint)addon, (nint)gilNode, AddonEventType.MouseOver, DisplayAndHideTooltip);
+            MouseoutHandle  ??= DalamudServices.Instance().AddonEvent.AddEvent((nint)addon, (nint)gilNode, AddonEventType.MouseOut,  DisplayAndHideTooltip);
 
             if (CurrencyAmountCache != null)
                 gilNode->SetText(((long)CurrencyAmountCache).ToString("#,0"));
@@ -118,7 +116,7 @@ public unsafe class CurrencyAddonExpand : TrackerComponentBase
             addon->Close(true);
         }
 
-        DService.Instance().AddonLifecycle.UnregisterListener(OnCurrencyUI);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(OnCurrencyUI);
         CurrencyAmountCache = null;
     }
 }

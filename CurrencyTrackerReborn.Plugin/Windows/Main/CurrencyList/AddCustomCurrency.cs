@@ -1,17 +1,17 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Trackers.Handlers;
-using CurrencyTracker.Utilities;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Trackers.Handlers;
+using CurrencyTrackerReborn.Utilities;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
@@ -101,13 +101,13 @@ public partial class Main
             {
                 if (_currencyIDACC == 0)
                 {
-                    DService.Instance().Chat.PrintError(Service.Lang.GetText("TransactionsHelp1"));
+                    DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("TransactionsHelp1"));
                     return;
                 }
 
                 if (PluginConfig.Instance().AllCurrencies.Keys.Contains(_currencyIDACC))
                 {
-                    DService.Instance().Chat.PrintError(Service.Lang.GetText("CustomCurrencyHelp1"));
+                    DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("CustomCurrencyHelp1"));
                     return;
                 }
 

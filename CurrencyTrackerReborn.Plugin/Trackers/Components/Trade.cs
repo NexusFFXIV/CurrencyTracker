@@ -1,13 +1,11 @@
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Utility;
-using OmenTools.Info.Game.Data;
-using OmenTools.Threading.TaskHelper;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public unsafe class Trade : TrackerComponentBase
 {
@@ -20,8 +18,8 @@ public unsafe class Trade : TrackerComponentBase
     {
         TaskHelper ??= new() { TimeoutMS = 15_000 };
 
-        DService.Instance().Condition.ConditionChange += OnConditionChanged;
-        if (DService.Instance().Condition[ConditionFlag.TradeOpen])
+        DalamudServices.Instance().Condition.ConditionChange += OnConditionChanged;
+        if (DalamudServices.Instance().Condition[ConditionFlag.TradeOpen])
             OnConditionChanged(ConditionFlag.TradeOpen, true);
     }
 
@@ -32,13 +30,13 @@ public unsafe class Trade : TrackerComponentBase
         if (value)
         {
             TaskHelper.Enqueue(() => GetTradeTarget());
-            TaskHelper.Enqueue(() => DService.Instance().Log.Debug($"Trade starts with {TradeTargetName}"));
+            TaskHelper.Enqueue(() => DalamudServices.Instance().Log.Debug($"Trade starts with {TradeTargetName}"));
         }
         else
         {
             if (string.IsNullOrWhiteSpace(TradeTargetName)) return;
 
-            DService.Instance().Log.Debug($"Trade with {TradeTargetName} completed. Starts to check currency changes.");
+            DalamudServices.Instance().Log.Debug($"Trade with {TradeTargetName} completed. Starts to check currency changes.");
 
             var items = InventoryHandler?.Items ?? [];
 
@@ -49,13 +47,13 @@ public unsafe class Trade : TrackerComponentBase
 
             TradeTargetName = string.Empty;
 
-            DService.Instance().Log.Debug("Currency changes check completes.");
+            DalamudServices.Instance().Log.Debug("Currency changes check completes.");
         }
     }
 
     private static bool GetTradeTarget()
     {
-        if (!Addons.Trade->IsAddonAndNodesReady()) return false;
+        if (!AtkAddonExtensions.IsAddonAndNodesReady(Addons.Trade)) return false;
 
         var textNode = Addons.Trade->GetTextNodeById(17);
         if (textNode == null) return false;
@@ -72,7 +70,7 @@ public unsafe class Trade : TrackerComponentBase
 
     protected override void OnUninit()
     {
-        DService.Instance().Condition.ConditionChange -= OnConditionChanged;
+        DalamudServices.Instance().Condition.ConditionChange -= OnConditionChanged;
 
         HandlerManager.Nullify(ref InventoryHandler);
 

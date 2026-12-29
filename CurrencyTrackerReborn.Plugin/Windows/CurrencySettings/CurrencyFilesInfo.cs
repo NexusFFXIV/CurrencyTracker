@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.IO;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Utilities;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Utilities;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class CurrencySettings
 {

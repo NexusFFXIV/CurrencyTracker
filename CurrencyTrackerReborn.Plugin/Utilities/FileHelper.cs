@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace CurrencyTracker.Utilities;
+namespace CurrencyTrackerReborn.Utilities;
 
 public static class FileHelper
 {
@@ -49,11 +49,11 @@ public static class FileHelper
                 );
             }
             else
-                DService.Instance().Log.Error("Unsupported OS");
+                DalamudServices.Instance().Log.Error("Unsupported OS");
         }
         catch (Exception ex)
         {
-            DService.Instance().Log.Error($"Error :{ex.Message}");
+            DalamudServices.Instance().Log.Error($"Error :{ex.Message}");
         }
     }
 
@@ -66,11 +66,11 @@ public static class FileHelper
             else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
                 Process.Start("open", $"-R \"{filePath}\"");
             else
-                DService.Instance().Log.Error("Unsupported OS");
+                DalamudServices.Instance().Log.Error("Unsupported OS");
         }
         catch (Exception ex)
         {
-            DService.Instance().Log.Error($"Error :{ex.Message}");
+            DalamudServices.Instance().Log.Error($"Error :{ex.Message}");
         }
     }
 

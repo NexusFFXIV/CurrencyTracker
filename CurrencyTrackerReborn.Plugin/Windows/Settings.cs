@@ -1,20 +1,20 @@
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Langs;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers;
-using CurrencyTracker.Trackers.Components;
-using CurrencyTracker.Utilities;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Langs;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers;
+using CurrencyTrackerReborn.Trackers.Components;
+using CurrencyTrackerReborn.Utilities;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using Dalamud.Utility;
-using OmenTools.OmenService;
-using LanguageManager = CurrencyTracker.Manager.Langs.LanguageManager;
+using CurrencyTrackerReborn.Services;
+using LanguageManager = CurrencyTrackerReborn.Manager.Langs.LanguageManager;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public class Settings : Window, IDisposable
 {
@@ -357,7 +357,7 @@ public class Settings : Window, IDisposable
 
                 ImGui.Separator();
 
-                var main = WindowManager.Instance().Get<Main>();
+                var main = PluginWindowManager.Instance().Get<Main>();
                 if (ImGuiOm.ButtonIconSelectable
                     (
                         "UpdateTranslations",

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Linq;
 using System.Collections.Generic;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Windows;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Windows;
 using IntervalUtility;
 
-namespace CurrencyTracker.Utilities;
+namespace CurrencyTrackerReborn.Utilities;
 
 public static class ExtensionHelper
 {

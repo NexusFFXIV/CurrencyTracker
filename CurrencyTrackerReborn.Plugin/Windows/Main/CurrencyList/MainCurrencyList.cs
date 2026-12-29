@@ -1,15 +1,15 @@
 using System.Numerics;
 using System.Threading.Tasks;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Utilities;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Utilities;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Utility;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
@@ -177,7 +177,7 @@ public partial class Main
     {
         ImGui.BeginDisabled(SelectedCurrencyID == 0);
         if (ButtonIconSelectable("CurrencySettings", buttonWidth, FontAwesomeIcon.Cog))
-            WindowManager.Instance().Get<CurrencySettings>().IsOpen ^= true;
+            PluginWindowManager.Instance().Get<CurrencySettings>().IsOpen ^= true;
         ImGui.EndDisabled();
     }
 

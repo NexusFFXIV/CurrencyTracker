@@ -1,9 +1,9 @@
 using System;
-using CurrencyTracker.Manager;
+using CurrencyTrackerReborn.Manager;
 using Dalamud.Interface.Utility;
-using OmenTools.ImGuiOm.Widgets;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public class TimeColumn : TableColumn
 {

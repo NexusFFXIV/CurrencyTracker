@@ -16,10 +16,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout (including OmenTools submodule)
+      - name: Checkout
         uses: actions/checkout@v7
-        with:
-          submodules: recursive
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v6

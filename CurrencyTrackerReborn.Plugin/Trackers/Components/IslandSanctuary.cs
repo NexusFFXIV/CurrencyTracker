@@ -1,15 +1,14 @@
 using System.Collections.Generic;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Plugin.Services;
-using OmenTools.OmenService;
-using OmenTools.Threading;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class IslandSanctuary : TrackerComponentBase
 {
@@ -36,20 +35,20 @@ public class IslandSanctuary : TrackerComponentBase
         if (CurrentLocationID == 1055)
             OnZoneChanged(1055);
 
-        DService.Instance().ClientState.TerritoryChanged += OnZoneChanged;
+        DalamudServices.Instance().ClientState.TerritoryChanged += OnZoneChanged;
 
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   MJIWindowModules.Keys, BeginMJIWindow);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, MJIWindowModules.Keys, EndMJIWindow);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   MJIModules.Keys,       BeginMJI);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, MJIModules.Keys,       EndMJI);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   MJIWindowModules.Keys, BeginMJIWindow);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, MJIWindowModules.Keys, EndMJIWindow);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   MJIModules.Keys,       BeginMJI);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, MJIModules.Keys,       EndMJI);
     }
 
     private void OnZoneChanged(uint zone)
     {
         if (zone == 1055)
-            DService.Instance().Framework.Update += OnUpdate;
+            DalamudServices.Instance().Framework.Update += OnUpdate;
         else
-            DService.Instance().Framework.Update -= OnUpdate;
+            DalamudServices.Instance().Framework.Update -= OnUpdate;
     }
 
     private void OnUpdate(IFramework framework)
@@ -58,7 +57,7 @@ public class IslandSanctuary : TrackerComponentBase
         var currentTarget = TargetManager.Target;
         var prevTarget    = TargetManager.PreviousTarget;
 
-        if (currentTarget?.DataID == 1043078)
+        if (currentTarget?.BaseId == 1043078)
         {
             if (!isOnWorkshop)
             {
@@ -67,9 +66,9 @@ public class IslandSanctuary : TrackerComponentBase
                 HandlerManager.ChatHandler.IsBlocked =   true;
             }
         }
-        else if (prevTarget?.DataID == 1043078 && isOnWorkshop)
+        else if (prevTarget?.BaseId == 1043078 && isOnWorkshop)
         {
-            if (currentTarget?.DataID != prevTarget.DataID)
+            if (currentTarget?.BaseId != prevTarget.BaseId)
             {
                 isOnWorkshop = false;
 
@@ -97,7 +96,7 @@ public class IslandSanctuary : TrackerComponentBase
 
     private void EndMJI(AddonEvent type, AddonArgs args)
     {
-        if (DService.Instance().Condition.IsOccupiedInEvent) return;
+        if (DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent]) return;
 
         var items = inventoryHandler?.Items ?? [];
         TrackerManager.CheckCurrencies(items, "", $"({MJIModules[args.AddonName]})", RecordChangeType.All, 5);
@@ -108,14 +107,14 @@ public class IslandSanctuary : TrackerComponentBase
 
     private unsafe void BeginMJIWindow(AddonEvent type, AddonArgs args)
     {
-        windowTitle                          =   args.Addon.ToStruct()->GetWindowTitle();
+        windowTitle                          =   AtkAddonExtensions.GetWindowTitle(args.Addon.ToStruct());
         inventoryHandler                     ??= new InventoryHandler();
         HandlerManager.ChatHandler.IsBlocked =   true;
     }
 
     private void EndMJIWindow(AddonEvent type, AddonArgs args)
     {
-        if (DService.Instance().Condition.IsOccupiedInEvent) return;
+        if (DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent]) return;
 
         var items = inventoryHandler?.Items ?? [];
         TrackerManager.CheckCurrencies(items, "", $"({windowTitle})", RecordChangeType.All, 6);
@@ -126,10 +125,10 @@ public class IslandSanctuary : TrackerComponentBase
 
     protected override void OnUninit()
     {
-        DService.Instance().Framework.Update             -= OnUpdate;
-        DService.Instance().ClientState.TerritoryChanged -= OnZoneChanged;
+        DalamudServices.Instance().Framework.Update             -= OnUpdate;
+        DalamudServices.Instance().ClientState.TerritoryChanged -= OnZoneChanged;
 
-        DService.Instance().AddonLifecycle.UnregisterListener(BeginMJIWindow, EndMJIWindow, EndMJI);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(BeginMJIWindow, EndMJIWindow, EndMJI);
 
         HandlerManager.Nullify(ref inventoryHandler);
 

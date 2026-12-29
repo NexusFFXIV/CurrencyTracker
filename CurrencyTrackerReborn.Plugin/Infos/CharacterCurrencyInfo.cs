@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
 
-namespace CurrencyTracker.Infos;
+namespace CurrencyTrackerReborn.Infos;
 
 public class CharacterCurrencyInfo
 {

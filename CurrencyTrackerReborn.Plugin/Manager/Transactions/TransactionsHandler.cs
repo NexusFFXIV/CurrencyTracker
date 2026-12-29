@@ -5,11 +5,11 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Utilities;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Utilities;
 
-namespace CurrencyTracker.Manager.Transactions;
+namespace CurrencyTrackerReborn.Manager.Transactions;
 
 public static class TransactionsHandler
 {
@@ -488,7 +488,7 @@ public static class TransactionsHandler
                 characterInfo.ContentID == 0)
                 return false;
 
-            dataFolder = Path.Join(DService.Instance().PI.ConfigDirectory.FullName, $"{characterInfo.Name}_{characterInfo.Server}");
+            dataFolder = Path.Join(DalamudServices.Instance().PI.ConfigDirectory.FullName, $"{characterInfo.Name}_{characterInfo.Server}");
             Directory.CreateDirectory(dataFolder);
             characterContentId = characterInfo.ContentID;
             return true;
@@ -496,7 +496,7 @@ public static class TransactionsHandler
 
         if (string.IsNullOrWhiteSpace(P.PlayerDataFolder) || P.CurrentCharacter == null)
         {
-            DService.Instance().Log.Warning("当前角色数据目录不可用。");
+            DalamudServices.Instance().Log.Warning("当前角色数据目录不可用。");
             return false;
         }
 

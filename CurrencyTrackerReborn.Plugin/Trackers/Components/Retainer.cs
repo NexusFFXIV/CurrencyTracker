@@ -1,16 +1,15 @@
 using System.Collections.Generic;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
-using OmenTools.Threading.TaskHelper;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class Retainer : TrackerComponentBase
 {
@@ -41,9 +40,9 @@ public class Retainer : TrackerComponentBase
             PluginConfig.Instance().Save();
         }
 
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "RetainerList",  OnRetainerList);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "RetainerGrid0", OnRetainerInventory);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "RetainerGrid0", OnRetainerInventory);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "RetainerList",  OnRetainerList);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "RetainerGrid0", OnRetainerInventory);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "RetainerGrid0", OnRetainerInventory);
     }
 
     private unsafe void OnRetainerList(AddonEvent type, AddonArgs args)
@@ -74,7 +73,7 @@ public class Retainer : TrackerComponentBase
 
             itemCount[1] = retainerGil;
 
-            retainerWindowName = args.Addon.ToStruct()->GetWindowTitle();
+            retainerWindowName = AtkAddonExtensions.GetWindowTitle(args.Addon.ToStruct());
             TrackerManager.CheckCurrencies
             (
                 retainerCurrencies,
@@ -103,7 +102,7 @@ public class Retainer : TrackerComponentBase
         {
             isOnRetainer                         =  true;
             HandlerManager.ChatHandler.IsBlocked =  true;
-            DService.Instance().Framework.Update += RetainerUIWatcher;
+            DalamudServices.Instance().Framework.Update += RetainerUIWatcher;
         }
     }
 
@@ -167,14 +166,14 @@ public class Retainer : TrackerComponentBase
     {
         if (!isOnRetainer)
         {
-            DService.Instance().Framework.Update -= RetainerUIWatcher;
+            DalamudServices.Instance().Framework.Update -= RetainerUIWatcher;
             HandlerManager.ChatHandler.IsBlocked =  false;
             return;
         }
 
-        if (!DService.Instance().Condition[ConditionFlag.OccupiedSummoningBell])
+        if (!DalamudServices.Instance().Condition[ConditionFlag.OccupiedSummoningBell])
         {
-            DService.Instance().Framework.Update -= RetainerUIWatcher;
+            DalamudServices.Instance().Framework.Update -= RetainerUIWatcher;
             isOnRetainer                         =  false;
             currentRetainerID                    =  0;
             InventoryItemCount.Clear();
@@ -184,15 +183,15 @@ public class Retainer : TrackerComponentBase
 
     protected override void OnUninit()
     {
-        DService.Instance().AddonLifecycle.UnregisterListener(OnRetainerList);
-        DService.Instance().AddonLifecycle.UnregisterListener(OnRetainerInventory);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(OnRetainerList);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(OnRetainerInventory);
 
         isOnRetainer       = false;
         retainerWindowName = string.Empty;
         currentRetainerID  = 0;
         InventoryItemCount.Clear();
 
-        DService.Instance().Framework.Update -= RetainerUIWatcher;
+        DalamudServices.Instance().Framework.Update -= RetainerUIWatcher;
 
         TaskHelper?.Abort();
         TaskHelper = null;

@@ -1,10 +1,10 @@
 using System;
 using System.Numerics;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
 using Dalamud.Interface.Utility;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public class ChangeColumn : TableColumn
 {

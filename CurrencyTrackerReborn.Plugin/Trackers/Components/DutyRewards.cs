@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using FFXIVClientStructs.FFXIV.Client.Enums;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class DutyRewards : TrackerComponentBase
 {
@@ -26,7 +26,7 @@ public class DutyRewards : TrackerComponentBase
 
     protected override void OnInit()
     {
-        DService.Instance().ClientState.TerritoryChanged += OnZoneChange;
+        DalamudServices.Instance().ClientState.TerritoryChanged += OnZoneChange;
         OnZoneChange(0);
     }
 
@@ -34,10 +34,10 @@ public class DutyRewards : TrackerComponentBase
     {
         if (IsDutyStarted)
         {
-            if (GameState.ContentFinderCondition > 0 && !ContentUseToIgnore.Contains(GameState.TerritoryIntendedUse))
+            if (GameState.ContentFinderCondition > 0 && !ContentUseToIgnore.Contains(GameState.CurrentTerritoryIntendedUse))
                 return;
 
-            DService.Instance().Log.Debug($"Duty {DutyName} completed. Starts to check currency changes.");
+            DalamudServices.Instance().Log.Debug($"Duty {DutyName} completed. Starts to check currency changes.");
 
             var items = InventoryHandler?.Items ?? [];
             TrackerManager.CheckCurrencies
@@ -57,11 +57,11 @@ public class DutyRewards : TrackerComponentBase
             HandlerManager.ChatHandler.IsBlocked = false;
             HandlerManager.Nullify(ref InventoryHandler);
 
-            DService.Instance().Log.Debug("Currency changes check completes.");
+            DalamudServices.Instance().Log.Debug("Currency changes check completes.");
             return;
         }
 
-        if (GameState.ContentFinderCondition == 0 || ContentUseToIgnore.Contains(GameState.TerritoryIntendedUse))
+        if (GameState.ContentFinderCondition == 0 || ContentUseToIgnore.Contains(GameState.CurrentTerritoryIntendedUse))
             return;
 
         IsDutyStarted = true;
@@ -70,12 +70,12 @@ public class DutyRewards : TrackerComponentBase
         HandlerManager.ChatHandler.IsBlocked =   true;
         InventoryHandler                     ??= new InventoryHandler();
 
-        DService.Instance().Log.Debug($"Duty {DutyName} starts, recording all inventory changes.");
+        DalamudServices.Instance().Log.Debug($"Duty {DutyName} starts, recording all inventory changes.");
     }
 
     protected override void OnUninit()
     {
-        DService.Instance().ClientState.TerritoryChanged -= OnZoneChange;
+        DalamudServices.Instance().ClientState.TerritoryChanged -= OnZoneChange;
 
         HandlerManager.Nullify(ref InventoryHandler);
 

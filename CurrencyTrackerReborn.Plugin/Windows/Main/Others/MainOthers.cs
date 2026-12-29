@@ -1,15 +1,15 @@
 using System.Threading.Tasks;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Langs;
-using CurrencyTracker.Utilities;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Langs;
+using CurrencyTrackerReborn.Utilities;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using Dalamud.Utility;
-using OmenTools.OmenService;
-using LanguageManager = CurrencyTracker.Manager.Langs.LanguageManager;
+using CurrencyTrackerReborn.Services;
+using LanguageManager = CurrencyTrackerReborn.Manager.Langs.LanguageManager;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
@@ -31,7 +31,7 @@ public partial class Main
 
         ImGui.SameLine();
         LanguageSwitchUI();
-        if (DService.Instance().PI.IsDev) TestingFeaturesUI();
+        if (DalamudServices.Instance().PI.IsDev) TestingFeaturesUI();
     }
 
     // 打开数据文件夹 Open Data Folder
@@ -46,7 +46,7 @@ public partial class Main
     {
         ImGui.BeginDisabled(SelectedCurrencyID == 0 || currentTransactions.Count <= 1);
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.ChartBar, Service.Lang.GetText("Graphs")))
-            WindowManager.Instance().Get<GraphWindow>().IsOpen ^= true;
+            PluginWindowManager.Instance().Get<GraphWindow>().IsOpen ^= true;
         ImGui.EndDisabled();
     }
 

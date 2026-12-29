@@ -1,18 +1,18 @@
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Plugin;
-using OmenTools.OmenService;
-using LanguageManager = CurrencyTracker.Manager.Langs.LanguageManager;
+using CurrencyTrackerReborn.Services;
+using LanguageManager = CurrencyTrackerReborn.Manager.Langs.LanguageManager;
 
-namespace CurrencyTracker.Manager;
+namespace CurrencyTrackerReborn.Manager;
 
 public class Service
 {
     public static void Init(IDalamudPluginInterface pi)
     {
-        DService.Init(pi);
+        DalamudServices.Init(pi);
 
         InitLanguage();
         InitCharacter();
@@ -32,7 +32,7 @@ public class Service
         TrackerManager.Dispose();
         CurrencyInfo.Uninit();
         
-        DService.Uninit();
+        DalamudServices.Uninit();
     }
 
     private static void InitLanguage()
@@ -41,7 +41,7 @@ public class Service
 
         if (string.IsNullOrEmpty(playerLang))
         {
-            playerLang = DService.Instance().ClientState.ClientLanguage.ToString();
+            playerLang = DalamudServices.Instance().ClientState.ClientLanguage.ToString();
             if (LanguageManager.LanguageNames.All(x => x.Language != playerLang))
                 playerLang = "English";
 

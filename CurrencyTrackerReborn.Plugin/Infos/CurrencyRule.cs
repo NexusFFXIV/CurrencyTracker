@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using IntervalUtility;
 
-namespace CurrencyTracker.Infos;
+namespace CurrencyTrackerReborn.Infos;
 
 public class CurrencyRule
 {

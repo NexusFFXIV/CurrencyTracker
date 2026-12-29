@@ -1,16 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Hooking;
 using Dalamud.Utility.Signatures;
 using Lumina.Excel.Sheets;
-using OmenTools.Interop.Game.Lumina;
-using OmenTools.Threading.TaskHelper;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class TeleportCosts : TrackerComponentBase
 {
@@ -49,7 +47,7 @@ public class TeleportCosts : TrackerComponentBase
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = 60000 };
 
-        DService.Instance().Hook.InitializeFromAttributes(this);
+        DalamudServices.Instance().Hook.InitializeFromAttributes(this);
         ActorControlSelfHook?.Enable();
         TeleportActionSelfHook?.Enable();
 
@@ -58,7 +56,7 @@ public class TeleportCosts : TrackerComponentBase
                                      (row => new
                                          {
                                              row.RowId,
-                                             Name = DService.Instance().PI.Sanitizer.Sanitize
+                                             Name = DalamudServices.Instance().PI.Sanitizer.Sanitize
                                              (
                                                  row.PlaceName.ValueNullable?.Name.ToString()
                                              )
@@ -71,7 +69,7 @@ public class TeleportCosts : TrackerComponentBase
     private byte TeleportActionSelfDetour(long p1, uint p2, byte p3)
     {
         if (!AetheryteNames.TryGetValue(p2, out tpDestination))
-            DService.Instance().Log.Warning($"Unknown Aetheryte Name {p2}");
+            DalamudServices.Instance().Log.Warning($"Unknown Aetheryte Name {p2}");
 
         return TeleportActionSelfHook.Original(p1, p2, p3);
     }
@@ -103,9 +101,9 @@ public class TeleportCosts : TrackerComponentBase
 
     private static bool? GetTeleportType()
     {
-        switch (DService.Instance().Condition[ConditionFlag.BetweenAreas])
+        switch (DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas])
         {
-            case true when DService.Instance().Condition[ConditionFlag.BetweenAreas51]:
+            case true when DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas51]:
                 TaskHelper.Enqueue(() => GetTeleportResult(true));
                 break;
             case true:
@@ -148,7 +146,7 @@ public class TeleportCosts : TrackerComponentBase
     }
 
     private static bool IsStillOnTeleport() =>
-        DService.Instance().Condition.IsBetweenAreas || DService.Instance().Condition.IsOccupiedInEvent;
+        DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas] || DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent];
 
     protected override void OnUninit()
     {

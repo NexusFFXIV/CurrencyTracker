@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CurrencyTracker.Utilities;
+namespace CurrencyTrackerReborn.Utilities;
 
 public static class UIHelper
 {

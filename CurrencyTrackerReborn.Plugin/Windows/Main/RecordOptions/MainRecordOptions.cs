@@ -1,13 +1,13 @@
 using System;
 using System.Linq;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
@@ -28,7 +28,7 @@ public partial class Main
     private void RecordSettingsUI()
     {
         if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Cog, Service.Lang.GetText("Settings")))
-            WindowManager.Instance().Get<Settings>().IsOpen ^= true;
+            PluginWindowManager.Instance().Get<Settings>().IsOpen ^= true;
     }
 
     private void MergeTransactionUI()
@@ -67,9 +67,9 @@ public partial class Main
         var mergeCount = TransactionsHandler.MergeTransactionsByLocationAndThreshold(SelectedCurrencyID, threshold, oneWay);
 
         if (mergeCount > 0)
-            DService.Instance().Chat.Print($"{Service.Lang.GetText("MergeTransactionsHelp1", mergeCount)}");
+            DalamudServices.Instance().Chat.Print($"{Service.Lang.GetText("MergeTransactionsHelp1", mergeCount)}");
         else
-            DService.Instance().Chat.PrintError(Service.Lang.GetText("TransactionsHelp"));
+            DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("TransactionsHelp"));
 
         UpdateTransactions(SelectedCurrencyID, currentView, currentViewID);
     }
@@ -115,7 +115,7 @@ public partial class Main
                 if (currentTransactions.Count == 0) return;
 
                 var selectedTransactions = currentTransactions.Select(x => x.Transaction).ToList();
-                DService.Instance().Chat.Print
+                DalamudServices.Instance().Chat.Print
                 (
                     $"{Service.Lang.GetText("ExportFileMessage")} {TransactionsHandler.ExportData(selectedTransactions, exportFileName, SelectedCurrencyID, exportDataFileType)}"
                 );

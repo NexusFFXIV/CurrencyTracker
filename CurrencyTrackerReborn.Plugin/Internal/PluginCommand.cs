@@ -1,12 +1,13 @@
 using System.Text;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Utilities;
-using CurrencyTracker.Windows;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Utilities;
+using CurrencyTrackerReborn.Windows;
+using CurrencyTrackerReborn.Services;
+using Dalamud.Game.Command;
 using TinyPinyin;
 
-namespace CurrencyTracker.Internal;
+namespace CurrencyTrackerReborn.Internal;
 
 internal class PluginCommand
 {
@@ -14,8 +15,7 @@ internal class PluginCommand
     
     public static void Init()
     {
-        var manager = CommandManager.Instance();
-        manager.MainCommand = new(MAIN_COMMAND, new(OnMainCommand)
+        DalamudServices.Instance().Command.AddHandler(MAIN_COMMAND, new CommandInfo(OnMainCommand)
         {
             HelpMessage = $"{Service.Lang.GetText("CommandHelp")}\n{Service.Lang.GetText("CommandHelp1")}"
         });
@@ -23,14 +23,12 @@ internal class PluginCommand
 
     public static void Uninit()
     {
-        var manager = CommandManager.Instance();
-
-        manager.MainCommand = null;
+        DalamudServices.Instance().Command.RemoveHandler(MAIN_COMMAND);
     }
     
     private static void OnMainCommand(string command, string args)
     {
-        var mainWindow = WindowManager.Instance().Get<Main>();
+        var mainWindow = PluginWindowManager.Instance().Get<Main>();
         
         if (string.IsNullOrEmpty(args))
         {
@@ -44,7 +42,7 @@ internal class PluginCommand
         switch (matchCount)
         {
             case 0:
-                DService.Instance().Chat.PrintError(Service.Lang.GetText("CommandHelp3"));
+                DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("CommandHelp3"));
                 break;
             case 1:
                 var currencyName = matchingCurrencies[0];
@@ -62,8 +60,8 @@ internal class PluginCommand
 
                 break;
             default:
-                DService.Instance().Chat.PrintError($"{Service.Lang.GetText("CommandHelp2")}:");
-                foreach (var currency in matchingCurrencies) DService.Instance().Chat.PrintError(currency);
+                DalamudServices.Instance().Chat.PrintError($"{Service.Lang.GetText("CommandHelp2")}:");
+                foreach (var currency in matchingCurrencies) DalamudServices.Instance().Chat.PrintError(currency);
                 break;
         }
 

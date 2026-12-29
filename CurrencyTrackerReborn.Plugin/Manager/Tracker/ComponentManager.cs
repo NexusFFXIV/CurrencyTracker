@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Trackers;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Trackers;
 
-namespace CurrencyTracker.Manager.Tracker;
+namespace CurrencyTrackerReborn.Manager.Tracker;
 
 public class ComponentManager
 {
@@ -42,7 +42,7 @@ public class ComponentManager
 
         if (!Components.ContainsKey(type))
         {
-            DService.Instance().Log.Error($"Failed to fetch component {type.Name}");
+            DalamudServices.Instance().Log.Error($"Failed to fetch component {type.Name}");
             return;
         }
 

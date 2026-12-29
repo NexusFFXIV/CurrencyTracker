@@ -1,12 +1,12 @@
 using System.Collections;
 using System.Linq;
 using System.Text;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
 using Dalamud.Utility;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public class CheckboxColumn : TableColumn
 {
@@ -88,7 +88,7 @@ public class CheckboxColumn : TableColumn
         {
             if (count <= 0)
             {
-                DService.Instance().Chat.PrintError(Service.Lang.GetText("NoTransactionsSelected"));
+                DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("NoTransactionsSelected"));
                 return;
             }
 
@@ -111,7 +111,7 @@ public class CheckboxColumn : TableColumn
             }
 
             ImGui.SetClipboardText(stringBuilder.ToString());
-            DService.Instance().Chat.Print($"{Service.Lang.GetText("CopyTransactionsHelp", count)}");
+            DalamudServices.Instance().Chat.Print($"{Service.Lang.GetText("CopyTransactionsHelp", count)}");
         }
     }
 
@@ -122,7 +122,7 @@ public class CheckboxColumn : TableColumn
         {
             if (count <= 0)
             {
-                DService.Instance().Chat.PrintError(Service.Lang.GetText("NoTransactionsSelected"));
+                DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("NoTransactionsSelected"));
                 return;
             }
 
@@ -139,7 +139,7 @@ public class CheckboxColumn : TableColumn
         {
             if (count <= 0)
             {
-                DService.Instance().Chat.PrintError(Service.Lang.GetText("NoTransactionsSelected"));
+                DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("NoTransactionsSelected"));
                 return;
             }
 
@@ -153,7 +153,7 @@ public class CheckboxColumn : TableColumn
                 CurrentView,
                 CurrentViewID
             );
-            DService.Instance().Chat.Print($"{Service.Lang.GetText("ExportFileMessage")} {filePath}");
+            DalamudServices.Instance().Chat.Print($"{Service.Lang.GetText("ExportFileMessage")} {filePath}");
         }
     }
 
@@ -205,7 +205,7 @@ public class CheckboxColumn : TableColumn
                 CurrentView,
                 CurrentViewID
             );
-            DService.Instance().Chat.Print($"{Service.Lang.GetText("MergeTransactionsHelp1", mergeCount)}");
+            DalamudServices.Instance().Chat.Print($"{Service.Lang.GetText("MergeTransactionsHelp1", mergeCount)}");
 
             Main.UpdateTransactions(SelectedCurrencyID, CurrentView, CurrentViewID);
             isOnMergingTT = false;
@@ -235,7 +235,7 @@ public class CheckboxColumn : TableColumn
             else
             {
                 isOnEdit = false;
-                DService.Instance().Chat.PrintError(Service.Lang.GetText("NoTransactionsSelected"));
+                DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("NoTransactionsSelected"));
                 return;
             }
         }
@@ -324,7 +324,7 @@ public class CheckboxColumn : TableColumn
         switch (failCount)
         {
             case 0:
-                DService.Instance().Chat.Print
+                DalamudServices.Instance().Chat.Print
                 (
                     Service.Lang.GetText
                     (
@@ -341,7 +341,7 @@ public class CheckboxColumn : TableColumn
                 Main.UpdateTransactions(SelectedCurrencyID, CurrentView, CurrentViewID);
                 break;
             case > 0 when failCount < selectedTransactions.Count:
-                DService.Instance().Chat.Print
+                DalamudServices.Instance().Chat.Print
                 (
                     Service.Lang.GetText
                     (
@@ -354,12 +354,12 @@ public class CheckboxColumn : TableColumn
                     " " +
                     (string.IsNullOrEmpty(locationName) ? noteContent : locationName)
                 );
-                DService.Instance().Chat.PrintError($"({Service.Lang.GetText("EditFailed")}: {failCount})");
+                DalamudServices.Instance().Chat.PrintError($"({Service.Lang.GetText("EditFailed")}: {failCount})");
 
                 Main.UpdateTransactions(SelectedCurrencyID, CurrentView, CurrentViewID);
                 break;
             default:
-                DService.Instance().Chat.PrintError($"{Service.Lang.GetText("EditFailed")}");
+                DalamudServices.Instance().Chat.PrintError($"{Service.Lang.GetText("EditFailed")}");
                 break;
         }
 

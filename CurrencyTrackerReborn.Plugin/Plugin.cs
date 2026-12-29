@@ -3,18 +3,18 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Utilities;
-using CurrencyTracker.Windows;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Utilities;
+using CurrencyTrackerReborn.Windows;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Services;
 using TinyPinyin;
 
-namespace CurrencyTracker;
+namespace CurrencyTrackerReborn;
 
 public sealed class Plugin : IDalamudPlugin
 {
@@ -36,10 +36,10 @@ public sealed class Plugin : IDalamudPlugin
         var migrationError = MigrateLegacyData(pluginInterface);
         Service.Init(pluginInterface);
         if (migrationError != null)
-            DService.Instance().Log.Error($"Failed to migrate CurrencyTracker data: {migrationError}");
+            DalamudServices.Instance().Log.Error($"Failed to migrate CurrencyTracker data: {migrationError}");
 
-        DService.Instance().ClientState.Login  += HandleLogin;
-        DService.Instance().ClientState.Logout += HandleLogout;
+        DalamudServices.Instance().ClientState.Login  += HandleLogin;
+        DalamudServices.Instance().ClientState.Logout += HandleLogout;
     }
 
 
@@ -96,20 +96,20 @@ public sealed class Plugin : IDalamudPlugin
     public CharacterInfo? GetCurrentCharacter()
     {
         if (LocalPlayerState.ContentID == 0 ||
-            !DService.Instance().ClientState.IsLoggedIn)
+            !DalamudServices.Instance().ClientState.IsLoggedIn)
             return null;
 
-        var playerName = LocalPlayerState.Name;
+        var playerName = LocalPlayerState.CharacterName;
         var serverName = GameState.HomeWorldData.Name.ToString();
         var contentID  = LocalPlayerState.ContentID;
 
         if (string.IsNullOrEmpty(playerName) || string.IsNullOrEmpty(serverName) || contentID == 0)
         {
-            DService.Instance().Log.Error("Fail to load current character info");
+            DalamudServices.Instance().Log.Error("Fail to load current character info");
             return null;
         }
 
-        var dataFolderName = Path.Join(DService.Instance().PI.ConfigDirectory.FullName, $"{playerName}_{serverName}");
+        var dataFolderName = Path.Join(DalamudServices.Instance().PI.ConfigDirectory.FullName, $"{playerName}_{serverName}");
 
         if (CurrentCharacter != null &&
             (CurrentCharacter.ContentID == contentID ||
@@ -129,7 +129,7 @@ public sealed class Plugin : IDalamudPlugin
             existingCharacter.Name      = playerName;
             existingCharacter.ContentID = contentID;
             CurrentCharacter            = existingCharacter;
-            DService.Instance().Log.Debug("Successfully load current character info.");
+            DalamudServices.Instance().Log.Debug("Successfully load current character info.");
         }
         else
         {
@@ -145,7 +145,7 @@ public sealed class Plugin : IDalamudPlugin
         if (!Directory.Exists(dataFolderName))
         {
             Directory.CreateDirectory(dataFolderName);
-            DService.Instance().Log.Debug("Successfully create character info directory.");
+            DalamudServices.Instance().Log.Debug("Successfully create character info directory.");
         }
 
         PluginConfig.Instance().Save();
@@ -162,14 +162,14 @@ public sealed class Plugin : IDalamudPlugin
 
         var path = Path.Join
         (
-            DService.Instance().PI.ConfigDirectory.FullName,
+            DalamudServices.Instance().PI.ConfigDirectory.FullName,
             $"{CurrentCharacter.Name}_{CurrentCharacter.Server}"
         );
 
         if (!Directory.Exists(path))
         {
             Directory.CreateDirectory(path);
-            DService.Instance().Log.Debug("Successfully create character info directory.");
+            DalamudServices.Instance().Log.Debug("Successfully create character info directory.");
         }
 
         return path;
@@ -177,10 +177,10 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose()
     {
-        DService.Instance().ClientState.Login  -= HandleLogin;
-        DService.Instance().ClientState.Logout -= HandleLogout;
+        DalamudServices.Instance().ClientState.Login  -= HandleLogin;
+        DalamudServices.Instance().ClientState.Logout -= HandleLogout;
 
-        DService.Instance().Command.RemoveHandler(COMMAND_NAME);
+        DalamudServices.Instance().Command.RemoveHandler(COMMAND_NAME);
 
         Service.Uninit();
     }

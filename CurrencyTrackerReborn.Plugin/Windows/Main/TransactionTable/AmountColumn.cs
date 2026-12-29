@@ -1,6 +1,6 @@
-using CurrencyTracker.Manager;
+using CurrencyTrackerReborn.Manager;
 
-namespace CurrencyTracker.Windows;
+namespace CurrencyTrackerReborn.Windows;
 
 public class AmountColumn : TableColumn
 {

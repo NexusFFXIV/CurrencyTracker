@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using CurrencyTracker.Trackers;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Trackers;
+using CurrencyTrackerReborn.Trackers.Handlers;
 
-namespace CurrencyTracker.Manager.Tracker;
+namespace CurrencyTrackerReborn.Manager.Tracker;
 
 public class HandlerManager
 {

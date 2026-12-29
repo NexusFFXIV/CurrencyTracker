@@ -2,21 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Windows;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Windows;
 using Dalamud.Game.Gui.Dtr;
 using Dalamud.Game.Text.SeStringHandling;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class ServerBar : TrackerComponentBase
 {
-    internal static IDtrBarEntry             DtrEntry { get; } = DService.Instance().DTRBar.Get("CurrencyTracker");
+    internal static IDtrBarEntry             DtrEntry { get; } = DalamudServices.Instance().DTRBar.Get("CurrencyTracker");
     internal static long                     LastPeriodChanges;
     private static  CancellationTokenSource? CancelTokenSource;
 
@@ -35,7 +35,7 @@ public class ServerBar : TrackerComponentBase
 
     private static void ToggleMainWindow(DtrInteractionEvent data)
     {
-        if (WindowManager.Instance().Get<Main>() is not { } main)
+        if (PluginWindowManager.Instance().Get<Main>() is not { } main)
             return;
         
         main.IsOpen ^= true;
@@ -57,7 +57,7 @@ public class ServerBar : TrackerComponentBase
         DisposeCancelSource();
         CancelTokenSource = new CancellationTokenSource();
 
-        DService.Instance().Framework.RunOnTick(UpdateDtrEntry, TimeSpan.FromSeconds(0.5f), 0, CancelTokenSource.Token);
+        DalamudServices.Instance().Framework.RunOnTick(UpdateDtrEntry, TimeSpan.FromSeconds(0.5f), 0, CancelTokenSource.Token);
     }
 
     private static void UpdateDtrEntry()

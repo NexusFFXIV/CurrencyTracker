@@ -3,7 +3,7 @@ using System.IO;
 using System.Net.Http;
 using System.Threading.Tasks;
 
-namespace CurrencyTracker.Manager.Langs;
+namespace CurrencyTrackerReborn.Manager.Langs;
 
 public class LanguageUpdater
 {
@@ -39,16 +39,16 @@ public class LanguageUpdater
             {
                 var content = await response.Content.ReadAsByteArrayAsync();
                 await File.WriteAllBytesAsync(localFilePath, content);
-                DService.Instance().Log.Debug($"Successfully downloaded {language} language file.");
+                DalamudServices.Instance().Log.Debug($"Successfully downloaded {language} language file.");
                 return true;
             }
 
-            DService.Instance().Log.Error($"Failed to download {language} language file. Status: {response.StatusCode}");
+            DalamudServices.Instance().Log.Error($"Failed to download {language} language file. Status: {response.StatusCode}");
             return false;
         }
         catch (Exception ex)
         {
-            DService.Instance().Log.Error($"Error downloading {language} language file. Error: {ex.Message}");
+            DalamudServices.Instance().Log.Error($"Error downloading {language} language file. Error: {ex.Message}");
             return false;
         }
     }

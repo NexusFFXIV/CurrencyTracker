@@ -1,14 +1,13 @@
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Component.GUI;
-using OmenTools.Threading.TaskHelper;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class LetterAttachments : TrackerComponentBase
 {
@@ -20,8 +19,8 @@ public class LetterAttachments : TrackerComponentBase
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = 15_000 };
 
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "LetterViewer", OnLetterViewer);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "LetterViewer", OnLetterViewer);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "LetterViewer", OnLetterViewer);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "LetterViewer", OnLetterViewer);
     }
 
     private unsafe void OnLetterViewer(AddonEvent type, AddonArgs args)
@@ -52,7 +51,7 @@ public class LetterAttachments : TrackerComponentBase
 
     private bool? EndLetterAttachments(string letterSender)
     {
-        DService.Instance().Log.Debug("Letter Closed, Currency Change Check Starts.");
+        DalamudServices.Instance().Log.Debug("Letter Closed, Currency Change Check Starts.");
         var items = inventoryHandler?.Items ?? [];
         TrackerManager.CheckCurrencies
         (
@@ -65,14 +64,14 @@ public class LetterAttachments : TrackerComponentBase
 
         HandlerManager.Nullify(ref inventoryHandler);
         HandlerManager.ChatHandler.IsBlocked = false;
-        DService.Instance().Log.Debug("Currency Change Check Completes.");
+        DalamudServices.Instance().Log.Debug("Currency Change Check Completes.");
 
         return true;
     }
 
     protected override void OnUninit()
     {
-        DService.Instance().AddonLifecycle.UnregisterListener(OnLetterViewer);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(OnLetterViewer);
         HandlerManager.Nullify(ref inventoryHandler);
 
         TaskHelper?.Abort();

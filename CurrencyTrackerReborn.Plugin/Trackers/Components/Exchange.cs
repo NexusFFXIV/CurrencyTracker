@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Trackers.Handlers;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
-using OmenTools.OmenService;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public class Exchange : TrackerComponentBase
 {
@@ -49,8 +49,8 @@ public class Exchange : TrackerComponentBase
 
     protected override void OnInit()
     {
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   NormalAddons.Concat(WindowAddons), BeginExchange);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, NormalAddons.Concat(WindowAddons), EndExchange);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   NormalAddons.Concat(WindowAddons), BeginExchange);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, NormalAddons.Concat(WindowAddons), EndExchange);
     }
 
     private unsafe void BeginExchange(AddonEvent type, AddonArgs? args)
@@ -59,7 +59,7 @@ public class Exchange : TrackerComponentBase
 
         var addon = args.Addon.ToStruct();
         if (args != null && addon != null && WindowAddons.TryGetValue(args.AddonName, out _))
-            windowName = addon->GetWindowTitle(nodeIDs: args.AddonName == "PvpReward" ? (4, 5) : null);
+            windowName = AtkAddonExtensions.GetWindowTitle(addon, nodeIDs: args.AddonName == "PvpReward" ? (4, 5) : null);
         else
             currentTargetName = TargetManager.Target?.Name.TextValue ?? string.Empty;
 
@@ -72,7 +72,7 @@ public class Exchange : TrackerComponentBase
     {
         if (SpecialExchange.isOnExchange) return;
 
-        DService.Instance().Log.Debug("Exchange Completes, Currency Change Check Starts.");
+        DalamudServices.Instance().Log.Debug("Exchange Completes, Currency Change Check Starts.");
 
         var items = inventoryHandler?.Items ?? [];
         TrackerManager.CheckCurrencies
@@ -88,13 +88,13 @@ public class Exchange : TrackerComponentBase
         HandlerManager.ChatHandler.IsBlocked = IsOnExchange      = false;
         HandlerManager.Nullify(ref inventoryHandler);
 
-        DService.Instance().Log.Debug("Currency Change Check Completes.");
+        DalamudServices.Instance().Log.Debug("Currency Change Check Completes.");
     }
 
     protected override void OnUninit()
     {
-        DService.Instance().AddonLifecycle.UnregisterListener(BeginExchange);
-        DService.Instance().AddonLifecycle.UnregisterListener(EndExchange);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(BeginExchange);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(EndExchange);
         HandlerManager.Nullify(ref inventoryHandler);
     }
 }

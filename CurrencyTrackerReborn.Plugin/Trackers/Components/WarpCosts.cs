@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.ClientState.Conditions;
@@ -12,11 +12,9 @@ using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
-using OmenTools.Interop.Game.Lumina;
-using OmenTools.OmenService;
-using OmenTools.Threading.TaskHelper;
+using CurrencyTrackerReborn.Services;
 
-namespace CurrencyTracker.Trackers.Components;
+namespace CurrencyTrackerReborn.Trackers.Components;
 
 public unsafe class WarpCosts : TrackerComponentBase
 {
@@ -55,8 +53,8 @@ public unsafe class WarpCosts : TrackerComponentBase
         ValidWarpText.Clear();
         ValidWarpText.Add(LuminaWrapper.GetItemName(1));
 
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "SelectYesno", WarpConfirmationCheck);
-        DService.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "SelectYesno", WarpConfirmationCheck);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   "SelectYesno", WarpConfirmationCheck);
+        DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "SelectYesno", WarpConfirmationCheck);
     }
 
     private void WarpConfirmationCheck(AddonEvent type, AddonArgs args)
@@ -66,7 +64,7 @@ public unsafe class WarpCosts : TrackerComponentBase
             case AddonEvent.PostSetup:
                 var addon   = (AddonSelectYesno*)SelectYesno;
                 var address = (nint)addon->YesButton->AtkComponentBase.AtkEventListener.VirtualTable[2].ReceiveEvent;
-                SelectYesHook ??= DService.Instance().Hook.HookFromAddress<AddonReceiveEventDelegate>(address, SelectYesDetour);
+                SelectYesHook ??= DalamudServices.Instance().Hook.HookFromAddress<AddonReceiveEventDelegate>(address, SelectYesDetour);
                 SelectYesHook?.Enable();
                 break;
             case AddonEvent.PreFinalize:
@@ -80,7 +78,7 @@ public unsafe class WarpCosts : TrackerComponentBase
     {
         if (eventType == AtkEventType.MouseClick)
         {
-            if (!ValidGilWarpTerritories.Contains(GameState.TerritoryType) || !SelectYesno->IsAddonAndNodesReady())
+            if (!ValidGilWarpTerritories.Contains(GameState.TerritoryType) || !AtkAddonExtensions.IsAddonAndNodesReady(SelectYesno))
                 return SelectYesHook.Original(self, eventType, eventParam, eventData, inputData);
 
             var addon = (AddonSelectYesno*)SelectYesno;
@@ -99,9 +97,9 @@ public unsafe class WarpCosts : TrackerComponentBase
 
     private static bool? GetTeleportType()
     {
-        switch (DService.Instance().Condition[ConditionFlag.BetweenAreas])
+        switch (DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas])
         {
-            case true when DService.Instance().Condition[ConditionFlag.BetweenAreas51]:
+            case true when DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas51]:
                 TaskManager.Enqueue(() => GetTeleportResult(true));
                 break;
             case true:
@@ -146,11 +144,11 @@ public unsafe class WarpCosts : TrackerComponentBase
     }
 
     private static bool IsStillOnTeleport() =>
-        DService.Instance().Condition.IsBetweenAreas || DService.Instance().Condition.IsOccupiedInEvent;
+        DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas] || DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent];
 
     protected override void OnUninit()
     {
-        DService.Instance().AddonLifecycle.UnregisterListener(WarpConfirmationCheck);
+        DalamudServices.Instance().AddonLifecycle.UnregisterListener(WarpConfirmationCheck);
 
         SelectYesHook?.Dispose();
         SelectYesHook = null;

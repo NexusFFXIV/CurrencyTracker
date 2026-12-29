@@ -3,11 +3,11 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using CurrencyTracker.Internal;
+using CurrencyTrackerReborn.Internal;
 using Dalamud.Game.Command;
 using Dalamud.Game.Text.SeStringHandling;
 
-namespace CurrencyTracker.Manager.Langs;
+namespace CurrencyTrackerReborn.Manager.Langs;
 
 public partial class LanguageManager
 {
@@ -70,7 +70,7 @@ public partial class LanguageManager
     {
         if (languageName == Language) return;
 
-        LangsDirectory = Path.Join(Path.GetDirectoryName(DService.Instance().PI.AssemblyLocation.FullName), "Manager", "Langs");
+        LangsDirectory = Path.Join(Path.GetDirectoryName(DalamudServices.Instance().PI.AssemblyLocation.FullName), "Manager", "Langs");
 
         if (isDev)
             resourceData = LoadResourceFile(devLangPath);
@@ -106,7 +106,7 @@ public partial class LanguageManager
 
         if (string.IsNullOrEmpty(format))
         {
-            DService.Instance().Log.Error($"Localization String {key} Not Found in Current Language!");
+            DalamudServices.Instance().Log.Error($"Localization String {key} Not Found in Current Language!");
             return key;
         }
 

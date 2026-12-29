@@ -1,18 +1,17 @@
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager;
-using CurrencyTracker.Manager.Tracker;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Trackers.Components;
-using CurrencyTracker.Windows;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager;
+using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Trackers.Components;
+using CurrencyTrackerReborn.Windows;
 using Dalamud.Interface.Textures.TextureWraps;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using Lumina.Extensions;
-using OmenTools.Interop.Game.Lumina;
 
-namespace CurrencyTracker.Infos;
+namespace CurrencyTrackerReborn.Infos;
 
 public static class CurrencyInfo
 {
@@ -172,13 +171,13 @@ public static class CurrencyInfo
         0;
 
     public static IDalamudTextureWrap GetIcon(uint currencyID) =>
-        DService.Instance().Texture.GetFromGameIcon(new(LuminaGetter.GetRow<Item>(currencyID).GetValueOrDefault().Icon)).GetWrapOrEmpty();
+        DalamudServices.Instance().Texture.GetFromGameIcon(new(LuminaGetter.GetRow<Item>(currencyID).GetValueOrDefault().Icon)).GetWrapOrEmpty();
 
     public static void RenameCurrency(uint currencyID, string editedCurrencyName)
     {
         if (PluginConfig.Instance().AllCurrencies.ContainsValue(editedCurrencyName))
         {
-            DService.Instance().Chat.PrintError(Service.Lang.GetText("CurrencyRenameHelp1"));
+            DalamudServices.Instance().Chat.PrintError(Service.Lang.GetText("CurrencyRenameHelp1"));
             return;
         }
 

@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CurrencyTracker.Infos;
-using CurrencyTracker.Internal;
-using CurrencyTracker.Manager.Transactions;
-using CurrencyTracker.Trackers.Handlers;
-using CurrencyTracker.Utilities;
+using CurrencyTrackerReborn.Infos;
+using CurrencyTrackerReborn.Internal;
+using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Trackers.Handlers;
+using CurrencyTrackerReborn.Utilities;
 using Dalamud.Game.Text.SeStringHandling;
 using IntervalUtility;
 
-namespace CurrencyTracker.Manager.Tracker;
+namespace CurrencyTrackerReborn.Manager.Tracker;
 
 public class TrackerManager
 {
@@ -59,7 +59,7 @@ public class TrackerManager
         ComponentManager.Init();
 
         CheckAllCurrencies();
-        DService.Instance().Log.Debug("Currency Tracker Activated");
+        DalamudServices.Instance().Log.Debug("Currency Tracker Activated");
     }
 
     internal static bool CheckCurrency
@@ -139,8 +139,8 @@ public class TrackerManager
         uint                    source
     )
     {
-        DService.Instance().Log.Debug($"{currencyName}({currencyID}) Changed ({currencyChange:+#,##0;-#,##0;0}) in {category}");
-        if (DService.Instance().PI.IsDev) DService.Instance().Log.Debug($"Source: {source}");
+        DalamudServices.Instance().Log.Debug($"{currencyName}({currencyID}) Changed ({currencyChange:+#,##0;-#,##0;0}) in {category}");
+        if (DalamudServices.Instance().PI.IsDev) DalamudServices.Instance().Log.Debug($"Source: {source}");
         CheckRuleAmountCap(currencyID, (int)currencyAmount, (int)currencyChange, category, ID);
     }
 
@@ -210,7 +210,7 @@ public class TrackerManager
                         category.GetSelectedViewName(ID),
                         interval.ToIntervalString()
                     );
-                    DService.Instance().Chat.PrintError(message);
+                    DalamudServices.Instance().Chat.PrintError(message);
                 }
             }
         }
@@ -277,7 +277,7 @@ public class TrackerManager
         HandlerManager.Uninit();
         ComponentManager.Uninit();
 
-        DService.Instance().Log.Debug("Currency Tracker Deactivated");
+        DalamudServices.Instance().Log.Debug("Currency Tracker Deactivated");
     }
 
     internal static void Dispose() => Uninit();
