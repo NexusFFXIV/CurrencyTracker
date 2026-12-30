@@ -4,6 +4,8 @@ Currency Tracker is a XIVLauncher/Dalamud plugin, used to record the time, amoun
 
 ![Currency Tracker](https://raw.githubusercontent.com/NexusFFXIV/CurrencyTrackerReborn/main/Assets/img1.png)
 
+![Currency Tracker graph view](https://raw.githubusercontent.com/NexusFFXIV/CurrencyTrackerReborn/main/Assets/img2.png)
+
 ## Repo Link
 
 ```
