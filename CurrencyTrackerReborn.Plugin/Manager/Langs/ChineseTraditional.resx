@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
       Microsoft ResX Schema 
@@ -409,7 +409,7 @@
     <value>[{0}]幻卡對局 - {1}</value>
   </data>
   <data name="Combat" xml:space="preserve">
-    <value>戰鬥</value>
+    <value>物品</value>
   </data>
   <data name="GoldSaucer" xml:space="preserve">
     <value>金碟</value>
@@ -808,7 +808,7 @@
     <value>原作者：AtmoOmen</value>
   </data>
   <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
-    <value>記錄背包物品變動</value>
+    <value>記錄一般背包變動</value>
   </data>
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>背包變動後不久更新正在追蹤的物品數量。</value>

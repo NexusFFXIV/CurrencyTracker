@@ -37,14 +37,6 @@ public class Settings : Window, IDisposable
                     // 一般 General
                     if (ImGui.BeginTabItem(Service.Lang.GetText("General")))
                     {
-                        ModuleCheckbox<InventoryChangeSnapshot>
-                        (
-                            Service.Lang.GetText("InventoryChanges-RecordInventoryChanges"),
-                            Service.Lang.GetText("InventoryChanges-RecordInventoryChangesHelp")
-                        );
-
-                        ImGui.Separator();
-
                         // 邮件附件 Letter Attachments
                         ModuleCheckbox<LetterAttachments>(Service.Lang.GetText("LetterAttachments-RecordMailAttachments"));
 
@@ -108,6 +100,13 @@ public class Settings : Window, IDisposable
                     // 战斗 Combat
                     if (ImGui.BeginTabItem(Service.Lang.GetText("Combat")))
                     {
+                        ModuleCheckbox<InventoryChangeSnapshot>
+                        (
+                            Service.Lang.GetText("InventoryChanges-RecordInventoryChanges"),
+                            Service.Lang.GetText("InventoryChanges-RecordInventoryChangesHelp")
+                        );
+
+                        ImGui.Separator();
                         ModuleCheckbox<DutyRewards>(Service.Lang.GetText("DutyRewards-RecordDutyRewards"));
 
                         if (PluginConfig.Instance().ComponentEnabled["DutyRewards"])

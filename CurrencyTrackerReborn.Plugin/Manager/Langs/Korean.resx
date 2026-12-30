@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
       Microsoft ResX Schema 
@@ -353,7 +353,7 @@
     <value>{1}과 트리플 트라이어드 {0}회</value>
   </data>
   <data name="Combat" xml:space="preserve">
-    <value>전투</value>
+    <value>아이템</value>
   </data>
   <data name="GoldSaucer" xml:space="preserve">
     <value>골드 소서</value>
@@ -701,7 +701,7 @@
     <value>원작자: AtmoOmen</value>
   </data>
   <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
-    <value>소지품 아이템 변경 기록</value>
+    <value>일반 소지품 변경 기록</value>
   </data>
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>소지품이 변경된 직후 추적 중인 아이템 수량을 갱신합니다.</value>

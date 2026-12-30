@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
       Microsoft ResX Schema 
@@ -781,9 +781,12 @@ Seuil</value>
     <value>Auteur d’origine : AtmoOmen</value>
   </data>
   <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
-    <value>Enregistrer les changements d’objets dans l’inventaire</value>
+    <value>Enregistrer les changements généraux de l’inventaire</value>
   </data>
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>Actualise les quantités suivies peu après un changement d’inventaire.</value>
+  </data>
+  <data name="Combat" xml:space="preserve">
+    <value>Objets</value>
   </data>
 </root>
