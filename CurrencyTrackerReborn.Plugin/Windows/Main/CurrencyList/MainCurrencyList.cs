@@ -49,7 +49,8 @@ public partial class Main
 
                     if (ImGui.BeginDragDropSource())
                     {
-                        if (ImGui.SetDragDropPayload("CurrencyListReorder", [])) _dragDropIndex = i;
+                        ImGui.SetDragDropPayload("CurrencyListReorder", []);
+                        _dragDropIndex = i;
 
                         ImGui.TextColored(ImGuiColors.DalamudYellow, currencyName);
 
