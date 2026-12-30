@@ -54,6 +54,18 @@ git push origin v1.7.2-rc.1
 
 Pre-release tags are published as GitHub pre-releases and appear in the Dalamud testing channel. With `v1.7.2` as the latest stable, candidates are `v1.7.2-rc.1` (`1.7.2.1`), then `v1.7.2-rc.2` (`1.7.2.2`). The stable release then advances to `v1.7.3` (`1.7.3.0`).
 
+## Promoting a tested release candidate
+
+When promoting a tested candidate to a stable release, use the last successful RC commit as the stable release commit. Remove every RC GitHub pre-release and its tag first (including earlier candidates), then create the stable tag on that same commit. For the current sequence, `v1.7.2-rc.1` is removed and `v1.7.3` is tagged on its tested commit; the resulting `AssemblyVersion` is `1.7.3.0`. The release workflow then publishes the stable release and refreshes the DalamudRepo catalog.
+
+Delete each candidate release and tag with:
+
+```powershell
+gh release delete v1.7.2-rc.1 --repo NexusFFXIV/CurrencyTrackerReborn --cleanup-tag --yes
+```
+
+Repeat for every `-rc.N` candidate that exists, then create and push the stable tag from the selected RC commit. Do not leave an RC release or tag behind after promotion.
+
 ## Distribution
 
 Players add this custom repository in Dalamud under **Settings → Experimental → Custom Plugin Repositories**:
