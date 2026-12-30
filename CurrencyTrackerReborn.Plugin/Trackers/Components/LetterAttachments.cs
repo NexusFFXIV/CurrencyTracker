@@ -15,6 +15,9 @@ public class LetterAttachments : TrackerComponentBase
 
     private static TaskHelper? TaskHelper;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.LetterAttachment;
+    public override bool IsCapturePending => inventoryHandler != null;
+
     protected override void OnInit()
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = 15_000 };
@@ -59,7 +62,8 @@ public class LetterAttachments : TrackerComponentBase
             string.Empty,
             $"({Service.Lang.GetText("LetterAttachments-LetterFrom", letterSender)})",
             RecordChangeType.All,
-            24
+            24,
+            priority: InventoryChangePriority
         );
 
         HandlerManager.Nullify(ref inventoryHandler);

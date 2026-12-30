@@ -25,6 +25,9 @@ public class SpecialExchange : TrackerComponentBase
 
     private InventoryHandler? inventoryHandler;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.SpecialExchange;
+    public override bool IsCapturePending => inventoryHandler != null || isOnExchange;
+
     protected override void OnInit() =>
         DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup, UI.Keys, BeginExchange);
 
@@ -67,7 +70,7 @@ public class SpecialExchange : TrackerComponentBase
         isOnExchange = false;
 
         var items = inventoryHandler?.Items ?? [];
-        TrackerManager.CheckCurrencies(items, "", $"({windowName})", RecordChangeType.All, 10);
+        TrackerManager.CheckCurrencies(items, "", $"({windowName})", RecordChangeType.All, 10, priority: InventoryChangePriority);
 
         windowName                           = string.Empty;
         HandlerManager.ChatHandler.IsBlocked = false;

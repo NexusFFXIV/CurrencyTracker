@@ -6,6 +6,7 @@ using CurrencyTrackerReborn.Internal;
 using CurrencyTrackerReborn.Manager;
 using CurrencyTrackerReborn.Manager.Tracker;
 using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Trackers;
 using CurrencyTrackerReborn.Trackers.Handlers;
 using CurrencyTrackerReborn.Utilities;
 using Dalamud.Interface.Colors;
@@ -116,7 +117,7 @@ public partial class Main
 
                 ReloadOrderedOptions();
 
-                TrackerManager.CheckCurrency(_currencyIDACC, "", "", RecordChangeType.All, 1);
+                TrackerManager.CheckCurrency(_currencyIDACC, "", "", RecordChangeType.All, 1, priority: CurrencyChangePriority.UserAction);
                 currentTransactions = ApplyFilters(TransactionsHandler.LoadAllTransactions(SelectedCurrencyID)).ToDisplayTransaction();
 
                 _searchFilterACC = string.Empty;

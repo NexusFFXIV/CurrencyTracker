@@ -14,6 +14,9 @@ public class QuestRewards : TrackerComponentBase
     private        InventoryHandler? inventoryHandler;
     private static TaskHelper?       TaskHelper;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.QuestReward;
+    public override bool IsCapturePending => inventoryHandler != null;
+
     protected override void OnInit()
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = int.MaxValue };
@@ -55,7 +58,8 @@ public class QuestRewards : TrackerComponentBase
             string.Empty,
             $"({Service.Lang.GetText("Quest", questName)})",
             RecordChangeType.All,
-            9
+            9,
+            priority: InventoryChangePriority
         );
         DalamudServices.Instance().Log.Debug("Currency Change Check Completes.");
 

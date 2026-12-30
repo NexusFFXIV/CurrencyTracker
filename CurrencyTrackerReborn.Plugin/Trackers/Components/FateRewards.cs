@@ -10,6 +10,11 @@ namespace CurrencyTrackerReborn.Trackers.Components;
 // 过时，需要重写 Outdated, Need Rewrite
 public class FateRewards : TrackerComponentBase
 {
+    private bool isFateRewardPending;
+
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.FateReward;
+    public override bool IsCapturePending => isFateRewardPending;
+
     protected override void OnInit()
     {
         DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreSetup,    "FateReward", FateHandler);
@@ -17,11 +22,12 @@ public class FateRewards : TrackerComponentBase
         DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "FateReward", FateHandler);
     }
 
-    private static unsafe void FateHandler(AddonEvent type, AddonArgs args)
+    private unsafe void FateHandler(AddonEvent type, AddonArgs args)
     {
         switch (type)
         {
             case AddonEvent.PreSetup:
+                isFateRewardPending = true;
                 HandlerManager.ChatHandler.IsBlocked = true;
                 break;
             case AddonEvent.PostSetup:
@@ -37,16 +43,21 @@ public class FateRewards : TrackerComponentBase
                     "",
                     $"({Service.Lang.GetText("Fate", fateName)})",
                     RecordChangeType.All,
-                    23
+                    23,
+                    priority: InventoryChangePriority
                 );
                 break;
             case AddonEvent.PreFinalize:
+                isFateRewardPending = false;
                 if (!DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent])
                     HandlerManager.ChatHandler.IsBlocked = false;
                 break;
         }
     }
 
-    protected override void OnUninit() =>
+    protected override void OnUninit()
+    {
+        isFateRewardPending = false;
         DalamudServices.Instance().AddonLifecycle.UnregisterListener(FateHandler);
+    }
 }

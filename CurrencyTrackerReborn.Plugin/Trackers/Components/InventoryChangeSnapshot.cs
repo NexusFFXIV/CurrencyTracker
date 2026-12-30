@@ -13,6 +13,8 @@ public class InventoryChangeSnapshot : TrackerComponentBase
 {
     private const double DebounceMilliseconds = 750;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.GeneralInventory;
+
     private long lastInventoryChangeTimestamp;
     private long processedInventoryChangeTimestamp;
 
@@ -36,17 +38,13 @@ public class InventoryChangeSnapshot : TrackerComponentBase
         if (latestChange == 0 || latestChange == Interlocked.Read(ref processedInventoryChangeTimestamp)) return;
         if (Stopwatch.GetElapsedTime(latestChange).TotalMilliseconds < DebounceMilliseconds) return;
 
-        // Let active source-specific handlers (trade, exchange, drops, quests,
-        // mail, and similar flows) write their contextual note first.
-        if (InventoryHandler.HasActiveCapture) return;
-
         Interlocked.Exchange(ref processedInventoryChangeTimestamp, latestChange);
         if (Interlocked.Read(ref lastInventoryChangeTimestamp) != latestChange) return;
 
         var services = DalamudServices.Instance();
         if (!services.ClientState.IsLoggedIn || P.CurrentCharacter == null) return;
 
-        TrackerManager.CheckAllCurrencies();
+        TrackerManager.CheckAllCurrencies(priority: InventoryChangePriority);
     }
 
     protected override void OnUninit()

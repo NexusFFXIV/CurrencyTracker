@@ -79,4 +79,10 @@ public class ComponentManager
         component = null;
         return false;
     }
+
+    internal static bool HasCaptureAtOrAbovePriority(CurrencyChangePriority priority) =>
+        Components.Values.Any(component =>
+            component.Initialized &&
+            component.IsCapturePending &&
+            (int)component.InventoryChangePriority >= (int)priority);
 }

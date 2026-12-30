@@ -6,6 +6,17 @@ public abstract class TrackerComponentBase
 {
     public bool Initialized { get; private set; }
 
+    /// <summary>
+    /// Determines which contextual source wins when several trackers observe the same inventory change.
+    /// Higher values take precedence over lower values.
+    /// </summary>
+    public virtual CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.ContextualTracker;
+
+    /// <summary>
+    /// Indicates that this component is still collecting a source-specific inventory change.
+    /// </summary>
+    public virtual bool IsCapturePending => false;
+
     public virtual void Init()
     {
         if (Initialized) return;

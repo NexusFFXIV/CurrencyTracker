@@ -47,6 +47,9 @@ public class Exchange : TrackerComponentBase
 
     private InventoryHandler? inventoryHandler;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.Exchange;
+    public override bool IsCapturePending => inventoryHandler != null || IsOnExchange;
+
     protected override void OnInit()
     {
         DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup,   NormalAddons.Concat(WindowAddons), BeginExchange);
@@ -81,7 +84,8 @@ public class Exchange : TrackerComponentBase
             string.Empty,
             $"({(WindowAddons.Contains(args.AddonName) ? windowName : Service.Lang.GetText("ExchangeWith", currentTargetName))})",
             RecordChangeType.All,
-            3
+            3,
+            priority: InventoryChangePriority
         );
 
         windowName                           = currentTargetName = string.Empty;
@@ -96,5 +100,7 @@ public class Exchange : TrackerComponentBase
         DalamudServices.Instance().AddonLifecycle.UnregisterListener(BeginExchange);
         DalamudServices.Instance().AddonLifecycle.UnregisterListener(EndExchange);
         HandlerManager.Nullify(ref inventoryHandler);
+        IsOnExchange = false;
+        currentTargetName = windowName = string.Empty;
     }
 }

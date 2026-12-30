@@ -24,6 +24,9 @@ public class DutyRewards : TrackerComponentBase
     private static bool   IsDutyStarted;
     private static string DutyName = string.Empty;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.DutyReward;
+    public override bool IsCapturePending => InventoryHandler != null || IsDutyStarted;
+
     protected override void OnInit()
     {
         DalamudServices.Instance().ClientState.TerritoryChanged += OnZoneChange;
@@ -48,7 +51,8 @@ public class DutyRewards : TrackerComponentBase
                     ? $"({DutyName})"
                     : string.Empty,
                 RecordChangeType.All,
-                2
+                2,
+                priority: InventoryChangePriority
             );
 
             IsDutyStarted = false;
