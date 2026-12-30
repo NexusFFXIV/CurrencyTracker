@@ -14,6 +14,12 @@ public unsafe class Trade : TrackerComponentBase
 
     private static string TradeTargetName = string.Empty;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.Trade;
+    public override bool IsCapturePending =>
+        InventoryHandler != null ||
+        !string.IsNullOrWhiteSpace(TradeTargetName) ||
+        DalamudServices.Instance().Condition[ConditionFlag.TradeOpen];
+
     protected override void OnInit()
     {
         TaskHelper ??= new() { TimeoutMS = 15_000 };
@@ -23,13 +29,13 @@ public unsafe class Trade : TrackerComponentBase
             OnConditionChanged(ConditionFlag.TradeOpen, true);
     }
 
-    private static void OnConditionChanged(ConditionFlag flag, bool value)
+    private void OnConditionChanged(ConditionFlag flag, bool value)
     {
         if (flag != ConditionFlag.TradeOpen) return;
 
         if (value)
         {
-            TaskHelper.Enqueue(() => GetTradeTarget());
+            TaskHelper.Enqueue(GetTradeTarget);
             TaskHelper.Enqueue(() => DalamudServices.Instance().Log.Debug($"Trade starts with {TradeTargetName}"));
         }
         else
@@ -40,7 +46,7 @@ public unsafe class Trade : TrackerComponentBase
 
             var items = InventoryHandler?.Items ?? [];
 
-            TrackerManager.CheckCurrencies(items, string.Empty, $"({Service.Lang.GetText("TradeWith", TradeTargetName)})", RecordChangeType.All, 13);
+            TrackerManager.CheckCurrencies(items, string.Empty, $"({Service.Lang.GetText("TradeWith", TradeTargetName)})", RecordChangeType.All, 13, priority: InventoryChangePriority);
 
             HandlerManager.ChatHandler.IsBlocked = false;
             HandlerManager.Nullify(ref InventoryHandler);
@@ -51,7 +57,7 @@ public unsafe class Trade : TrackerComponentBase
         }
     }
 
-    private static bool GetTradeTarget()
+    private bool GetTradeTarget()
     {
         if (!AtkAddonExtensions.IsAddonAndNodesReady(Addons.Trade)) return false;
 

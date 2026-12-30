@@ -58,14 +58,20 @@ public partial class Main
             ImGui.SetCursorPosX(5);
             CreateTableColumnsInstance();
 
+            var infoBarHeight = currentTransactions.Any(x => x.Selected)
+                                    ? ImGui.GetTextLineHeightWithSpacing() * 2
+                                    : 0;
+            var tableHeight = Math.Max(1, ImGui.GetContentRegionAvail().Y - infoBarHeight);
+
             if (ImGui.BeginTable
                 (
                     "TransactionTable",
                     TableColumns.Values.Count(x => x.IsVisible),
-                    ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.Resizable,
-                    new(windowWidth - 10, 1)
+                    ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.Resizable | ImGuiTableFlags.ScrollY,
+                    new(windowWidth - 10, tableHeight)
                 ))
             {
+                ImGui.TableSetupScrollFreeze(0, 1);
                 SetupTableColumns();
 
                 DrawTableHeaders();

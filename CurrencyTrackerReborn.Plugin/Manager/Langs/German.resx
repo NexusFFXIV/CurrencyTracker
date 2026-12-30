@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
       Microsoft ResX Schema 
@@ -408,7 +408,7 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
     <value>{0} Triple Triad mit {1}</value>
   </data>
   <data name="Combat" xml:space="preserve">
-    <value>Kampf</value>
+    <value>Items</value>
   </data>
   <data name="GoldSaucer" xml:space="preserve">
     <value>Gold Saucer</value>
@@ -805,5 +805,11 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   </data>
   <data name="OriginalAuthor" xml:space="preserve">
     <value>Ursprünglicher Autor: AtmoOmen</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>Allgemeine Inventaränderungen aufzeichnen</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>Aktualisiert verfolgte Gegenstandsmengen kurz nach einer Änderung des Inventars.</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
       Microsoft ResX Schema 
@@ -406,7 +406,7 @@ Fusión bidireccional: Calcula los cambios positivos y negativos de manera conju
     <value>{0} Triple Triad contra {1}</value>
   </data>
   <data name="Combat" xml:space="preserve">
-    <value>Combate</value>
+    <value>Objetos</value>
   </data>
   <data name="HelpTranslate" xml:space="preserve">
     <value>Ayuda a traducir</value>
@@ -779,5 +779,11 @@ Fusión bidireccional: Calcula los cambios positivos y negativos de manera conju
   </data>
   <data name="OriginalAuthor" xml:space="preserve">
     <value>Autor original: AtmoOmen</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>Registrar cambios generales del inventario</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>Actualiza las cantidades de objetos seguidos poco después de un cambio en el inventario.</value>
   </data>
 </root>

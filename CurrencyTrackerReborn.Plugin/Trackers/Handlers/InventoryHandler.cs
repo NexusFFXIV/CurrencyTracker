@@ -10,8 +10,8 @@ public class InventoryHandler : TrackerHandlerBase
     public InventoryHandler() =>
         Init();
 
-    protected override void OnInit() =>
-        DalamudServices.Instance().GameInventory.InventoryChangedRaw += OnInventoryChangedRaw;
+    protected override void OnInit()
+        => DalamudServices.Instance().GameInventory.InventoryChangedRaw += OnInventoryChangedRaw;
 
     private void OnInventoryChangedRaw(IReadOnlyCollection<InventoryEventArgs> events)
     {

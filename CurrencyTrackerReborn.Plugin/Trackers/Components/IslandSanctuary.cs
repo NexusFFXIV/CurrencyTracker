@@ -30,6 +30,9 @@ public class IslandSanctuary : TrackerComponentBase
 
     private InventoryHandler? inventoryHandler;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.IslandSanctuary;
+    public override bool IsCapturePending => inventoryHandler != null || isOnWorkshop;
+
     protected override void OnInit()
     {
         if (CurrentLocationID == 1055)
@@ -79,7 +82,8 @@ public class IslandSanctuary : TrackerComponentBase
                     string.Empty,
                     $"({Service.Lang.GetText("IslandWorkshop")})",
                     RecordChangeType.All,
-                    7
+                    7,
+                    priority: InventoryChangePriority
                 );
 
                 HandlerManager.Nullify(ref inventoryHandler);
@@ -99,7 +103,7 @@ public class IslandSanctuary : TrackerComponentBase
         if (DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent]) return;
 
         var items = inventoryHandler?.Items ?? [];
-        TrackerManager.CheckCurrencies(items, "", $"({MJIModules[args.AddonName]})", RecordChangeType.All, 5);
+        TrackerManager.CheckCurrencies(items, "", $"({MJIModules[args.AddonName]})", RecordChangeType.All, 5, priority: InventoryChangePriority);
 
         HandlerManager.ChatHandler.IsBlocked = false;
         HandlerManager.Nullify(ref inventoryHandler);
@@ -117,7 +121,7 @@ public class IslandSanctuary : TrackerComponentBase
         if (DalamudServices.Instance().Condition[ConditionFlag.OccupiedInEvent]) return;
 
         var items = inventoryHandler?.Items ?? [];
-        TrackerManager.CheckCurrencies(items, "", $"({windowTitle})", RecordChangeType.All, 6);
+        TrackerManager.CheckCurrencies(items, "", $"({windowTitle})", RecordChangeType.All, 6, priority: InventoryChangePriority);
 
         HandlerManager.ChatHandler.IsBlocked = false;
         HandlerManager.Nullify(ref inventoryHandler);

@@ -100,6 +100,13 @@ public class Settings : Window, IDisposable
                     // 战斗 Combat
                     if (ImGui.BeginTabItem(Service.Lang.GetText("Combat")))
                     {
+                        ModuleCheckbox<InventoryChangeSnapshot>
+                        (
+                            Service.Lang.GetText("InventoryChanges-RecordInventoryChanges"),
+                            Service.Lang.GetText("InventoryChanges-RecordInventoryChangesHelp")
+                        );
+
+                        ImGui.Separator();
                         ModuleCheckbox<DutyRewards>(Service.Lang.GetText("DutyRewards-RecordDutyRewards"));
 
                         if (PluginConfig.Instance().ComponentEnabled["DutyRewards"])

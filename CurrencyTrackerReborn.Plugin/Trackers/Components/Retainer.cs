@@ -30,6 +30,9 @@ public class Retainer : TrackerComponentBase
 
     private static TaskHelper? TaskHelper;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.Retainer;
+    public override bool IsCapturePending => isOnRetainer;
+
     protected override void OnInit()
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = int.MaxValue };
@@ -82,7 +85,8 @@ public class Retainer : TrackerComponentBase
                 RecordChangeType.All,
                 22,
                 TransactionFileCategory.Retainer,
-                retainerID
+                retainerID,
+                InventoryChangePriority
             );
             TrackerManager.CheckCurrencies
             (
@@ -92,7 +96,8 @@ public class Retainer : TrackerComponentBase
                 RecordChangeType.All,
                 22,
                 TransactionFileCategory.Inventory,
-                retainerID
+                retainerID,
+                InventoryChangePriority
             );
         }
 
@@ -137,7 +142,8 @@ public class Retainer : TrackerComponentBase
                     RecordChangeType.All,
                     24,
                     TransactionFileCategory.Retainer,
-                    currentRetainerID
+                    currentRetainerID,
+                    InventoryChangePriority
                 );
                 TrackerManager.CheckCurrencies
                 (
@@ -147,7 +153,8 @@ public class Retainer : TrackerComponentBase
                     RecordChangeType.All,
                     24,
                     TransactionFileCategory.Inventory,
-                    currentRetainerID
+                    currentRetainerID,
+                    InventoryChangePriority
                 );
                 break;
         }

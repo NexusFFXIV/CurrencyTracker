@@ -21,6 +21,9 @@ public unsafe class MobDrops : TrackerComponentBase
     private        InventoryHandler? inventoryHandler;
     private static TaskHelper?       TaskHelper;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.MobDrop;
+    public override bool IsCapturePending => inventoryHandler != null || IsOnCombat;
+
     protected override void OnInit()
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = 10_000 };
@@ -69,18 +72,22 @@ public unsafe class MobDrops : TrackerComponentBase
 
     private bool? EndMobDropsHandler()
     {
-        if (DalamudServices.Instance().Condition[ConditionFlag.InCombat] || EnemiesList.Count <= 0) return true;
+        if (DalamudServices.Instance().Condition[ConditionFlag.InCombat]) return true;
 
-        DalamudServices.Instance().Log.Debug("Combat Ends, Currency Change Check Starts.");
-        var items = inventoryHandler?.Items ?? [];
-        TrackerManager.CheckCurrencies
-        (
-            items,
-            "",
-            $"({Service.Lang.GetText("MobDrops-MobDropsNote", string.Join(", ", EnemiesList.Values.TakeLast(3)))})",
-            RecordChangeType.All,
-            8
-        );
+        if (EnemiesList.Count > 0)
+        {
+            DalamudServices.Instance().Log.Debug("Combat Ends, Currency Change Check Starts.");
+            var items = inventoryHandler?.Items ?? [];
+            TrackerManager.CheckCurrencies
+            (
+                items,
+                "",
+                $"({Service.Lang.GetText("MobDrops-MobDropsNote", string.Join(", ", EnemiesList.Values.TakeLast(3)))})",
+                RecordChangeType.All,
+                8,
+                priority: InventoryChangePriority
+            );
+        }
 
         EnemiesList.Clear();
         HandlerManager.ChatHandler.IsBlocked = false;
@@ -96,6 +103,7 @@ public unsafe class MobDrops : TrackerComponentBase
         DalamudServices.Instance().Condition.ConditionChange -= OnConditionChange;
         DalamudServices.Instance().Framework.Update          -= OnUpdate;
         IsOnCombat                                    =  false;
+        EnemiesList.Clear();
 
         HandlerManager.Nullify(ref inventoryHandler);
         TaskHelper?.Abort();

@@ -42,6 +42,10 @@ public class TeleportCosts : TrackerComponentBase
     private static string tpDestination = string.Empty; // Aetheryte Name
 
     private static TaskHelper? TaskHelper;
+    private bool isTeleportPending;
+
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.TeleportCost;
+    public override bool IsCapturePending => isTeleportPending;
 
     protected override void OnInit()
     {
@@ -94,12 +98,13 @@ public class TeleportCosts : TrackerComponentBase
 
         if (eventId == 517 && param1 is 4590 or 4591 && param2 != 0)
         {
+            isTeleportPending = true;
             HandlerManager.ChatHandler.IsBlocked = true;
             TaskHelper.Enqueue(GetTeleportType);
         }
     }
 
-    private static bool? GetTeleportType()
+    private bool? GetTeleportType()
     {
         switch (DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas])
         {
@@ -109,12 +114,16 @@ public class TeleportCosts : TrackerComponentBase
             case true:
                 TaskHelper.Enqueue(() => GetTeleportResult(false));
                 break;
+            default:
+                isTeleportPending = false;
+                HandlerManager.ChatHandler.IsBlocked = false;
+                break;
         }
 
         return true;
     }
 
-    private static bool? GetTeleportResult(bool isBetweenArea)
+    private bool? GetTeleportResult(bool isBetweenArea)
     {
         if (IsStillOnTeleport()) return false;
 
@@ -124,7 +133,8 @@ public class TeleportCosts : TrackerComponentBase
             (
                 TpCostCurrencies,
                 PreviousLocationName,
-                $"({Service.Lang.GetText("TeleportTo", PluginConfig.Instance().ComponentProp["RecordDesAetheryteName"] ? tpDestination : CurrentLocationName)})"
+                $"({Service.Lang.GetText("TeleportTo", PluginConfig.Instance().ComponentProp["RecordDesAetheryteName"] ? tpDestination : CurrentLocationName)})",
+                priority: InventoryChangePriority
             );
 
         }
@@ -136,12 +146,14 @@ public class TeleportCosts : TrackerComponentBase
                 PreviousLocationName,
                 PluginConfig.Instance().ComponentProp["RecordDesAetheryteName"]
                     ? $"({Service.Lang.GetText("TeleportTo", tpDestination)})"
-                    : $"{Service.Lang.GetText("TeleportWithinArea")}"
+                    : $"{Service.Lang.GetText("TeleportWithinArea")}",
+                priority: InventoryChangePriority
             );
         }
 
         tpDestination                        = string.Empty;
         HandlerManager.ChatHandler.IsBlocked = false;
+        isTeleportPending                    = false;
         return true;
     }
 
@@ -150,6 +162,7 @@ public class TeleportCosts : TrackerComponentBase
 
     protected override void OnUninit()
     {
+        isTeleportPending = false;
         ActorControlSelfHook?.Dispose();
         ActorControlSelfHook = null;
 

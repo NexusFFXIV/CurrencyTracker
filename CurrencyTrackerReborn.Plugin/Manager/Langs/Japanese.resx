@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
       Microsoft ResX Schema 
@@ -409,7 +409,7 @@
     <value>[{0}] {1} とトリプルトライアド</value>
   </data>
   <data name="Combat" xml:space="preserve">
-    <value>戦闘</value>
+    <value>アイテム</value>
   </data>
   <data name="GoldSaucer" xml:space="preserve">
     <value>ゴールドソーサー</value>
@@ -797,5 +797,11 @@
   </data>
   <data name="OriginalAuthor" xml:space="preserve">
     <value>元の作者: AtmoOmen</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>全般的な所持品の変化を記録</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>所持品が変化した後、追跡中のアイテム数を更新します。</value>
   </data>
 </root>

@@ -17,6 +17,10 @@ public class SaddleBag : TrackerComponentBase
 
     internal static Dictionary<uint, long> InventoryItemCount = [];
     private static  string                 windowTitle        = string.Empty;
+    private static bool isSaddleBagOpen;
+
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.SaddleBag;
+    public override bool IsCapturePending => isSaddleBagOpen;
 
     protected override void OnInit()
     {
@@ -24,13 +28,14 @@ public class SaddleBag : TrackerComponentBase
         DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PreFinalize, "InventoryBuddy", OnSaddleBag);
     }
 
-    private static unsafe void OnSaddleBag(AddonEvent type, AddonArgs args)
+    private unsafe void OnSaddleBag(AddonEvent type, AddonArgs args)
     {
         switch (type)
         {
             case AddonEvent.PostSetup:
             {
                 windowTitle                          =  AtkAddonExtensions.GetWindowTitle(args.Addon.ToStruct());
+                isSaddleBagOpen = true;
                 DalamudServices.Instance().Framework.Update += SaddleBagScanner;
 
                 break;
@@ -47,11 +52,13 @@ public class SaddleBag : TrackerComponentBase
                     "",
                     0,
                     21,
-                    TransactionFileCategory.SaddleBag
+                    TransactionFileCategory.SaddleBag,
+                    priority: InventoryChangePriority
                 );
-                TrackerManager.CheckCurrencies(InventoryItemCount.Keys, "", $"({windowTitle})", 0, 21);
+                TrackerManager.CheckCurrencies(InventoryItemCount.Keys, "", $"({windowTitle})", 0, 21, priority: InventoryChangePriority);
 
                 InventoryItemCount.Clear();
+                isSaddleBagOpen = false;
 
                 break;
             }
@@ -68,5 +75,6 @@ public class SaddleBag : TrackerComponentBase
 
         windowTitle = string.Empty;
         InventoryItemCount.Clear();
+        isSaddleBagOpen = false;
     }
 }

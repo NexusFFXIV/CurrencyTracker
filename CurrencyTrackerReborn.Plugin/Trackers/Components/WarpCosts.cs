@@ -37,6 +37,10 @@ public unsafe class WarpCosts : TrackerComponentBase
     private Hook<AddonReceiveEventDelegate>? SelectYesHook;
 
     private static TaskHelper? TaskManager;
+    private bool isWarpPending;
+
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.WarpCost;
+    public override bool IsCapturePending => isWarpPending;
 
     protected override void OnInit()
     {
@@ -88,6 +92,7 @@ public unsafe class WarpCosts : TrackerComponentBase
             if (ValidWarpText.Any(x => text.Contains(x, StringComparison.OrdinalIgnoreCase)))
             {
                 HandlerManager.ChatHandler.IsBlocked = true;
+                isWarpPending = true;
                 TaskManager.Enqueue(GetTeleportType);
             }
         }
@@ -95,7 +100,7 @@ public unsafe class WarpCosts : TrackerComponentBase
         return SelectYesHook.Original(self, eventType, eventParam, eventData, inputData);
     }
 
-    private static bool? GetTeleportType()
+    private bool? GetTeleportType()
     {
         switch (DalamudServices.Instance().Condition[ConditionFlag.BetweenAreas])
         {
@@ -106,13 +111,14 @@ public unsafe class WarpCosts : TrackerComponentBase
                 TaskManager.Enqueue(() => GetTeleportResult(false));
                 break;
             default:
+                isWarpPending = false;
                 return false;
         }
 
         return true;
     }
 
-    private static bool? GetTeleportResult(bool isBetweenArea)
+    private bool? GetTeleportResult(bool isBetweenArea)
     {
         if (IsStillOnTeleport()) return false;
 
@@ -124,7 +130,8 @@ public unsafe class WarpCosts : TrackerComponentBase
                 PreviousLocationName,
                 $"({Service.Lang.GetText("TeleportTo", CurrentLocationName)})",
                 RecordChangeType.Negative,
-                15
+                15,
+                priority: InventoryChangePriority
             );
         }
         else
@@ -135,11 +142,13 @@ public unsafe class WarpCosts : TrackerComponentBase
                 CurrentLocationName,
                 $"({Service.Lang.GetText("TeleportWithinArea")})",
                 RecordChangeType.Negative,
-                16
+                16,
+                priority: InventoryChangePriority
             );
         }
 
         HandlerManager.ChatHandler.IsBlocked = false;
+        isWarpPending = false;
         return true;
     }
 
@@ -148,6 +157,7 @@ public unsafe class WarpCosts : TrackerComponentBase
 
     protected override void OnUninit()
     {
+        isWarpPending = false;
         DalamudServices.Instance().AddonLifecycle.UnregisterListener(WarpConfirmationCheck);
 
         SelectYesHook?.Dispose();

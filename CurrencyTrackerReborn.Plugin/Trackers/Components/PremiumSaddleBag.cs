@@ -16,6 +16,10 @@ public class PremiumSaddleBag : TrackerComponentBase
 
     internal static Dictionary<uint, long> InventoryItemCount = [];
     private         string                 windowTitle        = string.Empty;
+    private bool isPremiumSaddleBagOpen;
+
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.PremiumSaddleBag;
+    public override bool IsCapturePending => isPremiumSaddleBagOpen;
 
     private static TaskHelper? TaskHelper;
 
@@ -33,16 +37,18 @@ public class PremiumSaddleBag : TrackerComponentBase
         {
             case AddonEvent.PostSetup:
                 windowTitle = AtkAddonExtensions.GetWindowTitle(args.Addon.ToStruct());
+                isPremiumSaddleBagOpen = true;
                 TaskHelper.Enqueue(PSaddleBagScanner);
 
                 break;
             case AddonEvent.PreFinalize:
                 TaskHelper.Abort();
 
-                TrackerManager.CheckCurrencies(InventoryItemCount.Keys, string.Empty, string.Empty,       0, 21, TransactionFileCategory.SaddleBag);
-                TrackerManager.CheckCurrencies(InventoryItemCount.Keys, string.Empty, $"({windowTitle})", 0, 21);
+                TrackerManager.CheckCurrencies(InventoryItemCount.Keys, string.Empty, string.Empty,       0, 21, TransactionFileCategory.SaddleBag, priority: InventoryChangePriority);
+                TrackerManager.CheckCurrencies(InventoryItemCount.Keys, string.Empty, $"({windowTitle})", 0, 21, priority: InventoryChangePriority);
 
                 InventoryItemCount.Clear();
+                isPremiumSaddleBagOpen = false;
 
                 break;
         }
@@ -61,6 +67,7 @@ public class PremiumSaddleBag : TrackerComponentBase
 
         windowTitle = string.Empty;
         InventoryItemCount.Clear();
+        isPremiumSaddleBagOpen = false;
 
         TaskHelper?.Abort();
         TaskHelper = null;

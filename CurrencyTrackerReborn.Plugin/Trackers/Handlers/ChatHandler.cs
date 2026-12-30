@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using CurrencyTrackerReborn.Infos;
 using CurrencyTrackerReborn.Manager.Tracker;
+using CurrencyTrackerReborn.Trackers;
 using Dalamud.Game.Chat;
 using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling;
@@ -30,7 +31,7 @@ public class ChatHandler : TrackerHandlerBase
         TaskHelper.Enqueue(UpdateAllCurrencies);
     }
 
-    private static void UpdateAllCurrencies() => TrackerManager.CheckAllCurrencies(string.Empty, string.Empty, RecordChangeType.All, 17);
+    private static void UpdateAllCurrencies() => TrackerManager.CheckAllCurrencies(string.Empty, string.Empty, RecordChangeType.All, 17, priority: CurrencyChangePriority.ChatObservation);
 
     protected override void OnUninit()
     {

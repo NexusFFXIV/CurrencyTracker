@@ -15,6 +15,9 @@ public class TripleTriad : TrackerComponentBase
     private string            ttResultText = string.Empty;
     private InventoryHandler? inventoryHandler;
 
+    public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.TripleTriad;
+    public override bool IsCapturePending => inventoryHandler != null || isTTOn;
+
     protected override void OnInit()
     {
         DalamudServices.Instance().AddonLifecycle.RegisterListener(AddonEvent.PostSetup, "TripleTriad",       StartTripleTriad);
@@ -63,7 +66,8 @@ public class TripleTriad : TrackerComponentBase
             "",
             $"({Service.Lang.GetText("TripleTriadWith", ttResultText, ttRivalName)})",
             RecordChangeType.All,
-            14
+            14,
+            priority: InventoryChangePriority
         );
 
         ttRivalName = ttResultText = string.Empty;
