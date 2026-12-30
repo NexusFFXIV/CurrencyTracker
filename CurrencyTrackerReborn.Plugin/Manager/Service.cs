@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Reflection;
 using CurrencyTrackerReborn.Infos;
 using CurrencyTrackerReborn.Internal;
 using CurrencyTrackerReborn.Manager.Tracker;
@@ -13,6 +14,12 @@ public class Service
     public static void Init(IDalamudPluginInterface pi)
     {
         DalamudServices.Init(pi);
+
+        var assembly = typeof(Plugin).Assembly;
+        var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+                      ?? assembly.GetName().Version?.ToString(4)
+                      ?? "unknown";
+        DalamudServices.Instance().Log.Information($"CurrencyTrackerReborn starting. Version={version}");
 
         InitLanguage();
         InitCharacter();
