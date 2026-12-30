@@ -812,4 +812,7 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   <data name="AddCurrencyListCurrencies" xml:space="preserve">
     <value>Nicht getrackte Währungen</value>
   </data>
+  <data name="AddCurrencyListItems" xml:space="preserve">
+    <value>Items</value>
+  </data>
 </root>
