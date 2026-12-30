@@ -1,9 +1,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Threading;
 using CurrencyTrackerReborn.Manager.Tracker;
 using CurrencyTrackerReborn.Trackers;
-using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.Inventory.InventoryEventArgTypes;
 using Dalamud.Plugin.Services;
 
@@ -12,6 +10,9 @@ namespace CurrencyTrackerReborn.Trackers.Components;
 public class InventoryChangeSnapshot : TrackerComponentBase
 {
     private const double DebounceMilliseconds = 750;
+
+    private readonly object sync = new();
+    private readonly HashSet<uint> changedItemIds = [];
 
     public override CurrencyChangePriority InventoryChangePriority => CurrencyChangePriority.GeneralInventory;
 
@@ -29,22 +30,53 @@ public class InventoryChangeSnapshot : TrackerComponentBase
     {
         if (events.Count == 0) return;
 
-        Interlocked.Exchange(ref lastInventoryChangeTimestamp, Stopwatch.GetTimestamp());
+        lock (sync)
+        {
+            foreach (var eventArgs in events)
+                AddChangedItemIds(eventArgs);
+
+            lastInventoryChangeTimestamp = Stopwatch.GetTimestamp();
+        }
     }
 
     private void OnFrameworkUpdate(IFramework framework)
     {
-        var latestChange = Interlocked.Read(ref lastInventoryChangeTimestamp);
-        if (latestChange == 0 || latestChange == Interlocked.Read(ref processedInventoryChangeTimestamp)) return;
-        if (Stopwatch.GetElapsedTime(latestChange).TotalMilliseconds < DebounceMilliseconds) return;
+        HashSet<uint> itemsToCheck;
+        lock (sync)
+        {
+            var latestChange = lastInventoryChangeTimestamp;
+            if (latestChange == 0 || latestChange == processedInventoryChangeTimestamp) return;
+            if (Stopwatch.GetElapsedTime(latestChange).TotalMilliseconds < DebounceMilliseconds) return;
 
-        Interlocked.Exchange(ref processedInventoryChangeTimestamp, latestChange);
-        if (Interlocked.Read(ref lastInventoryChangeTimestamp) != latestChange) return;
+            processedInventoryChangeTimestamp = latestChange;
+            itemsToCheck = [.. changedItemIds];
+            changedItemIds.Clear();
+        }
 
         var services = DalamudServices.Instance();
         if (!services.ClientState.IsLoggedIn || P.CurrentCharacter == null) return;
 
-        TrackerManager.CheckAllCurrencies(priority: InventoryChangePriority);
+        TrackerManager.CheckCurrencies(itemsToCheck, priority: InventoryChangePriority);
+    }
+
+    private void AddChangedItemIds(InventoryEventArgs eventArgs)
+    {
+        AddItemId(eventArgs.Item.BaseItemId);
+
+        if (eventArgs is InventoryItemChangedArgs changed)
+            AddItemId(changed.OldItemState.BaseItemId);
+
+        if (eventArgs is InventoryComplexEventArgs complex)
+        {
+            AddChangedItemIds(complex.SourceEvent);
+            AddChangedItemIds(complex.TargetEvent);
+        }
+    }
+
+    private void AddItemId(uint itemId)
+    {
+        if (itemId == 0) return;
+        changedItemIds.Add(itemId);
     }
 
     protected override void OnUninit()
@@ -53,7 +85,11 @@ public class InventoryChangeSnapshot : TrackerComponentBase
         services.GameInventory.InventoryChangedRaw -= OnInventoryChangedRaw;
         services.Framework.Update -= OnFrameworkUpdate;
 
-        Interlocked.Exchange(ref lastInventoryChangeTimestamp, 0);
-        Interlocked.Exchange(ref processedInventoryChangeTimestamp, 0);
+        lock (sync)
+        {
+            changedItemIds.Clear();
+            lastInventoryChangeTimestamp = 0;
+            processedInventoryChangeTimestamp = 0;
+        }
     }
 }

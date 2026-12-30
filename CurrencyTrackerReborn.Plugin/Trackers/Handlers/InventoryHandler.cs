@@ -17,8 +17,22 @@ public class InventoryHandler : TrackerHandlerBase
     {
         foreach (var eventArgs in events)
         {
-            Items.Add(eventArgs.Item.ItemId);
+            AddItemIds(eventArgs);
             if (DalamudServices.Instance().PI.IsDev) DalamudServices.Instance().Log.Debug(eventArgs.ToString());
+        }
+    }
+
+    private void AddItemIds(InventoryEventArgs eventArgs)
+    {
+        if (eventArgs.Item.BaseItemId != 0) Items.Add(eventArgs.Item.BaseItemId);
+
+        if (eventArgs is InventoryItemChangedArgs changed && changed.OldItemState.BaseItemId != 0)
+            Items.Add(changed.OldItemState.BaseItemId);
+
+        if (eventArgs is InventoryComplexEventArgs complex)
+        {
+            AddItemIds(complex.SourceEvent);
+            AddItemIds(complex.TargetEvent);
         }
     }
 

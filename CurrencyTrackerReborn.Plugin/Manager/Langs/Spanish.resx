@@ -786,4 +786,10 @@ Fusión bidireccional: Calcula los cambios positivos y negativos de manera conju
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>Actualiza las cantidades de objetos seguidos poco después de un cambio en el inventario.</value>
   </data>
+  <data name="AddCurrencyListCurrencies" xml:space="preserve">
+    <value>Monedas no seguidas</value>
+  </data>
+  <data name="AddCurrencyListItems" xml:space="preserve">
+    <value>Objetos</value>
+  </data>
 </root>

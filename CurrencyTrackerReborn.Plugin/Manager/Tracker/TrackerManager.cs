@@ -97,6 +97,8 @@ public class TrackerManager
         CurrencyChangePriority priority         = CurrencyChangePriority.ContextualTracker
     )
     {
+        if (!IsTrackableCurrency(currencyID)) return false;
+
         return QueueCurrencyCheck
         (
             currencyID,
@@ -181,6 +183,8 @@ public class TrackerManager
 
     private static void ProcessCurrencyCheck(CurrencyCheckKey key, IReadOnlyList<PendingCurrencyCheck> candidates)
     {
+        if (!IsTrackableCurrency(key.CurrencyId)) return;
+
         if (!CheckRuleAreaRestrictions(key.CurrencyId)) return;
 
         var currencyAmount = CurrencyInfo.GetCurrencyAmount(key.CurrencyId, key.Category, key.Id);
@@ -364,6 +368,10 @@ public class TrackerManager
         return isChanged;
     }
 
+    private static bool IsTrackableCurrency(uint currencyID) =>
+        PluginConfig.Instance().AllCurrencies.ContainsKey(currencyID) ||
+        ItemHandler.ItemIDs?.Contains(currencyID) == true;
+
     internal static bool CheckAllCurrencies
     (
         string                  locationName     = "",
@@ -377,7 +385,11 @@ public class TrackerManager
     {
         var isChanged = false;
 
-        foreach (var currency in PluginConfig.Instance().AllCurrencies.Keys)
+        var currencies = PluginConfig.Instance().AllCurrencies.Keys
+            .Concat(ItemHandler.CurrencyIDs ?? Enumerable.Empty<uint>())
+            .Distinct();
+
+        foreach (var currency in currencies)
         {
             if (CheckCurrency(currency, locationName, noteContent, recordChangeType, source, category, ID, priority))
                 isChanged = true;

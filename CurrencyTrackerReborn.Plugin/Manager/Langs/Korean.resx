@@ -706,4 +706,10 @@
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>소지품이 변경된 직후 추적 중인 아이템 수량을 갱신합니다.</value>
   </data>
+  <data name="AddCurrencyListCurrencies" xml:space="preserve">
+    <value>추적하지 않는 화폐</value>
+  </data>
+  <data name="AddCurrencyListItems" xml:space="preserve">
+    <value>아이템</value>
+  </data>
 </root>
