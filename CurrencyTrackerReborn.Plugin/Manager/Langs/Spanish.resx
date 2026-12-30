@@ -774,4 +774,10 @@ Fusión bidireccional: Calcula los cambios positivos y negativos de manera conju
   <data name="Languages" xml:space="preserve">
     <value>Idiomas</value>
   </data>
+  <data name="Credits" xml:space="preserve">
+    <value>Créditos</value>
+  </data>
+  <data name="OriginalAuthor" xml:space="preserve">
+    <value>Autor original: AtmoOmen</value>
+  </data>
 </root>

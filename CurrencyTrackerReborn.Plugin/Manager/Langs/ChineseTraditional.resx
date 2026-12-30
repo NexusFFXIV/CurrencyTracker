@@ -801,4 +801,10 @@
   <data name="Languages" xml:space="preserve">
     <value>語言</value>
   </data>
+  <data name="Credits" xml:space="preserve">
+    <value>致謝</value>
+  </data>
+  <data name="OriginalAuthor" xml:space="preserve">
+    <value>原作者：AtmoOmen</value>
+  </data>
 </root>

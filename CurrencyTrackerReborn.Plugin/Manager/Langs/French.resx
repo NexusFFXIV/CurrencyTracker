@@ -774,4 +774,10 @@ Seuil</value>
   <data name="Languages" xml:space="preserve">
     <value>Langues</value>
   </data>
+  <data name="Credits" xml:space="preserve">
+    <value>Crédits</value>
+  </data>
+  <data name="OriginalAuthor" xml:space="preserve">
+    <value>Auteur d’origine : AtmoOmen</value>
+  </data>
 </root>
