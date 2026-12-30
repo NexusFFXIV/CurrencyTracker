@@ -8,11 +8,11 @@ Use the same tag format across NexusFFXIV repositories: stable releases use `vMA
 
 | Tag | Dalamud `AssemblyVersion` |
 |---|---|
-| `v1.7.3-rc.1` | `1.7.3.1` |
-| `v1.7.3-rc.2` | `1.7.3.2` |
-| `v1.7.4` | `1.7.4.0` |
+| `v1.7.3-rc.1` | `1.7.2.1` |
+| `v1.7.3-rc.2` | `1.7.2.2` |
+| `v1.7.3` | `1.7.3.0` |
 
-Stable releases use revision `0`; the RC number becomes the fourth component. After an RC series, use the next patch for stable so the stable assembly version is greater than every candidate. The SemVer tag remains the package/release version.
+Stable releases use revision `0`. A candidate uses the latest earlier stable tag's first three components, followed by its RC number. This keeps the candidate above the installed stable while leaving the candidate's target version available for the eventual stable release. The SemVer tag remains the package/release version.
 
 ## Version source
 
@@ -51,7 +51,7 @@ git tag -a v1.7.1-rc.1 -m "v1.7.1-rc.1 — testing build"
 git push origin v1.7.1-rc.1
 ```
 
-Pre-release tags are published as GitHub pre-releases and appear in the Dalamud testing channel. The RC sequence is encoded in the fourth assembly-version component, so `v1.7.3-rc.1` → `v1.7.3-rc.2` advances from `1.7.3.1` → `1.7.3.2`. The stable release after that sequence is `v1.7.4` (`1.7.4.0`).
+Pre-release tags are published as GitHub pre-releases and appear in the Dalamud testing channel. With `v1.7.2` as the latest stable, `v1.7.3-rc.1` → `v1.7.3-rc.2` advances from `1.7.2.1` → `1.7.2.2`; the stable release can then be `v1.7.3` (`1.7.3.0`).
 
 ## Distribution
 
