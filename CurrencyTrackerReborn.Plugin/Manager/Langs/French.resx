@@ -396,6 +396,9 @@ Seuil</value>
   <data name="TripleTriadWith" xml:space="preserve">
     <value>[{0}]Triple Triad avec {1}</value>
   </data>
+  <data name="Combat" xml:space="preserve">
+    <value>Objets</value>
+  </data>
   <data name="HelpTranslate" xml:space="preserve">
     <value>Aider à traduire</value>
   </data>
@@ -785,8 +788,5 @@ Seuil</value>
   </data>
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>Actualise les quantités suivies peu après un changement d’inventaire.</value>
-  </data>
-  <data name="Combat" xml:space="preserve">
-    <value>Objets</value>
   </data>
 </root>
