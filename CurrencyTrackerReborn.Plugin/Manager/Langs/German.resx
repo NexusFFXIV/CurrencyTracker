@@ -202,6 +202,12 @@
   <data name="MergeTransactionsHelp1" xml:space="preserve">
     <value>{0} Transaktionen zusammengeführt.</value>
   </data>
+  <data name="MergeTransactionsHelp3" xml:space="preserve">
+    <value>Benachbarte Transaktionen desselben Ortes zusammenführen, wenn die Änderung unter dem Grenzwert liegt. Bei einem Grenzwert von 0 werden alle solchen Transaktionen zusammengeführt.
+
+Einseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenführen getrennt berechnen.
+Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenführen gemeinsam berechnen.</value>
+  </data>
   <data name="Threshold" xml:space="preserve">
     <value>Grenzwert</value>
   </data>
@@ -222,6 +228,9 @@
   </data>
   <data name="PreviousPage" xml:space="preserve">
     <value>Vorherige Seite</value>
+  </data>
+  <data name="DutyRewards-RecordDutyRewards" xml:space="preserve">
+    <value>Aufgabenbelohnungen aufzeichnen</value>
   </data>
   <data name="TransactionsHelp" xml:space="preserve">
     <value>Keine passenden Transaktionen gefunden.</value>
@@ -316,8 +325,14 @@
   <data name="Edit" xml:space="preserve">
     <value>Bearbeiten</value>
   </data>
+  <data name="Export" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
   <data name="PressEnterToConfirm" xml:space="preserve">
     <value>Drücke Enter um zu bestätigen</value>
+  </data>
+  <data name="EditHelp1" xml:space="preserve">
+    <value>Bei {0} Transaktionen wurde {1} geändert auf</value>
   </data>
   <data name="Copy" xml:space="preserve">
     <value>Kopieren</value>
@@ -401,6 +416,12 @@
   <data name="NeedHelp" xml:space="preserve">
     <value>Brauchen Sie Hilfe?</value>
   </data>
+  <data name="DutyRewards-RecordContentName" xml:space="preserve">
+    <value>Inhaltsnamen aufzeichnen</value>
+  </data>
+  <data name="GoladSaucer-RecordMGPSource" xml:space="preserve">
+    <value>MGP-Belohnungsquelle aufzeichnen</value>
+  </data>
   <data name="Record" xml:space="preserve">
     <value>Eintrag</value>
   </data>
@@ -412,6 +433,9 @@
   </data>
   <data name="SuggestOrReport" xml:space="preserve">
     <value>Vorschlagen oder Melden</value>
+  </data>
+  <data name="Exchange-RecordExchangeResult" xml:space="preserve">
+    <value>Tauschergebnis aufzeichnen</value>
   </data>
   <data name="CommandHelp" xml:space="preserve">
     <value>Öffne das Hauptfenster des Plugins</value>
@@ -437,8 +461,14 @@
   <data name="General" xml:space="preserve">
     <value>Allgemein</value>
   </data>
+  <data name="Quest" xml:space="preserve">
+    <value>Auftrag {0}</value>
+  </data>
   <data name="QuestRewards-RecordQuestRewards" xml:space="preserve">
     <value>Quest-Belohnungen aufzeichnen</value>
+  </data>
+  <data name="Trade-RecordTradeTarget" xml:space="preserve">
+    <value>Handelspartner aufzeichnen</value>
   </data>
   <data name="TradeWith" xml:space="preserve">
     <value>Handel mit {0}</value>
@@ -473,11 +503,32 @@
   <data name="IslandSanctuary-RecordISResult" xml:space="preserve">
     <value>Insel-Paradies Einnahmen und Ausgaben aufzeichnen</value>
   </data>
+  <data name="SelectedTransactionsInfo" xml:space="preserve">
+    <value>Anzahl: {0} Summe: {1} Durchschnitt: {2} Maximum: {3} Minimum: {4} (Änderung)</value>
+  </data>
+  <data name="Checkbox" xml:space="preserve">
+    <value>Kontrollkästchen</value>
+  </data>
   <data name="ChildframeWidthOffset" xml:space="preserve">
     <value>Breitenversatz</value>
   </data>
+  <data name="MobDrops-RecordMobDrops" xml:space="preserve">
+    <value>Gegnerbeute aufzeichnen</value>
+  </data>
+  <data name="SpecialExchange-RecordSpecialExchangeResult" xml:space="preserve">
+    <value>Sondertausch-Ergebnis aufzeichnen</value>
+  </data>
+  <data name="WarpCosts-RecordTPCosts" xml:space="preserve">
+    <value>Kosten für Spezialteleport aufzeichnen</value>
+  </data>
+  <data name="MultiCharaStats" xml:space="preserve">
+    <value>Mehrcharakter-Statistik</value>
+  </data>
   <data name="TeleportCosts-RecordAetheryteName" xml:space="preserve">
     <value>Ätheryt</value>
+  </data>
+  <data name="TeleportCosts-RecordAreaName" xml:space="preserve">
+    <value>Gebiet</value>
   </data>
   <data name="MobDrops-MobDropsNote" xml:space="preserve">
     <value>Drop von {0}</value>
@@ -530,8 +581,17 @@
   <data name="Blacklist" xml:space="preserve">
     <value>Sperrliste</value>
   </data>
+  <data name="Main-CS-AreaRestriction" xml:space="preserve">
+    <value>Gebietsbeschränkung</value>
+  </data>
+  <data name="Main-CS-RestrictedArea" xml:space="preserve">
+    <value>Ausgeschlossenes Gebiet</value>
+  </data>
   <data name="Main-CS-SelectArea" xml:space="preserve">
     <value>Bereich auswählen</value>
+  </data>
+  <data name="Whitelist" xml:space="preserve">
+    <value>Positivliste</value>
   </data>
   <data name="BackupHelp6" xml:space="preserve">
     <value>Zum Deaktivieren auf 0 setzen</value>
@@ -559,6 +619,9 @@
   </data>
   <data name="ParamEP-TTOutcome" xml:space="preserve">
     <value>Sieg/Unentschieden/Niederlage</value>
+  </data>
+  <data name="ParamEP-TTRivalName" xml:space="preserve">
+    <value>Rivalenname</value>
   </data>
   <data name="PremiumSaddleBag-RecordPremiumSaddleBag" xml:space="preserve">
     <value>Premium-Satteltasche aufzeichnen</value>
@@ -599,8 +662,20 @@
   <data name="Trade" xml:space="preserve">
     <value>Handel</value>
   </data>
+  <data name="AlertIntervalHelp" xml:space="preserve">
+    <value>Intervalle aller Typen lösen Benachrichtigungen aus. Du kannst sie nach Belieben anlegen und kombinieren.</value>
+  </data>
   <data name="AlertIntervalHelp1" xml:space="preserve">
     <value>-1 entspricht unendlich.</value>
+  </data>
+  <data name="AlertType" xml:space="preserve">
+    <value>Alarmtyp</value>
+  </data>
+  <data name="ContainerType" xml:space="preserve">
+    <value>Speicherort</value>
+  </data>
+  <data name="IntervalInput" xml:space="preserve">
+    <value>Intervall festlegen</value>
   </data>
   <data name="IntervalList" xml:space="preserve">
     <value>Intervalliste</value>
@@ -610,6 +685,12 @@
   </data>
   <data name="Minimum" xml:space="preserve">
     <value>Minimum</value>
+  </data>
+  <data name="AlertIntervalMessage" xml:space="preserve">
+    <value>{0} ({1}) von {2} in {3} hat den Alarmgrenzwert {4} erreicht.</value>
+  </data>
+  <data name="BackupHelp8" xml:space="preserve">
+    <value>Overlay-Benachrichtigung</value>
   </data>
   <data name="NotificationType" xml:space="preserve">
     <value>Benachrichtigungstyp</value>
@@ -662,6 +743,12 @@
   <data name="DisplayCurrencyOverviewInGilHUD" xml:space="preserve">
     <value>Währungsübersicht innerhalb des Gil HUDs anzeigen</value>
   </data>
+  <data name="Past14Days" xml:space="preserve">
+    <value>Letzte 14 Tage</value>
+  </data>
+  <data name="Past30Days" xml:space="preserve">
+    <value>Letzte 30 Tage</value>
+  </data>
   <data name="Refresh" xml:space="preserve">
     <value>Aktualisieren</value>
   </data>
@@ -697,107 +784,5 @@
   </data>
   <data name="Languages" xml:space="preserve">
     <value>Sprachen</value>
-  </data>
-  <data name="MergeTransactionsHelp3" xml:space="preserve">
-    <value>Benachbarte Transaktionen desselben Ortes zusammenführen, wenn die Änderung unter dem Grenzwert liegt. Bei einem Grenzwert von 0 werden alle solchen Transaktionen zusammengeführt.
-
-Einseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenführen getrennt berechnen.
-Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenführen gemeinsam berechnen.</value>
-  </data>
-  <data name="DutyRewards-RecordDutyRewards" xml:space="preserve">
-    <value>Aufgabenbelohnungen aufzeichnen</value>
-  </data>
-  <data name="Export" xml:space="preserve">
-    <value>Exportieren</value>
-  </data>
-  <data name="EditHelp1" xml:space="preserve">
-    <value>Bei {0} Transaktionen wurde {1} geändert auf</value>
-  </data>
-  <data name="GoldSaucer" xml:space="preserve">
-    <value>Gold Saucer</value>
-  </data>
-  <data name="DutyRewards-RecordContentName" xml:space="preserve">
-    <value>Inhaltsnamen aufzeichnen</value>
-  </data>
-  <data name="GoladSaucer-RecordMGPSource" xml:space="preserve">
-    <value>MGP-Belohnungsquelle aufzeichnen</value>
-  </data>
-  <data name="Exchange-RecordExchangeResult" xml:space="preserve">
-    <value>Tauschergebnis aufzeichnen</value>
-  </data>
-  <data name="Quest" xml:space="preserve">
-    <value>Auftrag {0}</value>
-  </data>
-  <data name="Trade-RecordTradeTarget" xml:space="preserve">
-    <value>Handelspartner aufzeichnen</value>
-  </data>
-  <data name="PageComponent" xml:space="preserve">
-    <value>{0} / {1}</value>
-  </data>
-  <data name="Fate" xml:space="preserve">
-    <value>FATE {0}</value>
-  </data>
-  <data name="SelectedTransactionsInfo" xml:space="preserve">
-    <value>Anzahl: {0} Summe: {1} Durchschnitt: {2} Maximum: {3} Minimum: {4} (Änderung)</value>
-  </data>
-  <data name="Checkbox" xml:space="preserve">
-    <value>Kontrollkästchen</value>
-  </data>
-  <data name="MobDrops-RecordMobDrops" xml:space="preserve">
-    <value>Gegnerbeute aufzeichnen</value>
-  </data>
-  <data name="SpecialExchange-RecordSpecialExchangeResult" xml:space="preserve">
-    <value>Sondertausch-Ergebnis aufzeichnen</value>
-  </data>
-  <data name="WarpCosts-RecordTPCosts" xml:space="preserve">
-    <value>Kosten für Spezialteleport aufzeichnen</value>
-  </data>
-  <data name="MultiCharaStats" xml:space="preserve">
-    <value>Mehrcharakter-Statistik</value>
-  </data>
-  <data name="TeleportCosts-RecordAreaName" xml:space="preserve">
-    <value>Gebiet</value>
-  </data>
-  <data name="Main-CS-AreaRestriction" xml:space="preserve">
-    <value>Gebietsbeschränkung</value>
-  </data>
-  <data name="Main-CS-RestrictedArea" xml:space="preserve">
-    <value>Ausgeschlossenes Gebiet</value>
-  </data>
-  <data name="Whitelist" xml:space="preserve">
-    <value>Positivliste</value>
-  </data>
-  <data name="ParamEP-TTRivalName" xml:space="preserve">
-    <value>Rivalenname</value>
-  </data>
-  <data name="Info" xml:space="preserve">
-    <value>Info</value>
-  </data>
-  <data name="Plugin" xml:space="preserve">
-    <value>Plugin</value>
-  </data>
-  <data name="AlertIntervalHelp" xml:space="preserve">
-    <value>Intervalle aller Typen lösen Benachrichtigungen aus. Du kannst sie nach Belieben anlegen und kombinieren.</value>
-  </data>
-  <data name="AlertType" xml:space="preserve">
-    <value>Alarmtyp</value>
-  </data>
-  <data name="ContainerType" xml:space="preserve">
-    <value>Speicherort</value>
-  </data>
-  <data name="IntervalInput" xml:space="preserve">
-    <value>Intervall festlegen</value>
-  </data>
-  <data name="AlertIntervalMessage" xml:space="preserve">
-    <value>{0} ({1}) von {2} in {3} hat den Alarmgrenzwert {4} erreicht.</value>
-  </data>
-  <data name="BackupHelp8" xml:space="preserve">
-    <value>Overlay-Benachrichtigung</value>
-  </data>
-  <data name="Past14Days" xml:space="preserve">
-    <value>Letzte 14 Tage</value>
-  </data>
-  <data name="Past30Days" xml:space="preserve">
-    <value>Letzte 30 Tage</value>
   </data>
 </root>
