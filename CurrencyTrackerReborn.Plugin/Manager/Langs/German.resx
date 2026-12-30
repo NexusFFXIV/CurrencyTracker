@@ -698,4 +698,106 @@
   <data name="Languages" xml:space="preserve">
     <value>Sprachen</value>
   </data>
+  <data name="MergeTransactionsHelp3" xml:space="preserve">
+    <value>Benachbarte Transaktionen desselben Ortes zusammenführen, wenn die Änderung unter dem Grenzwert liegt. Bei einem Grenzwert von 0 werden alle solchen Transaktionen zusammengeführt.
+
+Einseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenführen getrennt berechnen.
+Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenführen gemeinsam berechnen.</value>
+  </data>
+  <data name="DutyRewards-RecordDutyRewards" xml:space="preserve">
+    <value>Aufgabenbelohnungen aufzeichnen</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Exportieren</value>
+  </data>
+  <data name="EditHelp1" xml:space="preserve">
+    <value>Bei {0} Transaktionen wurde {1} geändert auf</value>
+  </data>
+  <data name="GoldSaucer" xml:space="preserve">
+    <value>Gold Saucer</value>
+  </data>
+  <data name="DutyRewards-RecordContentName" xml:space="preserve">
+    <value>Inhaltsnamen aufzeichnen</value>
+  </data>
+  <data name="GoladSaucer-RecordMGPSource" xml:space="preserve">
+    <value>MGP-Belohnungsquelle aufzeichnen</value>
+  </data>
+  <data name="Exchange-RecordExchangeResult" xml:space="preserve">
+    <value>Tauschergebnis aufzeichnen</value>
+  </data>
+  <data name="Quest" xml:space="preserve">
+    <value>Auftrag {0}</value>
+  </data>
+  <data name="Trade-RecordTradeTarget" xml:space="preserve">
+    <value>Handelspartner aufzeichnen</value>
+  </data>
+  <data name="PageComponent" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Fate" xml:space="preserve">
+    <value>FATE {0}</value>
+  </data>
+  <data name="SelectedTransactionsInfo" xml:space="preserve">
+    <value>Anzahl: {0} Summe: {1} Durchschnitt: {2} Maximum: {3} Minimum: {4} (Änderung)</value>
+  </data>
+  <data name="Checkbox" xml:space="preserve">
+    <value>Kontrollkästchen</value>
+  </data>
+  <data name="MobDrops-RecordMobDrops" xml:space="preserve">
+    <value>Gegnerbeute aufzeichnen</value>
+  </data>
+  <data name="SpecialExchange-RecordSpecialExchangeResult" xml:space="preserve">
+    <value>Sondertausch-Ergebnis aufzeichnen</value>
+  </data>
+  <data name="WarpCosts-RecordTPCosts" xml:space="preserve">
+    <value>Kosten für Spezialteleport aufzeichnen</value>
+  </data>
+  <data name="MultiCharaStats" xml:space="preserve">
+    <value>Mehrcharakter-Statistik</value>
+  </data>
+  <data name="TeleportCosts-RecordAreaName" xml:space="preserve">
+    <value>Gebiet</value>
+  </data>
+  <data name="Main-CS-AreaRestriction" xml:space="preserve">
+    <value>Gebietsbeschränkung</value>
+  </data>
+  <data name="Main-CS-RestrictedArea" xml:space="preserve">
+    <value>Ausgeschlossenes Gebiet</value>
+  </data>
+  <data name="Whitelist" xml:space="preserve">
+    <value>Positivliste</value>
+  </data>
+  <data name="ParamEP-TTRivalName" xml:space="preserve">
+    <value>Rivalenname</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Plugin" xml:space="preserve">
+    <value>Plugin</value>
+  </data>
+  <data name="AlertIntervalHelp" xml:space="preserve">
+    <value>Intervalle aller Typen lösen Benachrichtigungen aus. Du kannst sie nach Belieben anlegen und kombinieren.</value>
+  </data>
+  <data name="AlertType" xml:space="preserve">
+    <value>Alarmtyp</value>
+  </data>
+  <data name="ContainerType" xml:space="preserve">
+    <value>Speicherort</value>
+  </data>
+  <data name="IntervalInput" xml:space="preserve">
+    <value>Intervall festlegen</value>
+  </data>
+  <data name="AlertIntervalMessage" xml:space="preserve">
+    <value>{0} ({1}) von {2} in {3} hat den Alarmgrenzwert {4} erreicht.</value>
+  </data>
+  <data name="BackupHelp8" xml:space="preserve">
+    <value>Overlay-Benachrichtigung</value>
+  </data>
+  <data name="Past14Days" xml:space="preserve">
+    <value>Letzte 14 Tage</value>
+  </data>
+  <data name="Past30Days" xml:space="preserve">
+    <value>Letzte 30 Tage</value>
+  </data>
 </root>
