@@ -774,4 +774,32 @@ Fusión bidireccional: Calcula los cambios positivos y negativos de manera conju
   <data name="Languages" xml:space="preserve">
     <value>Idiomas</value>
   </data>
+
+<data name="Day" xml:space="preserve">
+    <value>D</value>
+  </data>
+<data name="GoldSaucer" xml:space="preserve">
+    <value>Gold Saucer</value>
+  </data>
+<data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+<data name="PageComponent" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+<data name="Fate" xml:space="preserve">
+    <value>FATE {0}</value>
+  </data>
+<data name="Checkbox" xml:space="preserve">
+    <value>Checkbox</value>
+  </data>
+<data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+<data name="Plugin" xml:space="preserve">
+    <value>Plugin</value>
+  </data>
+<data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
 </root>

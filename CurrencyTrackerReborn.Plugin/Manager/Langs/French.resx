@@ -774,4 +774,32 @@ Seuil</value>
   <data name="Languages" xml:space="preserve">
     <value>Langues</value>
   </data>
+
+<data name="Day" xml:space="preserve">
+    <value>D</value>
+  </data>
+<data name="Year" xml:space="preserve">
+    <value>Y</value>
+  </data>
+<data name="Transactions" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+<data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+<data name="Combat" xml:space="preserve">
+    <value>Combat</value>
+  </data>
+<data name="GoldSaucer" xml:space="preserve">
+    <value>Gold Saucer</value>
+  </data>
+<data name="PageComponent" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+<data name="Minutes" xml:space="preserve">
+    <value>Minutes</value>
+  </data>
+<data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
 </root>

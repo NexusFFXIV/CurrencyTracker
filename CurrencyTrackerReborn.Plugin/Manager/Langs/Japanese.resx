@@ -792,4 +792,11 @@
   <data name="Languages" xml:space="preserve">
     <value>言語</value>
   </data>
+
+<data name="PageComponent" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+<data name="Fate" xml:space="preserve">
+    <value>FATE {0}</value>
+  </data>
 </root>
