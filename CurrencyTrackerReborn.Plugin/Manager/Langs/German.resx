@@ -407,9 +407,6 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   <data name="TripleTriadWith" xml:space="preserve">
     <value>{0} Triple Triad mit {1}</value>
   </data>
-  <data name="Combat" xml:space="preserve">
-    <value>Items</value>
-  </data>
   <data name="GoldSaucer" xml:space="preserve">
     <value>Gold Saucer</value>
   </data>
