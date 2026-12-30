@@ -64,7 +64,7 @@ Delete each candidate release and tag with:
 gh release delete v1.7.2-rc.1 --repo NexusFFXIV/CurrencyTrackerReborn --cleanup-tag --yes
 ```
 
-Repeat for every `-rc.N` candidate that exists, then create and push the stable tag from the selected RC commit. Do not leave an RC release or tag behind after promotion.
+Repeat for every `-rc.N` candidate that exists, then create and push the stable tag from the selected RC commit. Also remove the local copy of each deleted candidate tag with `git tag -d <tag>`. Do not leave an RC release or tag behind after promotion.
 
 ## Distribution
 
