@@ -2,6 +2,18 @@
 
 CurrencyTrackerReborn uses tag-driven releases. Changes reach `main` through pull requests; a push to `main` runs CI only. An annotated SemVer tag builds the plugin and creates its GitHub Release.
 
+## Shared tag and version rule
+
+Use the same tag format across NexusFFXIV repositories: stable releases use `vMAJOR.MINOR.PATCH`, and release candidates use `vMAJOR.MINOR.PATCH-rc.N` (`N` starts at 1 and increases for each candidate). Keep the four-part Dalamud assembly version monotonic:
+
+| Tag | Dalamud `AssemblyVersion` |
+|---|---|
+| `v1.7.3-rc.1` | `1.7.3.1` |
+| `v1.7.3-rc.2` | `1.7.3.2` |
+| `v1.7.4` | `1.7.4.0` |
+
+Stable releases use revision `0`; the RC number becomes the fourth component. After an RC series, use the next patch for stable so the stable assembly version is greater than every candidate. The SemVer tag remains the package/release version.
+
 ## Version source
 
 The release workflow passes the tag version to the build. Keep `<Version>0.0.0.0</Version>` in the project as the development placeholder; CI builds from a PR or `main` intentionally report that placeholder.
@@ -39,7 +51,7 @@ git tag -a v1.7.1-rc.1 -m "v1.7.1-rc.1 — testing build"
 git push origin v1.7.1-rc.1
 ```
 
-Pre-release tags are published as GitHub pre-releases and appear in the Dalamud testing channel. A pre-release and its stable tag share the same assembly version when their numeric parts match. If testers need to move from a release candidate to stable through version comparison, publish the candidate with a lower numeric version and stable with the next patch version, for example `v1.7.1-rc.1` followed by `v1.7.2`.
+Pre-release tags are published as GitHub pre-releases and appear in the Dalamud testing channel. The RC sequence is encoded in the fourth assembly-version component, so `v1.7.3-rc.1` → `v1.7.3-rc.2` advances from `1.7.3.1` → `1.7.3.2`. The stable release after that sequence is `v1.7.4` (`1.7.4.0`).
 
 ## Distribution
 
