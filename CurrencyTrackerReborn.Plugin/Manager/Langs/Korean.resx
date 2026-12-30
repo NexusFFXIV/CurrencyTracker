@@ -694,4 +694,10 @@
   <data name="Languages" xml:space="preserve">
     <value>언어</value>
   </data>
+  <data name="Credits" xml:space="preserve">
+    <value>제작진</value>
+  </data>
+  <data name="OriginalAuthor" xml:space="preserve">
+    <value>원작자: AtmoOmen</value>
+  </data>
 </root>
