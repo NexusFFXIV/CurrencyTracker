@@ -410,6 +410,9 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   <data name="Combat" xml:space="preserve">
     <value>Kampf</value>
   </data>
+  <data name="GoldSaucer" xml:space="preserve">
+    <value>Gold Saucer</value>
+  </data>
   <data name="HelpTranslate" xml:space="preserve">
     <value>Übersetzen helfen</value>
   </data>
@@ -476,6 +479,9 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   <data name="DoubleRightClick" xml:space="preserve">
     <value>Doppel-Rechtsklick</value>
   </data>
+  <data name="PageComponent" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
   <data name="Confirm" xml:space="preserve">
     <value>Bestätigen</value>
   </data>
@@ -502,6 +508,9 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   </data>
   <data name="IslandSanctuary-RecordISResult" xml:space="preserve">
     <value>Insel-Paradies Einnahmen und Ausgaben aufzeichnen</value>
+  </data>
+  <data name="Fate" xml:space="preserve">
+    <value>FATE {0}</value>
   </data>
   <data name="SelectedTransactionsInfo" xml:space="preserve">
     <value>Anzahl: {0} Summe: {1} Durchschnitt: {2} Maximum: {3} Minimum: {4} (Änderung)</value>
@@ -646,6 +655,12 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   </data>
   <data name="Features" xml:space="preserve">
     <value>Funktionen</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Plugin" xml:space="preserve">
+    <value>Plugin</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Einstellungen</value>
