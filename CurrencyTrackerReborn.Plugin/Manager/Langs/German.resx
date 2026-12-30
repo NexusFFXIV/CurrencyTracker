@@ -806,4 +806,10 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   <data name="OriginalAuthor" xml:space="preserve">
     <value>Ursprünglicher Autor: AtmoOmen</value>
   </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>Inventaränderungen bei Gegenständen aufzeichnen</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>Aktualisiert verfolgte Gegenstandsmengen kurz nach einer Änderung des Inventars.</value>
+  </data>
 </root>

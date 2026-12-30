@@ -780,4 +780,10 @@ Fusión bidireccional: Calcula los cambios positivos y negativos de manera conju
   <data name="OriginalAuthor" xml:space="preserve">
     <value>Autor original: AtmoOmen</value>
   </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>Registrar cambios de objetos en el inventario</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>Actualiza las cantidades de objetos seguidos poco después de un cambio en el inventario.</value>
+  </data>
 </root>

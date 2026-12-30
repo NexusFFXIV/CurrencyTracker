@@ -4,6 +4,7 @@ using System.Linq;
 using CurrencyTrackerReborn.Infos;
 using CurrencyTrackerReborn.Internal;
 using CurrencyTrackerReborn.Manager.Transactions;
+using CurrencyTrackerReborn.Trackers.Components;
 using CurrencyTrackerReborn.Trackers.Handlers;
 using CurrencyTrackerReborn.Utilities;
 using Dalamud.Game.Text.SeStringHandling;
@@ -19,6 +20,7 @@ public class TrackerManager
 
     internal static void Init()
     {
+        PluginConfig.Instance().ComponentEnabled.TryAdd(nameof(InventoryChangeSnapshot), true);
         InitTracking();
 
         foreach (var currency in CurrencyInfo.PresetCurrencies)

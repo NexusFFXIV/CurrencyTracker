@@ -798,4 +798,10 @@
   <data name="OriginalAuthor" xml:space="preserve">
     <value>元の作者: AtmoOmen</value>
   </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>所持品のアイテム変化を記録</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>所持品が変化した後、追跡中のアイテム数を更新します。</value>
+  </data>
 </root>

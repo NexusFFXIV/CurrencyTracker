@@ -780,4 +780,10 @@ Seuil</value>
   <data name="OriginalAuthor" xml:space="preserve">
     <value>Auteur d’origine : AtmoOmen</value>
   </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>Enregistrer les changements d’objets dans l’inventaire</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>Actualise les quantités suivies peu après un changement d’inventaire.</value>
+  </data>
 </root>

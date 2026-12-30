@@ -37,6 +37,14 @@ public class Settings : Window, IDisposable
                     // 一般 General
                     if (ImGui.BeginTabItem(Service.Lang.GetText("General")))
                     {
+                        ModuleCheckbox<InventoryChangeSnapshot>
+                        (
+                            Service.Lang.GetText("InventoryChanges-RecordInventoryChanges"),
+                            Service.Lang.GetText("InventoryChanges-RecordInventoryChangesHelp")
+                        );
+
+                        ImGui.Separator();
+
                         // 邮件附件 Letter Attachments
                         ModuleCheckbox<LetterAttachments>(Service.Lang.GetText("LetterAttachments-RecordMailAttachments"));
 

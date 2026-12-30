@@ -808,4 +808,10 @@ Two-Way Merge: Calculate positive and negative Changes together when merging.</v
   <data name="OriginalAuthor" xml:space="preserve">
     <value>Original author: AtmoOmen</value>
   </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>Record inventory item changes</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>Refresh tracked item totals shortly after the inventory changes.</value>
+  </data>
 </root>

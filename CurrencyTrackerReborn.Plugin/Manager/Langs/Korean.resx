@@ -700,4 +700,10 @@
   <data name="OriginalAuthor" xml:space="preserve">
     <value>원작자: AtmoOmen</value>
   </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>소지품 아이템 변경 기록</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>소지품이 변경된 직후 추적 중인 아이템 수량을 갱신합니다.</value>
+  </data>
 </root>

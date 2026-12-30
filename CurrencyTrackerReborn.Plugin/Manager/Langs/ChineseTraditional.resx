@@ -807,4 +807,10 @@
   <data name="OriginalAuthor" xml:space="preserve">
     <value>原作者：AtmoOmen</value>
   </data>
+  <data name="InventoryChanges-RecordInventoryChanges" xml:space="preserve">
+    <value>記錄背包物品變動</value>
+  </data>
+  <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
+    <value>背包變動後不久更新正在追蹤的物品數量。</value>
+  </data>
 </root>
