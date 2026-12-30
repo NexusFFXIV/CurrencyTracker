@@ -45,12 +45,17 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           $full = $tag.Substring(1)
-          $numeric = ($full -split '-')[0]
-          if ($numeric -notmatch '^\d+\.\d+\.\d+$') {
-            Write-Host "::error::Tag '$tag' must use vMAJOR.MINOR.PATCH with an optional pre-release suffix."
+          if ($full -notmatch '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?:-rc\.(?<rc>[1-9]\d*))?$') {
+            Write-Host "::error::Tag '$tag' must use vMAJOR.MINOR.PATCH or vMAJOR.MINOR.PATCH-rc.N."
             exit 1
           }
-          $assemblyVersion = [version]("$numeric.0")
+          $numeric = "$($Matches.major).$($Matches.minor).$($Matches.patch)"
+          $revision = if ($Matches.rc) { [int]$Matches.rc } else { 0 }
+          if ($revision -gt 65534) {
+            Write-Host "::error::Release-candidate number '$revision' exceeds the supported AssemblyVersion range (1-65534)."
+            exit 1
+          }
+          $assemblyVersion = [version]("$numeric.$revision")
           $firstReleaseVersion = [version]'1.7.0.0'
           if ($assemblyVersion -lt $firstReleaseVersion) {
             Write-Host "::error::The first CurrencyTrackerReborn release must be v1.7.0 or higher; the old CurrencyTracker version was 1.6.8.0."
@@ -63,7 +68,7 @@ jobs:
       - name: Build
         run: >
           dotnet build CurrencyTrackerReborn.slnx -c Release -p:Platform=x64 --no-restore
-          ${{ startsWith(github.ref, 'refs/tags/v') && format('-p:Version={0}', steps.version.outputs.full) || '' }}
+          ${{ startsWith(github.ref, 'refs/tags/v') && format('-p:Version={0} -p:AssemblyVersion={1} -p:FileVersion={1}', steps.version.outputs.full, steps.version.outputs.assembly) || '' }}
 
       - name: Package plugin and manifest
         if: startsWith(github.ref, 'refs/tags/v')
