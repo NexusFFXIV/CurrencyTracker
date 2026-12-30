@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Threading;
 using CurrencyTrackerReborn.Manager.Tracker;
 using CurrencyTrackerReborn.Trackers;
+using CurrencyTrackerReborn.Trackers.Handlers;
 using Dalamud.Game.Inventory.InventoryEventArgTypes;
 using Dalamud.Plugin.Services;
 
@@ -35,9 +36,9 @@ public class InventoryChangeSnapshot : TrackerComponentBase
         if (latestChange == 0 || latestChange == Interlocked.Read(ref processedInventoryChangeTimestamp)) return;
         if (Stopwatch.GetElapsedTime(latestChange).TotalMilliseconds < DebounceMilliseconds) return;
 
-        // Let the combat-specific handler capture its enemy list and write the
-        // contextual note before the generic inventory fallback checks totals.
-        if (MobDrops.IsCapturePending) return;
+        // Let active source-specific handlers (trade, exchange, drops, quests,
+        // mail, and similar flows) write their contextual note first.
+        if (InventoryHandler.HasActiveCapture) return;
 
         Interlocked.Exchange(ref processedInventoryChangeTimestamp, latestChange);
         if (Interlocked.Read(ref lastInventoryChangeTimestamp) != latestChange) return;

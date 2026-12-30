@@ -21,8 +21,6 @@ public unsafe class MobDrops : TrackerComponentBase
     private        InventoryHandler? inventoryHandler;
     private static TaskHelper?       TaskHelper;
 
-    public static bool IsCapturePending => IsOnCombat;
-
     protected override void OnInit()
     {
         TaskHelper ??= new TaskHelper { TimeoutMS = 10_000 };

@@ -20,7 +20,6 @@ public class TrackerManager
 
     internal static void Init()
     {
-        PluginConfig.Instance().ComponentEnabled.TryAdd(nameof(InventoryChangeSnapshot), true);
         InitTracking();
 
         foreach (var currency in CurrencyInfo.PresetCurrencies)
@@ -58,6 +57,7 @@ public class TrackerManager
     internal static void InitTracking()
     {
         HandlerManager.Init();
+        PluginConfig.Instance().ComponentEnabled.TryAdd(nameof(InventoryChangeSnapshot), true);
         ComponentManager.Init();
 
         CheckAllCurrencies();
