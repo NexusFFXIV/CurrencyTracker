@@ -17,13 +17,7 @@ public class ItemHandler : TrackerHandlerBase
         var items = LuminaGetter.Get<Item>().ToArray();
         CurrencyIDs ??= [.. items.Where(x => x.ItemUICategory.RowId == CurrencyItemUiCategoryId).Select(x => x.RowId)];
 
-        var selectableItems = items
-            .Where
-            (x => (x.ItemSortCategory.RowId != 5 && !x.IsUnique ||
-                   x.ItemUICategory.RowId == CurrencyItemUiCategoryId) &&
-                  !string.IsNullOrEmpty(x.Name.ToString())
-            )
-            .ToArray();
+        var selectableItems = items.Where(x => !string.IsNullOrEmpty(x.Name.ToString())).ToArray();
         var duplicateNames = selectableItems
             .GroupBy(x => x.Name.ToString(), StringComparer.Ordinal)
             .Where(group => group.Count() > 1)
