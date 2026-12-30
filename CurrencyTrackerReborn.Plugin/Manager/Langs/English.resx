@@ -802,4 +802,10 @@ Two-Way Merge: Calculate positive and negative Changes together when merging.</v
   <data name="Languages" xml:space="preserve">
     <value>Languages</value>
   </data>
+  <data name="Credits" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="OriginalAuthor" xml:space="preserve">
+    <value>Original author: AtmoOmen</value>
+  </data>
 </root>

@@ -785,4 +785,10 @@ Zweiseitiges Zusammenführen: Positive und negative Änderungen beim Zusammenfü
   <data name="Languages" xml:space="preserve">
     <value>Sprachen</value>
   </data>
+  <data name="Credits" xml:space="preserve">
+    <value>Mitwirkende</value>
+  </data>
+  <data name="OriginalAuthor" xml:space="preserve">
+    <value>Ursprünglicher Autor: AtmoOmen</value>
+  </data>
 </root>

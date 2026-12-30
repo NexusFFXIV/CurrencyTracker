@@ -334,7 +334,7 @@ public class Settings : Window, IDisposable
                 ImGui.TextColored(ImGuiColors.DalamudYellow, "Author:");
 
                 ImGui.SameLine();
-                ImGui.Text("AtmoOmen");
+                ImGui.Text("nxships");
 
                 ImGui.Separator();
                 ImGui.TextColored(ImGuiColors.DalamudYellow, "Contact:");
@@ -356,6 +356,10 @@ public class Settings : Window, IDisposable
                     ImGui.SameLine();
                     ImGui.Text($"{string.Join(", ", languageInfo.Translators)}");
                 }
+
+                ImGui.Separator();
+                ImGui.TextColored(ImGuiColors.DalamudYellow, Service.Lang.GetText("Credits") + ":");
+                ImGui.Text(Service.Lang.GetText("OriginalAuthor"));
 
                 ImGui.Separator();
 
@@ -385,6 +389,7 @@ public class Settings : Window, IDisposable
                     }
                 }
 
+                ImGui.SameLine();
                 if (ImGuiOm.ButtonIconSelectable
                     (
                         "HelpTranslate",
