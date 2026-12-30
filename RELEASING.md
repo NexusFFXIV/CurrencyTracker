@@ -48,8 +48,8 @@ The workflow also sends a `plugin-release` dispatch to `NexusFFXIV/DalamudRepo` 
 Tag a release candidate with a suffix, for example:
 
 ```powershell
-git tag -a v1.7.1-rc.1 -m "v1.7.1-rc.1 — testing build"
-git push origin v1.7.1-rc.1
+git tag -a v1.7.2-rc.1 -m "v1.7.2-rc.1 — testing build"
+git push origin v1.7.2-rc.1
 ```
 
 Pre-release tags are published as GitHub pre-releases and appear in the Dalamud testing channel. With `v1.7.2` as the latest stable, candidates are `v1.7.2-rc.1` (`1.7.2.1`), then `v1.7.2-rc.2` (`1.7.2.2`). The stable release then advances to `v1.7.3` (`1.7.3.0`).
