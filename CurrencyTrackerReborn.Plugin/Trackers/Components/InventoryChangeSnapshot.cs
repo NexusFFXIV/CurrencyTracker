@@ -35,6 +35,10 @@ public class InventoryChangeSnapshot : TrackerComponentBase
         if (latestChange == 0 || latestChange == Interlocked.Read(ref processedInventoryChangeTimestamp)) return;
         if (Stopwatch.GetElapsedTime(latestChange).TotalMilliseconds < DebounceMilliseconds) return;
 
+        // Let the combat-specific handler capture its enemy list and write the
+        // contextual note before the generic inventory fallback checks totals.
+        if (MobDrops.IsCapturePending) return;
+
         Interlocked.Exchange(ref processedInventoryChangeTimestamp, latestChange);
         if (Interlocked.Read(ref lastInventoryChangeTimestamp) != latestChange) return;
 
