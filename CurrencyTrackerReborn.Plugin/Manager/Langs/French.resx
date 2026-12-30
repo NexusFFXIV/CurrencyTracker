@@ -789,4 +789,10 @@ Seuil</value>
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>Actualise les quantités suivies peu après un changement d’inventaire.</value>
   </data>
+  <data name="AddCurrencyListCurrencies" xml:space="preserve">
+    <value>Devises non suivies</value>
+  </data>
+  <data name="AddCurrencyListItems" xml:space="preserve">
+    <value>Objets</value>
+  </data>
 </root>

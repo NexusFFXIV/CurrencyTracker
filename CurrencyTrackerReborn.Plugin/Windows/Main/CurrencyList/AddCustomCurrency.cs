@@ -16,17 +16,23 @@ namespace CurrencyTrackerReborn.Windows;
 
 public partial class Main
 {
+    private enum AddCurrencyListKind
+    {
+        UntrackedCurrencies,
+        Items
+    }
+
     private static Dictionary<string, uint>? _currencyDicACC;
     private static string                    _searchFilterACC = string.Empty;
     private static uint                      _currencyIDACC;
     private static int                       _currentPageACC;
+    private static AddCurrencyListKind       _addCurrencyListKindACC = AddCurrencyListKind.UntrackedCurrencies;
 
     private static void AddCustomCurrencyUI(float buttonWidth)
     {
         if (ButtonIconSelectable("AddCurrency", buttonWidth, FontAwesomeIcon.Plus, Service.Lang.GetText("Add")))
         {
             ResetSearchForACC();
-            _currencyIDACC = 0;
             ImGui.OpenPopup("AddCustomCurrency");
         }
 
@@ -51,6 +57,19 @@ public partial class Main
                     ImGuiComboFlags.HeightLarge
                 ))
             {
+                if (ImGui.RadioButton(Service.Lang.GetText("AddCurrencyListCurrencies"), _addCurrencyListKindACC == AddCurrencyListKind.UntrackedCurrencies))
+                {
+                    _addCurrencyListKindACC = AddCurrencyListKind.UntrackedCurrencies;
+                    ResetSearchForACC();
+                }
+
+                ImGui.SameLine();
+                if (ImGui.RadioButton(Service.Lang.GetText("AddCurrencyListItems"), _addCurrencyListKindACC == AddCurrencyListKind.Items))
+                {
+                    _addCurrencyListKindACC = AddCurrencyListKind.Items;
+                    ResetSearchForACC();
+                }
+
                 ImGui.SetNextItemWidth(150f * ImGuiHelpers.GlobalScale);
                 if (ImGui.InputTextWithHint("##SearchFilterACC", Service.Lang.GetText("PleaseSearch"), ref _searchFilterACC, 100))
                     LoadSearchResultForACC();
@@ -122,7 +141,6 @@ public partial class Main
                 currentTransactions = ApplyFilters(TransactionsHandler.LoadAllTransactions(SelectedCurrencyID)).ToDisplayTransaction();
 
                 ResetSearchForACC();
-                _currencyIDACC   = 0;
 
                 ImGui.CloseCurrentPopup();
                 ImGui.EndCombo();
@@ -135,17 +153,33 @@ public partial class Main
     private static void LoadSearchResultForACC()
     {
         _currentPageACC = 0;
-        _currencyDicACC = string.IsNullOrWhiteSpace(_searchFilterACC)
-                              ? ItemHandler.ItemNames
-                              : ItemHandler.ItemNames
-                                           .Where(x => x.Key.Contains(_searchFilterACC, StringComparison.OrdinalIgnoreCase))
-                                           .ToDictionary(x => x.Key, x => x.Value);
+        var allCurrencies = PluginConfig.Instance().AllCurrencies;
+        var currencyIds = ItemHandler.CurrencyIDs ?? [];
+        IEnumerable<KeyValuePair<string, uint>> candidates = ItemHandler.ItemNames!.Where(item => _addCurrencyListKindACC switch
+        {
+            AddCurrencyListKind.UntrackedCurrencies => currencyIds.Contains(item.Value) && !allCurrencies.ContainsKey(item.Value),
+            AddCurrencyListKind.Items                => !currencyIds.Contains(item.Value),
+            _                                        => false
+        }).OrderBy(item => item.Key, StringComparer.CurrentCultureIgnoreCase);
+
+        if (!string.IsNullOrWhiteSpace(_searchFilterACC))
+        {
+            var searchTerms = new List<string> { _searchFilterACC.Trim() };
+            if (searchTerms[0].Length > 4 && searchTerms[0].EndsWith('e'))
+                searchTerms.Add(searchTerms[0][..^1]);
+
+            candidates = candidates.Where(item =>
+                searchTerms.Any(term => item.Key.Contains(term, StringComparison.OrdinalIgnoreCase)));
+        }
+
+        _currencyDicACC = candidates.ToDictionary(item => item.Key, item => item.Value);
     }
 
     private static void ResetSearchForACC()
     {
         _searchFilterACC = string.Empty;
+        _currencyIDACC = 0;
         _currentPageACC = 0;
-        _currencyDicACC = ItemHandler.ItemNames;
+        LoadSearchResultForACC();
     }
 }

@@ -814,4 +814,10 @@ Two-Way Merge: Calculate positive and negative Changes together when merging.</v
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>Refresh tracked item totals shortly after the inventory changes.</value>
   </data>
+  <data name="AddCurrencyListCurrencies" xml:space="preserve">
+    <value>Untracked currencies</value>
+  </data>
+  <data name="AddCurrencyListItems" xml:space="preserve">
+    <value>Items</value>
+  </data>
 </root>

@@ -16,13 +16,24 @@ public partial class Main
 {
     internal static void ReloadOrderedOptions()
     {
-        var orderedOptionsSet = new HashSet<uint>(PluginConfig.Instance().OrderedOptions);
-        var allCurrenciesSet  = new HashSet<uint>(PluginConfig.Instance().AllCurrencies.Keys);
+        var config = PluginConfig.Instance();
+        config.OrderedOptions ??= [];
+        var allCurrencyIds = config.AllCurrencies.Keys.ToList();
+        var allCurrencyIdsSet = allCurrencyIds.ToHashSet();
+        var orderedOptions = config.OrderedOptions
+            .Where(allCurrencyIdsSet.Contains)
+            .Distinct()
+            .ToList();
+        var orderedOptionsSet = orderedOptions.ToHashSet();
 
-        if (!orderedOptionsSet.SetEquals(allCurrenciesSet))
+        // Keep the user's existing order. Append only currencies that have just
+        // been added, in the stable order supplied by AllCurrencies.
+        orderedOptions.AddRange(allCurrencyIds.Where(orderedOptionsSet.Add));
+
+        if (!config.OrderedOptions.SequenceEqual(orderedOptions))
         {
-            PluginConfig.Instance().OrderedOptions = [.. allCurrenciesSet];
-            PluginConfig.Instance().Save();
+            config.OrderedOptions = orderedOptions;
+            config.Save();
         }
     }
 

@@ -812,4 +812,10 @@
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>背包变动后不久刷新正在追踪的物品数量。</value>
   </data>
+  <data name="AddCurrencyListCurrencies" xml:space="preserve">
+    <value>未追踪的货币</value>
+  </data>
+  <data name="AddCurrencyListItems" xml:space="preserve">
+    <value>物品</value>
+  </data>
 </root>

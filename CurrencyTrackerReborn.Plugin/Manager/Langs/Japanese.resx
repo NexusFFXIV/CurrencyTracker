@@ -804,4 +804,10 @@
   <data name="InventoryChanges-RecordInventoryChangesHelp" xml:space="preserve">
     <value>所持品が変化した後、追跡中のアイテム数を更新します。</value>
   </data>
+  <data name="AddCurrencyListCurrencies" xml:space="preserve">
+    <value>未追跡の通貨</value>
+  </data>
+  <data name="AddCurrencyListItems" xml:space="preserve">
+    <value>アイテム</value>
+  </data>
 </root>

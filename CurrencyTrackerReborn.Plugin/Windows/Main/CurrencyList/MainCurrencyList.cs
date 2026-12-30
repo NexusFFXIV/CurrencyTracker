@@ -60,7 +60,7 @@ public partial class Main
                     {
                         unsafe
                         {
-                            if (_dragDropIndex >= 0 || ImGui.AcceptDragDropPayload("CurrencyListReorder").Handle != null)
+                            if (_dragDropIndex >= 0 && ImGui.AcceptDragDropPayload("CurrencyListReorder").Handle != null)
                             {
                                 SwapOptions(_dragDropIndex, i);
                                 _dragDropIndex = -1;
@@ -143,9 +143,7 @@ public partial class Main
         (PluginConfig.Instance().OrderedOptions[index2], PluginConfig.Instance().OrderedOptions[index1]) =
             (PluginConfig.Instance().OrderedOptions[index1], PluginConfig.Instance().OrderedOptions[index2]);
 
-        TaskHelper.Abort();
-        TaskHelper.DelayNext(500);
-        TaskHelper.Enqueue(PluginConfig.Instance().Save);
+        PluginConfig.Instance().Save();
     }
 
     private static void DeleteCustomCurrencyUI(float buttonWidth)
