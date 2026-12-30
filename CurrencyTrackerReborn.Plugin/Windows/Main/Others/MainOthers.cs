@@ -74,10 +74,6 @@ public partial class Main
             ImGuiOm.TooltipHover(Service.Lang.GetText("OpenDiscordThread"));
             ImGui.PopStyleColor();
 
-            ImGui.SameLine();
-            if (ImGui.Button(Service.Lang.GetText("OpenQQChannel")))
-                Util.OpenLink("https://pd.qq.com/s/fttirpnql");
-            ImGuiOm.TooltipHover(Service.Lang.GetText("OpenQQChannel"));
             ImGui.EndPopup();
         }
     }
