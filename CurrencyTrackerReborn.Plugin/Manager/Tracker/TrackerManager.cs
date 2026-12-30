@@ -97,6 +97,11 @@ public class TrackerManager
         CurrencyChangePriority priority         = CurrencyChangePriority.ContextualTracker
     )
     {
+        // Contextual inventory handlers can report every item observed in the
+        // inventory snapshot. Only currencies explicitly enabled in the UI are
+        // eligible for history tracking.
+        if (!PluginConfig.Instance().AllCurrencies.ContainsKey(currencyID)) return false;
+
         return QueueCurrencyCheck
         (
             currencyID,
@@ -181,6 +186,10 @@ public class TrackerManager
 
     private static void ProcessCurrencyCheck(CurrencyCheckKey key, IReadOnlyList<PendingCurrencyCheck> candidates)
     {
+        // A currency may have been removed from the tracker list while its
+        // debounced check was pending.
+        if (!PluginConfig.Instance().AllCurrencies.ContainsKey(key.CurrencyId)) return;
+
         if (!CheckRuleAreaRestrictions(key.CurrencyId)) return;
 
         var currencyAmount = CurrencyInfo.GetCurrencyAmount(key.CurrencyId, key.Category, key.Id);
