@@ -25,8 +25,9 @@ public partial class Main
     {
         if (ButtonIconSelectable("AddCurrency", buttonWidth, FontAwesomeIcon.Plus, Service.Lang.GetText("Add")))
         {
+            ResetSearchForACC();
+            _currencyIDACC = 0;
             ImGui.OpenPopup("AddCustomCurrency");
-            _currencyDicACC ??= ItemHandler.ItemNames;
         }
 
         if (ImGui.BeginPopup("AddCustomCurrency", ImGuiWindowFlags.AlwaysAutoResize))
@@ -120,7 +121,7 @@ public partial class Main
                 TrackerManager.CheckCurrency(_currencyIDACC, "", "", RecordChangeType.All, 1, priority: CurrencyChangePriority.UserAction);
                 currentTransactions = ApplyFilters(TransactionsHandler.LoadAllTransactions(SelectedCurrencyID)).ToDisplayTransaction();
 
-                _searchFilterACC = string.Empty;
+                ResetSearchForACC();
                 _currencyIDACC   = 0;
 
                 ImGui.CloseCurrentPopup();
@@ -139,5 +140,12 @@ public partial class Main
                               : ItemHandler.ItemNames
                                            .Where(x => x.Key.Contains(_searchFilterACC, StringComparison.OrdinalIgnoreCase))
                                            .ToDictionary(x => x.Key, x => x.Value);
+    }
+
+    private static void ResetSearchForACC()
+    {
+        _searchFilterACC = string.Empty;
+        _currentPageACC = 0;
+        _currencyDicACC = ItemHandler.ItemNames;
     }
 }
